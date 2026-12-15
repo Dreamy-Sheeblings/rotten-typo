@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="KeywordRule" format=3 uid="uid://dbd77jtlfeogb"]
+
+[ext_resource type="Script" uid="uid://xp34mn835qkx" path="res://data/keyword_rule/keyword_rule.gd" id="1_8g4oc"]
+
+[resource]
+script = ExtResource("1_8g4oc")
+id = "ttt"
+keywords = Array[String](["triplet", "triple t", "tung", "tung tung", "tung tung tung", "sa hur"])
+metadata/_custom_type_script = "uid://xp34mn835qkx"

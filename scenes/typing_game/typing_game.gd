@@ -9,7 +9,7 @@ const CORRECT_COLOR := "#a6e3a1"
 const INCORRECT_COLOR := "#f38ba8"
 const DEFAULT_COLOR := "#6c7086"
 
-var paragraph := "The 67 quick brown fox jumps over the lazy dog. damkw kdmawd amdk mdmakm damdwkm dmawkm"
+var paragraph := "The six or seven quick brown fox jumps over the lazy dog."
 var current_index := 0
 var locked_length := 0
 

@@ -12,11 +12,12 @@ func check_keywords(typed_text: String) -> void:
 	var text := typed_text.strip_edges().to_lower()
 
 	for rule in keyword_rules:
-		var keyword := rule.keyword.to_lower()
+		for keyword in rule.keywords:
+			var target = keyword.to_lower()
 
-		if text == keyword or text.ends_with(" " + keyword):
-			print("Keyword matched: %s" % keyword)
-			trigger_rule(rule)
+			if text == target or text.ends_with(" " + target):
+				trigger_rule(rule)
+				break
 
 
 func trigger_rule(rule: KeywordRule) -> void:

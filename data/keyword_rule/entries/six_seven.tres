@@ -6,6 +6,6 @@
 [resource]
 script = ExtResource("1_ofp2y")
 id = "six_seven"
-keyword = "67"
+keywords = Array[String](["67", "six or seven"])
 inter_scene = ExtResource("1_0cmhd")
 metadata/_custom_type_script = "uid://xp34mn835qkx"
