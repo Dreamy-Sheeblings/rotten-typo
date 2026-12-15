@@ -108,6 +108,15 @@ func reset_typing() -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		var clicked_window := false
+		for window in get_tree().get_nodes_in_group("draggable_windows"):
+			if window is Control and window.get_global_rect().has_point(event.position):
+				clicked_window = true
+				break
+
+		if not clicked_window:
+			input_field.call_deferred("grab_focus")
 	if event is InputEventKey:
 		if event.pressed and event.keycode == KEY_BACKSPACE:
 			if input_field.has_focus():

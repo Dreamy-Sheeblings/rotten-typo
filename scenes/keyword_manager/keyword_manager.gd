@@ -21,7 +21,27 @@ func check_keywords(typed_text: String) -> void:
 
 
 func trigger_rule(rule: KeywordRule) -> void:
-	if rule.inter_scene:
-		var instance := rule.inter_scene.instantiate()
-		var effect_container = get_tree().get_first_node_in_group("effects container")
-		effect_container.add_child(instance)
+	if not rule.inter_scene:
+		return
+
+	var instance := rule.inter_scene.instantiate()
+
+	var effect_container := get_tree().get_first_node_in_group("effects container")
+	if not effect_container:
+		instance.queue_free()
+		return
+
+	effect_container.add_child(instance)
+	instance.grab_focus()
+
+	if instance is Control:
+		var viewport_size := get_viewport().get_visible_rect().size
+		var scene_size = instance.size
+
+		var max_x = viewport_size.x - scene_size.x
+		var max_y = viewport_size.y - scene_size.y
+
+		instance.position = Vector2(
+			randf_range(0.0, maxf(0.0, max_x)),
+			randf_range(0.0, maxf(0.0, max_y)),
+		)
