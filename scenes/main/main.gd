@@ -1,5 +1,5 @@
-extends Node2D
+extends Node
 
 
 func _ready():
-    pass
+	pass

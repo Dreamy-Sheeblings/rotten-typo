@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="KeywordRule" format=3 uid="uid://cbvymutf41k2m"]
+
+[ext_resource type="Script" uid="uid://xp34mn835qkx" path="res://data/keyword_rule/keyword_rule.gd" id="1_ofp2y"]
+
+[resource]
+script = ExtResource("1_ofp2y")
+keyword = "67"
+metadata/_custom_type_script = "uid://xp34mn835qkx"
