@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="Paragraph" format=3 uid="uid://db8m1dn1vnoyp"]
+
+[ext_resource type="Script" uid="uid://cm80s4cnt25mk" path="res://data/paragraph/paragraph.gd" id="1_st3jw"]
+
+[resource]
+script = ExtResource("1_st3jw")
+id = "para_01"
+metadata/_custom_type_script = "uid://cm80s4cnt25mk"
