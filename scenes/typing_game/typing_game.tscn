@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://b278i12tw6710"]
+
+[ext_resource type="Script" uid="uid://dotpdkwks2ldg" path="res://scenes/typing_game/typing_game.gd" id="1_b76rl"]
+
+[node name="TypingGame" type="Control" unique_id=1492260640]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_b76rl")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=365055745]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="InputField" type="LineEdit" parent="MarginContainer" unique_id=1988783517]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="TypingText" type="RichTextLabel" parent="MarginContainer" unique_id=705704582]
+unique_name_in_owner = true
+layout_mode = 2
+bbcode_enabled = true
+text = "The quick brown fox jumps over the lazy dog."
+
+[node name="TypingCursor" type="ColorRect" parent="." unique_id=1773417934]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 18.0
+offset_bottom = 35.0

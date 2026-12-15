@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://b76mnqs2113b0"]
+
+[ext_resource type="Script" uid="uid://b53u5mkhq6k0j" path="res://autoloads/game_events/game_events.gd" id="1_q66wp"]
+
+[node name="GameEvents" type="Node" unique_id=452427201]
+script = ExtResource("1_q66wp")
