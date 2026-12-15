@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dgjygfdkb5tat"]
+
+[ext_resource type="Script" uid="uid://ct0xy4d5wattk" path="res://scenes/keyword_manager/keyword_manager.gd" id="1_dw0ii"]
+[ext_resource type="Script" uid="uid://xp34mn835qkx" path="res://data/keyword_rule/keyword_rule.gd" id="2_ee65q"]
+[ext_resource type="Resource" uid="uid://cbvymutf41k2m" path="res://data/keyword_rule/entries/six_seven.tres" id="3_nraie"]
+
+[node name="KeywordManager" type="Node" unique_id=1003845467]
+script = ExtResource("1_dw0ii")
+keyword_rules = Array[ExtResource("2_ee65q")]([ExtResource("3_nraie")])

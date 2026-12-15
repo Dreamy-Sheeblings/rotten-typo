@@ -1,8 +1,11 @@
 [gd_resource type="Resource" script_class="KeywordRule" format=3 uid="uid://cbvymutf41k2m"]
 
+[ext_resource type="PackedScene" uid="uid://cdwha1gggvo7i" path="res://scenes/mini_games/six_seven_game/six_seven_game.tscn" id="1_0cmhd"]
 [ext_resource type="Script" uid="uid://xp34mn835qkx" path="res://data/keyword_rule/keyword_rule.gd" id="1_ofp2y"]
 
 [resource]
 script = ExtResource("1_ofp2y")
+id = "six_seven"
 keyword = "67"
+inter_scene = ExtResource("1_0cmhd")
 metadata/_custom_type_script = "uid://xp34mn835qkx"

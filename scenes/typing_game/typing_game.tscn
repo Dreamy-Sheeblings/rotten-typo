@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b278i12tw6710"]
 
 [ext_resource type="Script" uid="uid://dotpdkwks2ldg" path="res://scenes/typing_game/typing_game.gd" id="1_b76rl"]
+[ext_resource type="PackedScene" uid="uid://dgjygfdkb5tat" path="res://scenes/keyword_manager/keyword_manager.tscn" id="2_qprt2"]
 
 [node name="TypingGame" type="Control" unique_id=1492260640]
 layout_mode = 3
@@ -10,6 +11,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_b76rl")
+
+[node name="KeywordManager" parent="." unique_id=1003845467 instance=ExtResource("2_qprt2")]
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=365055745]
 layout_mode = 1

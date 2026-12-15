@@ -7,3 +7,5 @@
 script = ExtResource("1_iuonh")
 
 [node name="TypingGame" parent="." unique_id=1492260640 instance=ExtResource("2_iuonh")]
+
+[node name="EffectContainer" type="Node" parent="." unique_id=669539724 groups=["effects container"]]

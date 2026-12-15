@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cdwha1gggvo7i"]
+
+[ext_resource type="Script" uid="uid://cs83egb0gjifp" path="res://scenes/mini_games/six_seven_game/six_seven_game.gd" id="1_y85ew"]
+
+[node name="SixSevenGame" type="Node2D" unique_id=778253101]
+script = ExtResource("1_y85ew")

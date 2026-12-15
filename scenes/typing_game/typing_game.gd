@@ -3,12 +3,13 @@ extends Control
 @onready var typing_text: RichTextLabel = %TypingText
 @onready var input_field: LineEdit = %InputField
 @onready var typing_cursor: ColorRect = %TypingCursor
+@onready var keyword_manager: KeywordManager = $KeywordManager
 
 const CORRECT_COLOR := "#a6e3a1"
 const INCORRECT_COLOR := "#f38ba8"
 const DEFAULT_COLOR := "#6c7086"
 
-var paragraph := "The quick brown fox jumps over the lazy dog. damkw kdmawd amdk mdmakm damdwkm dmawkm"
+var paragraph := "The 67 quick brown fox jumps over the lazy dog. damkw kdmawd amdk mdmakm damdwkm dmawkm"
 var current_index := 0
 var locked_length := 0
 
@@ -26,6 +27,7 @@ func _on_text_changed(new_text: String) -> void:
 	# Lock everything up to the latest space.
 	if new_text.ends_with(" "):
 		locked_length = new_text.length()
+		keyword_manager.check_keywords(new_text)
 
 	update_display()
 

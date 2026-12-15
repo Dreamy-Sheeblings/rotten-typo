@@ -34,6 +34,10 @@ folder_colors={
 "res://data/": "purple"
 }
 
+[global_group]
+
+"effects container"=""
+
 [gui]
 
 common/auto_focus_strategy=1
