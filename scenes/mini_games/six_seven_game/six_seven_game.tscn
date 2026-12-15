@@ -1,6 +1,14 @@
 [gd_scene format=3 uid="uid://cdwha1gggvo7i"]
 
-[ext_resource type="Script" uid="uid://cs83egb0gjifp" path="res://scenes/mini_games/six_seven_game/six_seven_game.gd" id="1_y85ew"]
+[ext_resource type="PackedScene" uid="uid://cfv3qf601d0c8" path="res://scenes/mini_games/draggable_window/draggable_window.tscn" id="1_y85ew"]
+[ext_resource type="Script" uid="uid://cs83egb0gjifp" path="res://scenes/mini_games/six_seven_game/six_seven_game.gd" id="2_a8fen"]
 
-[node name="SixSevenGame" type="Node2D" unique_id=778253101]
-script = ExtResource("1_y85ew")
+[node name="SixSevenGame" unique_id=1413924148 instance=ExtResource("1_y85ew")]
+offset_bottom = 158.0
+script = ExtResource("2_a8fen")
+
+[node name="Panel" parent="." index="0" unique_id=48724561]
+offset_bottom = 162.0
+
+[node name="VBoxContainer" parent="Panel" index="0" unique_id=889101405]
+offset_bottom = 23.0

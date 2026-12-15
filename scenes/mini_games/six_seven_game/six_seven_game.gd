@@ -1,5 +1,6 @@
-extends Node2D
+extends DraggableWindow
+class_name SixSevenGame
 
 
-func _ready():
-	print("Six Seven :))")
+func _ready() -> void:
+	super._ready()
