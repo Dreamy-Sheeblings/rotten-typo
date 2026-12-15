@@ -3,14 +3,14 @@ class_name KeywordManager
 
 @export var keyword_rules: Array[KeywordRule]
 
-var _triggered_rules: Array[KeywordRule] = []
+var triggered_rules: Array[KeywordRule] = []
 
 
 func check_keywords(paragraph_text: String, typed_length: int) -> void:
 	var paragraph_lower := paragraph_text.to_lower()
 
 	for rule in keyword_rules:
-		if _triggered_rules.has(rule):
+		if triggered_rules.has(rule):
 			continue
 
 		for keyword in rule.keywords:
@@ -20,13 +20,20 @@ func check_keywords(paragraph_text: String, typed_length: int) -> void:
 
 			var keyword_position := paragraph_lower.find(target)
 			if keyword_position >= 0 and typed_length >= keyword_position + target.length():
-				_triggered_rules.append(rule)
+				triggered_rules.append(rule)
 				trigger_rule(rule)
 				break
 
 
 func reset_triggered_rules() -> void:
-	_triggered_rules.clear()
+	triggered_rules.clear()
+
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_up"):
+		var effect_container := get_tree().get_first_node_in_group("effects container")
+		var instance = load("res://scenes/mini_games/draggable_window/draggable_window.tscn").instantiate()
+		effect_container.add_child(instance)
 
 
 func trigger_rule(rule: KeywordRule) -> void:
