@@ -3,21 +3,30 @@ class_name KeywordManager
 
 @export var keyword_rules: Array[KeywordRule]
 
-
-func _ready() -> void:
-	pass
+var _triggered_rules: Array[KeywordRule] = []
 
 
-func check_keywords(typed_text: String) -> void:
-	var text := typed_text.strip_edges().to_lower()
+func check_keywords(paragraph_text: String, typed_length: int) -> void:
+	var paragraph_lower := paragraph_text.to_lower()
 
 	for rule in keyword_rules:
-		for keyword in rule.keywords:
-			var target = keyword.to_lower()
+		if _triggered_rules.has(rule):
+			continue
 
-			if text == target or text.ends_with(" " + target):
+		for keyword in rule.keywords:
+			var target := keyword.strip_edges().to_lower()
+			if target.is_empty():
+				continue
+
+			var keyword_position := paragraph_lower.find(target)
+			if keyword_position >= 0 and typed_length >= keyword_position + target.length():
+				_triggered_rules.append(rule)
 				trigger_rule(rule)
 				break
+
+
+func reset_triggered_rules() -> void:
+	_triggered_rules.clear()
 
 
 func trigger_rule(rule: KeywordRule) -> void:

@@ -27,7 +27,8 @@ func _on_text_changed(new_text: String) -> void:
 	# Lock everything up to the latest space.
 	if new_text.ends_with(" "):
 		locked_length = new_text.length()
-		keyword_manager.check_keywords(new_text)
+
+	keyword_manager.check_keywords(paragraph, current_index)
 
 	update_display()
 
@@ -104,6 +105,7 @@ func reset_typing() -> void:
 	locked_length = 0
 	current_index = 0
 	input_field.clear()
+	keyword_manager.reset_triggered_rules()
 	update_display()
 
 
