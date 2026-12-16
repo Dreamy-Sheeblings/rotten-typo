@@ -5,11 +5,15 @@ class_name DraggableWindow
 @onready var title_bar: PanelContainer = %TitleBar
 @onready var close_button: Button = %CloseButton
 @onready var panel: Panel = $Panel
+@onready var time_bar: ProgressBar = %TimeBar
+
+@export var total_time: float = 10
 
 var window_id: int
 var dragging: bool = false
 var drag_offset := Vector2.ZERO
 var active: bool = false
+var time_left: float
 
 
 func _init() -> void:
@@ -18,10 +22,15 @@ func _init() -> void:
 
 
 func _ready() -> void:
+	time_left = total_time
+	time_bar.min_value = 0.0
+	time_bar.max_value = 100.0
+	time_bar.value = 0.0
 	focus_mode = Control.FOCUS_CLICK
 	active = true
 	add_to_group("draggable_windows")
 	title_bar.gui_input.connect(on_title_bar_gui_input)
+	close_button.disabled = true
 	close_button.pressed.connect(on_close_button_pressed)
 	call_deferred("grab_focus")
 	WindowManager.window_queue_modified.connect(on_window_queue_modified)
@@ -29,6 +38,19 @@ func _ready() -> void:
 		func():
 			WindowManager.remove_window(window_id),
 	)
+
+
+func _process(delta: float) -> void:
+	if total_time <= 0.0:
+		time_left = 0.0
+		time_bar.value = 100.0
+		close_button.disabled = false
+		return
+
+	time_left = maxf(0.0, time_left - delta)
+	time_bar.value = ((total_time - time_left) / total_time) * 100.0
+	if time_left <= 0.0:
+		close_button.disabled = false
 
 
 func on_window_queue_modified() -> void:
@@ -39,7 +61,6 @@ func on_window_queue_modified() -> void:
 
 
 func on_close_button_pressed() -> void:
-	print("Close button pressed")
 	anim_player.play("disappear")
 	WindowManager.remove_window(window_id)
 
