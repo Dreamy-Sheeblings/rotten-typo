@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://drjasfh11mt0m"]
+
+[ext_resource type="Script" uid="uid://b6hmyxvwx1tdm" path="res://autoloads/window_manager/window_manager.gd" id="1_dbnn3"]
+
+[node name="WindowManager" type="Node" unique_id=421448068]
+script = ExtResource("1_dbnn3")

@@ -15,10 +15,16 @@ var locked_length := 0
 
 
 func _ready() -> void:
+	WindowManager.window_queue_modified.connect(on_window_queue_modified)
 	input_field.text_changed.connect(_on_text_changed)
 	input_field.modulate.a = 0.0
 	input_field.grab_focus()
 	update_display()
+
+
+func on_window_queue_modified() -> void:
+	if WindowManager.window_queue[0] == 0:
+		input_field.grab_focus()
 
 
 func _on_text_changed(new_text: String) -> void:
@@ -111,14 +117,14 @@ func reset_typing() -> void:
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-		var clicked_window := false
-		for window in get_tree().get_nodes_in_group("draggable_windows"):
-			if window is Control and window.get_global_rect().has_point(event.position):
-				clicked_window = true
-				break
-
-		if not clicked_window:
-			input_field.call_deferred("grab_focus")
+		if typing_text.get_global_rect().has_point(event.global_position):
+			for window in get_tree().get_nodes_in_group("draggable_windows"):
+				if window is Control and window.visible and window.get_global_rect().has_point(
+						event.position
+					):
+					return
+			input_field.grab_focus()
+			WindowManager.focus_window(0)
 	if event is InputEventKey:
 		if event.pressed and event.keycode == KEY_BACKSPACE:
 			if input_field.has_focus():
