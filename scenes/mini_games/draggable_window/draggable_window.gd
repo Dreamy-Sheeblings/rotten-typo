@@ -61,6 +61,10 @@ func on_window_queue_modified() -> void:
 
 
 func on_close_button_pressed() -> void:
+	close_window()
+
+
+func close_window() -> void:
 	anim_player.play("disappear")
 	WindowManager.remove_window(window_id)
 
