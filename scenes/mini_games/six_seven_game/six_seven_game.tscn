@@ -13,15 +13,15 @@ offset_bottom = 162.0
 [node name="Title" parent="Panel/VBoxContainer/TitleBar/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(757375024) index="0" unique_id=286367094]
 text = "Six Seven"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Panel/VBoxContainer/ContentMargin/ContentContainer" parent_id_path=PackedInt32Array(31227534) index="0" unique_id=409136363]
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/VBoxContainer/MarginContainer/VBoxContainer/ContentContainer" parent_id_path=PackedInt32Array(31227534) index="0" unique_id=409136363]
 layout_mode = 2
 
-[node name="InteractLabel" type="RichTextLabel" parent="Panel/VBoxContainer/ContentMargin/ContentContainer/VBoxContainer" index="0" unique_id=567017106]
+[node name="InteractLabel" type="Label" parent="Panel/VBoxContainer/MarginContainer/VBoxContainer/ContentContainer/VBoxContainer" index="0" unique_id=335461777]
 unique_name_in_owner = true
 layout_mode = 2
 text = "6"
 horizontal_alignment = 1
 
-[node name="RemainCountLabel" type="Label" parent="Panel/VBoxContainer/ContentMargin/ContentContainer/VBoxContainer" index="1" unique_id=1529853735]
+[node name="RemainCountLabel" type="Label" parent="Panel/VBoxContainer/MarginContainer/VBoxContainer/ContentContainer/VBoxContainer" index="1" unique_id=1529853735]
 unique_name_in_owner = true
 layout_mode = 2

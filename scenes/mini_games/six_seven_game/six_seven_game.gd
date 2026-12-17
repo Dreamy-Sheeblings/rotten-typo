@@ -1,7 +1,7 @@
 extends DraggableWindow
 class_name SixSevenGame
 
-@onready var interact_label: RichTextLabel = %InteractLabel
+@onready var interact_label: Label = %InteractLabel
 @onready var remain_label: Label = %RemainCountLabel
 
 var remain_count: int = 10
@@ -34,5 +34,5 @@ func on_correct_input() -> void:
 
 
 func update_ui() -> void:
-	interact_label.text = str(expected_key)
+	interact_label.text = "6" if expected_key == KEY_6 else "7"
 	remain_label.text = "Remaining: %d" % remain_count
