@@ -1,9 +1,11 @@
 [gd_resource type="Resource" script_class="KeywordRule" format=3 uid="uid://c0o2o2e8ge75j"]
 
 [ext_resource type="Script" uid="uid://xp34mn835qkx" path="res://data/keyword_rule/keyword_rule.gd" id="1_eugu1"]
+[ext_resource type="PackedScene" uid="uid://qra30ca8i3ka" path="res://scenes/mini_games/skibidi_game/skibidi_game.tscn" id="1_rt1bf"]
 
 [resource]
 script = ExtResource("1_eugu1")
 id = "skibd"
 keywords = Array[String](["skibidi", "toilet"])
+inter_scene = ExtResource("1_rt1bf")
 metadata/_custom_type_script = "uid://xp34mn835qkx"

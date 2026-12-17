@@ -1,0 +1,2 @@
+extends DraggableWindow
+class_name SkibidiGame

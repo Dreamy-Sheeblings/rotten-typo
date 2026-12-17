@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bl6orjf43h2tv"]
+
+[ext_resource type="Texture2D" uid="uid://csrnot28alsm8" path="res://icon.svg" id="1_14o1t"]
+[ext_resource type="Script" uid="uid://duqh71gk6gd1d" path="res://scenes/mini_games/skibidi_game/skibidi_mole/skibidi_mole.gd" id="1_bng1m"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bng1m"]
+size = Vector2(60, 64)
+
+[node name="SkibidiMole" type="Area2D" unique_id=1186828229]
+script = ExtResource("1_bng1m")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=315047243]
+scale = Vector2(0.467, 0.5)
+texture = ExtResource("1_14o1t")
+
+[node name="Cls" type="CollisionShape2D" parent="." unique_id=1836034145]
+shape = SubResource("RectangleShape2D_bng1m")

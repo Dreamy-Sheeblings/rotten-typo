@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://dotpdkwks2ldg" path="res://scenes/typing_game/typing_game.gd" id="1_b76rl"]
 [ext_resource type="PackedScene" uid="uid://dgjygfdkb5tat" path="res://scenes/keyword_manager/keyword_manager.tscn" id="2_qprt2"]
+[ext_resource type="Script" uid="uid://xp34mn835qkx" path="res://data/keyword_rule/keyword_rule.gd" id="3_ir80k"]
+[ext_resource type="Resource" uid="uid://cbvymutf41k2m" path="res://data/keyword_rule/entries/six_seven.tres" id="4_5sq1k"]
+[ext_resource type="Resource" uid="uid://c0o2o2e8ge75j" path="res://data/keyword_rule/entries/skibd.tres" id="5_o172u"]
 
 [node name="TypingGame" type="Control" unique_id=1492260640]
 layout_mode = 3
@@ -13,6 +16,7 @@ grow_vertical = 2
 script = ExtResource("1_b76rl")
 
 [node name="KeywordManager" parent="." unique_id=1003845467 instance=ExtResource("2_qprt2")]
+keyword_rules = Array[ExtResource("3_ir80k")]([ExtResource("4_5sq1k"), ExtResource("5_o172u")])
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=365055745]
 layout_mode = 1
