@@ -7,11 +7,15 @@ extends Control
 
 const CORRECT_COLOR := "#a6e3a1"
 const INCORRECT_COLOR := "#f38ba8"
+const OVERFLOW_COLOR := "#e78284"
 const DEFAULT_COLOR := "#6c7086"
+const MAX_OVERFLOW_CHARACTERS := 5
 
 var paragraph := "The six or seven quick brown fox jumps over the toilet dog."
 var current_index := 0
 var locked_length := 0
+var cursor_display_index := 0
+var display_text := ""
 
 
 func _ready() -> void:
@@ -28,61 +32,94 @@ func on_window_queue_modified() -> void:
 
 
 func _on_text_changed(new_text: String) -> void:
+	new_text = _limit_overflow_input(new_text)
+	if input_field.text != new_text:
+		input_field.text = new_text
+		input_field.caret_column = new_text.length()
+
 	current_index = new_text.length()
 
 	# Lock everything up to the latest space.
 	if new_text.ends_with(" "):
 		locked_length = new_text.length()
 
-	keyword_manager.check_keywords(paragraph, current_index)
+	keyword_manager.check_keywords(paragraph, new_text)
 
 	update_display()
+
+
+func _limit_overflow_input(text: String) -> String:
+	var target_index := 0
+	var input_index := 0
+	var overflow_count := 0
+
+	while target_index < paragraph.length() and input_index < text.length():
+		if paragraph[target_index] == " " and text[input_index] != " ":
+			while input_index < text.length() and text[input_index] != " ":
+				if overflow_count >= MAX_OVERFLOW_CHARACTERS:
+					return text.substr(0, input_index)
+				overflow_count += 1
+				input_index += 1
+			if input_index < text.length():
+				input_index += 1
+			overflow_count = 0
+			target_index += 1
+		else:
+			target_index += 1
+			input_index += 1
+
+	return text
 
 
 func update_display() -> void:
 	typing_text.clear()
 
 	typing_text.append_text("[wave amp=10 freq=5]")
-
-	for i in range(paragraph.length()):
+	display_text = ""
+	var input_index := 0
+	cursor_display_index = 0
+	var i := 0
+	while i < paragraph.length():
 		var character := paragraph[i]
-		var color := DEFAULT_COLOR
-
-		if i < current_index:
-			var typed_character := input_field.text[i]
-
-			if typed_character == character:
-				color = CORRECT_COLOR
+		if character == " " and input_index < current_index and input_field.text[input_index] != " ":
+			# Keep extra keystrokes after the completed word until the player types a space.
+			var overflow_count := 0
+			while input_index < current_index and input_field.text[input_index] != " ":
+				if overflow_count < MAX_OVERFLOW_CHARACTERS:
+					_add_display_character(input_field.text[input_index], OVERFLOW_COLOR)
+					overflow_count += 1
+				input_index += 1
+			cursor_display_index = display_text.length()
+			if input_index < current_index and input_field.text[input_index] == " ":
+				_add_display_character(" ", CORRECT_COLOR)
+				input_index += 1
+				cursor_display_index = display_text.length()
 			else:
-				color = INCORRECT_COLOR
-
-		typing_text.push_color(color)
-
-		if i == current_index - 1:
-			typing_text.append_text("[shake rate=15 level=2]")
-			typing_text.add_text(character)
-			typing_text.append_text("[/shake]")
+				_add_display_character(" ", DEFAULT_COLOR)
 		else:
-			typing_text.add_text(character)
-
-		typing_text.pop()
-
+			var color := DEFAULT_COLOR
+			if input_index < current_index:
+				color = CORRECT_COLOR if input_field.text[input_index] == character else INCORRECT_COLOR
+				input_index += 1
+				cursor_display_index = display_text.length() + 1
+			_add_display_character(character, color)
+		i += 1
 	typing_text.append_text("[/wave]")
 
 	call_deferred("update_cursor_position")
 
 
 func update_cursor_position() -> void:
-	if paragraph.is_empty():
+	if display_text.is_empty():
 		return
 
 	# Find which visual line contains the cursor.
 	var line: int
 
-	if current_index < paragraph.length():
-		line = typing_text.get_character_line(current_index)
+	if cursor_display_index < display_text.length():
+		line = typing_text.get_character_line(cursor_display_index)
 	else:
-		line = typing_text.get_character_line(paragraph.length() - 1)
+		line = typing_text.get_character_line(display_text.length() - 1)
 
 	# Get the first character index of this visual line.
 	var line_range := typing_text.get_line_range(line)
@@ -90,7 +127,7 @@ func update_cursor_position() -> void:
 
 	# Get the text between the beginning of this line
 	# and the current typing position.
-	var line_prefix := paragraph.substr(line_start, current_index - line_start)
+	var line_prefix := display_text.substr(line_start, cursor_display_index - line_start)
 
 	# Measure the entire substring to preserve kerning.
 	var font := typing_text.get_theme_font("normal_font")
@@ -105,6 +142,13 @@ func update_cursor_position() -> void:
 	typing_cursor.position = typing_text.position + Vector2(cursor_x, cursor_y)
 
 	typing_cursor.size.y = typing_text.get_line_height(line)
+
+
+func _add_display_character(character: String, color: String) -> void:
+	typing_text.push_color(color)
+	typing_text.add_text(character)
+	typing_text.pop()
+	display_text += character
 
 
 func reset_typing() -> void:

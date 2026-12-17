@@ -6,8 +6,24 @@ class_name KeywordManager
 var triggered_rules: Array[KeywordRule] = []
 
 
-func check_keywords(paragraph_text: String, typed_length: int) -> void:
+func check_keywords(paragraph_text: String, typed_text: String) -> void:
 	var paragraph_lower := paragraph_text.to_lower()
+	var target_index := 0
+	var input_index := 0
+
+	# Overflow typed at a word boundary is displayed after that word, but does not
+	# count as progress through the target paragraph until its separating space.
+	while target_index < paragraph_text.length() and input_index < typed_text.length():
+		if paragraph_text[target_index] == " " and typed_text[input_index] != " ":
+			while input_index < typed_text.length() and typed_text[input_index] != " ":
+				input_index += 1
+			if input_index >= typed_text.length():
+				break
+			input_index += 1
+			target_index += 1
+		else:
+			target_index += 1
+			input_index += 1
 
 	for rule in keyword_rules:
 		if triggered_rules.has(rule):
@@ -19,7 +35,7 @@ func check_keywords(paragraph_text: String, typed_length: int) -> void:
 				continue
 
 			var keyword_position := paragraph_lower.find(target)
-			if keyword_position >= 0 and typed_length >= keyword_position + target.length():
+			if keyword_position >= 0 and target_index >= keyword_position + target.length():
 				triggered_rules.append(rule)
 				trigger_rule(rule)
 				break
