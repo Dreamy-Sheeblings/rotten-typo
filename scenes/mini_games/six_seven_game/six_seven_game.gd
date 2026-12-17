@@ -1,8 +1,7 @@
 extends DraggableWindow
 class_name SixSevenGame
 
-@onready var interact_label: Label = %InteractLabel
-@onready var remain_label: Label = %RemainCountLabel
+@onready var mini_anim_player: AnimationPlayer = %MiniAnimPlayer
 
 var remain_count: int = 10
 var expected_key: Key = KEY_6
@@ -31,9 +30,12 @@ func on_correct_input() -> void:
 	update_ui()
 
 	if remain_count <= 0:
-		close_window()
+		if not target_acquired:
+			acquire_target()
 
 
 func update_ui() -> void:
-	interact_label.text = "6" if expected_key == KEY_6 else "7"
-	remain_label.text = "Remaining: %d" % remain_count
+	if expected_key == KEY_6:
+		mini_anim_player.play("six_seven")
+	elif expected_key == KEY_7:
+		mini_anim_player.play_backwards("six_seven")

@@ -14,6 +14,7 @@ var dragging: bool = false
 var drag_offset := Vector2.ZERO
 var active: bool = false
 var time_left: float
+var target_acquired: bool = false
 
 
 func _init() -> void:
@@ -87,3 +88,9 @@ func on_title_bar_gui_input(event: InputEvent) -> void:
 			drag_offset = global_position - event.global_position
 	elif event is InputEventMouseMotion and dragging:
 		global_position = event.global_position + drag_offset
+
+
+func acquire_target() -> void:
+	target_acquired = true
+	anim_player.play("hide_timebar")
+	close_button.disabled = false

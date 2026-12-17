@@ -3,6 +3,278 @@
 [ext_resource type="PackedScene" uid="uid://cfv3qf601d0c8" path="res://scenes/mini_games/draggable_window/draggable_window.tscn" id="1_y85ew"]
 [ext_resource type="Script" uid="uid://cs83egb0gjifp" path="res://scenes/mini_games/six_seven_game/six_seven_game.gd" id="2_a8fen"]
 [ext_resource type="AudioStream" uid="uid://bf2fwbj35b0bt" path="res://assets/audio/sfx/six-seven.mp3" id="3_hpbn0"]
+[ext_resource type="Texture2D" uid="uid://bav18d18of1p5" path="res://scenes/mini_games/six_seven_game/art/boy_67.png" id="4_6udgc"]
+[ext_resource type="Shader" uid="uid://bv80dj2cgoihf" path="res://scenes/mini_games/six_seven_game/halo.gdshader" id="4_hm58k"]
+[ext_resource type="Texture2D" uid="uid://b2dayuxyas3xb" path="res://scenes/mini_games/six_seven_game/art/left_hand_67.png" id="5_hlxdl"]
+[ext_resource type="Texture2D" uid="uid://ws6duk0ce4wa" path="res://scenes/mini_games/six_seven_game/art/right_hand_67.png" id="6_hm58k"]
+[ext_resource type="Texture2D" uid="uid://g0gr7d4ypwv0" path="res://scenes/mini_games/six_seven_game/art/six_67.png" id="7_fwbmm"]
+[ext_resource type="Shader" uid="uid://ddeknqq5c6ios" path="res://scenes/mini_games/six_seven_game/bright.gdshader" id="7_hlxdl"]
+[ext_resource type="Texture2D" uid="uid://dttp10r7k0m6" path="res://scenes/mini_games/six_seven_game/art/seven_67.png" id="8_2lrjf"]
+
+[sub_resource type="Animation" id="Animation_6udgc"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Boy:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(89, 67)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Boy:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_hlxdl"]
+resource_name = "squish"
+length = 0.39999999999999997
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Boy:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 0.7578583, 1.5157166),
+"update": 0,
+"values": [Vector2(89, 67), Vector2(89, 75), Vector2(89, 67)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Boy:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.13333334, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0.75, 0.75), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hm58k"]
+_data = {
+&"RESET": SubResource("Animation_6udgc"),
+&"squish": SubResource("Animation_hlxdl")
+}
+
+[sub_resource type="Animation" id="Animation_g0h6q"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RightHand:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(38, 148)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("LeftHand:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(145, 118)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Six:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.3, 0.3)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Seven:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.5, 0.5)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Boy:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(89, 67)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Boy:scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Six:material:shader_parameter/amount")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Seven:material:shader_parameter/amount")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_ygb6j"]
+resource_name = "six_seven"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RightHand:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(38, 148), Vector2(38, 110)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("LeftHand:position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(145, 110), Vector2(145, 145)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Six:scale")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.3, 0.3), Vector2(1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Seven:scale")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0.3, 0.3)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Six:material:shader_parameter/amount")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 40.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Seven:material:shader_parameter/amount")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [40.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ypd46"]
+_data = {
+&"RESET": SubResource("Animation_g0h6q"),
+&"six_seven": SubResource("Animation_ygb6j")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hm58k"]
+shader = ExtResource("4_hm58k")
+shader_parameter/pixelation = Vector2(64, 64)
+shader_parameter/gradient_steps = 64.0
+shader_parameter/spread = 0.37800001725648
+shader_parameter/size = 0.3870000658824999
+shader_parameter/speed = 2.0
+shader_parameter/ray1_density = 7.650000363375
+shader_parameter/ray2_density = 7.3950003512624995
+shader_parameter/ray2_intensity = 0.5870001228824999
+shader_parameter/core_intensity = 0.1800000560499999
+shader_parameter/hdr = false
+shader_parameter/seed = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6udgc"]
+shader = ExtResource("7_hlxdl")
+shader_parameter/amount = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hlxdl"]
+shader = ExtResource("7_hlxdl")
+shader_parameter/amount = 0.0
 
 [node name="SixSevenGame" unique_id=1413924148 instance=ExtResource("1_y85ew")]
 offset_bottom = 158.0
@@ -12,23 +284,56 @@ script = ExtResource("2_a8fen")
 stream = ExtResource("3_hpbn0")
 volume_db = 5.0
 pitch_scale = 1.1
-autoplay = true
 
 [node name="Panel" parent="." index="2" unique_id=48724561]
-offset_bottom = 162.0
+offset_right = 189.0
+offset_bottom = 213.0
 
 [node name="Title" parent="Panel/VBoxContainer/TitleBar/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(757375024) index="0" unique_id=286367094]
 text = "Six Seven"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Panel/VBoxContainer/MarginContainer/VBoxContainer/ContentContainer" parent_id_path=PackedInt32Array(31227534) index="0" unique_id=409136363]
-layout_mode = 2
+[node name="BoyAnim" type="AnimationPlayer" parent="Panel/VBoxContainer/MarginContainer/VBoxContainer/ContentContainer" parent_id_path=PackedInt32Array(31227534) index="0" unique_id=1796343781]
+libraries/ = SubResource("AnimationLibrary_hm58k")
+autoplay = &"squish"
 
-[node name="InteractLabel" type="Label" parent="Panel/VBoxContainer/MarginContainer/VBoxContainer/ContentContainer/VBoxContainer" index="0" unique_id=335461777]
+[node name="MiniAnimPlayer" type="AnimationPlayer" parent="Panel/VBoxContainer/MarginContainer/VBoxContainer/ContentContainer" parent_id_path=PackedInt32Array(31227534) index="1" unique_id=970691868]
 unique_name_in_owner = true
-layout_mode = 2
-text = "6"
-horizontal_alignment = 1
+libraries/ = SubResource("AnimationLibrary_ypd46")
 
-[node name="RemainCountLabel" type="Label" parent="Panel/VBoxContainer/MarginContainer/VBoxContainer/ContentContainer/VBoxContainer" index="1" unique_id=1529853735]
-unique_name_in_owner = true
+[node name="ColorRect2" type="ColorRect" parent="Panel/VBoxContainer/MarginContainer/VBoxContainer/ContentContainer" parent_id_path=PackedInt32Array(31227534) index="2" unique_id=1592715735]
 layout_mode = 2
+color = Color(0.90887314, 0.35856175, 0.037358895, 0.5647059)
+
+[node name="ColorRect" type="ColorRect" parent="Panel/VBoxContainer/MarginContainer/VBoxContainer/ContentContainer" parent_id_path=PackedInt32Array(31227534) index="3" unique_id=1558192430]
+material = SubResource("ShaderMaterial_hm58k")
+layout_mode = 2
+color = Color(0.6118782, 0.22666287, 0.0077121826, 1)
+
+[node name="Boy" type="Sprite2D" parent="Panel/VBoxContainer/MarginContainer/VBoxContainer/ContentContainer" parent_id_path=PackedInt32Array(31227534) index="4" unique_id=694678172]
+texture_filter = 1
+position = Vector2(89, 67)
+texture = ExtResource("4_6udgc")
+
+[node name="LeftHand" type="Sprite2D" parent="Panel/VBoxContainer/MarginContainer/VBoxContainer/ContentContainer" parent_id_path=PackedInt32Array(31227534) index="5" unique_id=20841434]
+texture_filter = 1
+position = Vector2(145, 118)
+texture = ExtResource("5_hlxdl")
+
+[node name="RightHand" type="Sprite2D" parent="Panel/VBoxContainer/MarginContainer/VBoxContainer/ContentContainer" parent_id_path=PackedInt32Array(31227534) index="6" unique_id=1036606123]
+texture_filter = 1
+position = Vector2(38, 148)
+texture = ExtResource("6_hm58k")
+
+[node name="Six" type="Sprite2D" parent="Panel/VBoxContainer/MarginContainer/VBoxContainer/ContentContainer" parent_id_path=PackedInt32Array(31227534) index="7" unique_id=729048010]
+texture_filter = 1
+material = SubResource("ShaderMaterial_6udgc")
+position = Vector2(49, 67)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("7_fwbmm")
+
+[node name="Seven" type="Sprite2D" parent="Panel/VBoxContainer/MarginContainer/VBoxContainer/ContentContainer" parent_id_path=PackedInt32Array(31227534) index="8" unique_id=1346883631]
+texture_filter = 1
+material = SubResource("ShaderMaterial_hlxdl")
+position = Vector2(142, 72)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_2lrjf")

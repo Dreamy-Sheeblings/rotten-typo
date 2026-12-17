@@ -41,10 +41,10 @@ func text_disappear():
 	var disappear_tween = create_tween()
 	disappear_tween.set_parallel()
 	disappear_tween \
-			.tween_property(combo_count_label, "scale", Vector2.ZERO, 0.3) \
+			.tween_property(combo_count_label, "scale", Vector2.ZERO, 0.4) \
 			.set_ease(Tween.EASE_IN_OUT) \
 			.set_trans(Tween.TRANS_CIRC)
 	disappear_tween \
-			.tween_property(combo_label, "self_modulate", Color(1, 1, 1, 0), 0.3) \
+			.tween_property(combo_label, "self_modulate", Color(1, 1, 1, 0), 0.4) \
 			.set_ease(Tween.EASE_IN_OUT) \
 			.set_trans(Tween.TRANS_CIRC)
