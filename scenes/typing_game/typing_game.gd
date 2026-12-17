@@ -1,4 +1,8 @@
 extends Control
+class_name TypingGame
+
+@export var combo_counter: ComboCounter
+@export var score_counter: ScoreCounter
 
 @onready var typing_text: RichTextLabel = %TypingText
 @onready var input_field: LineEdit = %InputField
@@ -18,9 +22,11 @@ var backspace_lock_length := 0
 var cursor_display_index := 0
 var display_text := ""
 var previous_text := ""
-var combo_count: int = 0
 
-@export var combo_counter: ComboCounter
+var combo_count: int = 0
+var score: int = 0
+var scored_word_count := 0
+var word_started_at_usec: int = 0
 
 
 func _ready() -> void:
@@ -28,6 +34,7 @@ func _ready() -> void:
 	input_field.text_changed.connect(_on_text_changed)
 	input_field.modulate.a = 0.0
 	input_field.grab_focus()
+	word_started_at_usec = Time.get_ticks_usec()
 	update_display()
 
 
@@ -37,6 +44,8 @@ func on_window_queue_modified() -> void:
 
 
 func _on_text_changed(new_text: String) -> void:
+	if previous_text.is_empty() and not new_text.is_empty():
+		word_started_at_usec = Time.get_ticks_usec()
 	new_text = _limit_overflow_input(new_text)
 	if input_field.text != new_text:
 		input_field.text = new_text
@@ -45,6 +54,7 @@ func _on_text_changed(new_text: String) -> void:
 	current_index = new_text.length()
 
 	update_combo(new_text)
+	_update_score_for_completed_words(new_text)
 
 	# Lock everything up to the latest space.
 	if new_text.ends_with(" "):
@@ -54,6 +64,49 @@ func _on_text_changed(new_text: String) -> void:
 	keyword_manager.check_keywords(paragraph, new_text)
 
 	update_display()
+
+
+func _update_score_for_completed_words(text: String) -> void:
+	var typed_words := text.strip_edges().split(" ", false)
+	var expected_words := paragraph.split(" ", false)
+	var completed_word_count := text.count(" ")
+	for word_index in range(mini(typed_words.size(), expected_words.size())):
+		if typed_words[word_index].length() >= expected_words[word_index].length():
+			completed_word_count = maxi(completed_word_count, word_index + 1)
+	if text.length() >= paragraph.length():
+		completed_word_count = maxi(completed_word_count, expected_words.size())
+
+	while scored_word_count < completed_word_count and scored_word_count < expected_words.size():
+		var expected_word: String = expected_words[scored_word_count]
+		var typed_word := ""
+		if scored_word_count < typed_words.size():
+			typed_word = typed_words[scored_word_count]
+		add_word_score(expected_word, typed_word)
+		scored_word_count += 1
+		word_started_at_usec = Time.get_ticks_usec()
+
+
+func add_word_score(expected_word: String, typed_word: String) -> void:
+	var correct_characters := 0
+	for index in range(mini(expected_word.length(), typed_word.length())):
+		if expected_word[index] == typed_word[index]:
+			correct_characters += 1
+
+	var compared_characters := maxi(expected_word.length(), typed_word.length())
+	if compared_characters == 0:
+		return
+	var accuracy := float(correct_characters) / compared_characters
+	var elapsed_seconds := maxf(
+		float(Time.get_ticks_usec() - word_started_at_usec) / 1_000_000.0,
+		0.001,
+	)
+	var characters_per_second := float(typed_word.length()) / elapsed_seconds
+	var combo_multiplier := maxi(combo_count, 1)
+	var word_points := roundi(
+		characters_per_second * accuracy * 10.0 * combo_multiplier
+	)
+	score += word_points
+	score_counter.set_score(score)
 
 
 func _get_backspace_lock_length(text: String) -> int:
@@ -216,6 +269,10 @@ func reset_typing() -> void:
 	current_index = 0
 	previous_text = ""
 	combo_count = 0
+	score = 0
+	scored_word_count = 0
+	word_started_at_usec = Time.get_ticks_usec()
+	score_counter.set_score(score)
 	input_field.clear()
 	combo_counter.update_combo(combo_count)
 	keyword_manager.reset_triggered_rules()

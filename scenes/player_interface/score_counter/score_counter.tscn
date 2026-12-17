@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://n55l6xtary5t"]
+
+[ext_resource type="FontFile" uid="uid://d0qx4wtgdt7a" path="res://assets/font/KarenFat.ttf" id="1_7rd1g"]
+[ext_resource type="Script" uid="uid://og3fm0bbhjyx" path="res://scenes/player_interface/score_counter/score_counter.gd" id="1_o5s85"]
+
+[node name="ScoreCounter" type="Control" unique_id=285223480]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -528.0
+offset_bottom = -299.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_o5s85")
+
+[node name="ScoreCountLabel" type="RichTextLabel" parent="." unique_id=443440480]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 109.0
+offset_bottom = 56.0
+theme_override_fonts/normal_font = ExtResource("1_7rd1g")
+bbcode_enabled = true
+text = "[wave amp=15 freq=10]100"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1

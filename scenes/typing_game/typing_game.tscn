@@ -6,8 +6,9 @@
 [ext_resource type="Resource" uid="uid://cbvymutf41k2m" path="res://data/keyword_rule/entries/six_seven.tres" id="4_5sq1k"]
 [ext_resource type="Resource" uid="uid://c0o2o2e8ge75j" path="res://data/keyword_rule/entries/skibd.tres" id="5_o172u"]
 [ext_resource type="PackedScene" uid="uid://cr8774w8r01iv" path="res://scenes/player_interface/combo_counter/combo_counter.tscn" id="6_5sq1k"]
+[ext_resource type="PackedScene" uid="uid://n55l6xtary5t" path="res://scenes/player_interface/score_counter/score_counter.tscn" id="7_o172u"]
 
-[node name="TypingGame" type="Control" unique_id=1492260640 node_paths=PackedStringArray("combo_counter")]
+[node name="TypingGame" type="Control" unique_id=1492260640 node_paths=PackedStringArray("combo_counter", "score_counter")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -16,6 +17,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_b76rl")
 combo_counter = NodePath("ComboCounter")
+score_counter = NodePath("ScoreCounter")
 
 [node name="KeywordManager" parent="." unique_id=1003845467 instance=ExtResource("2_qprt2")]
 keyword_rules = Array[ExtResource("3_ir80k")]([ExtResource("4_5sq1k"), ExtResource("5_o172u")])
@@ -56,3 +58,10 @@ offset_left = 510.0
 offset_top = 267.0
 offset_right = 599.0
 offset_bottom = 330.0
+
+[node name="ScoreCounter" parent="." unique_id=285223480 instance=ExtResource("7_o172u")]
+layout_mode = 1
+offset_left = 45.0
+offset_top = 261.0
+offset_right = -487.0
+offset_bottom = -39.0
