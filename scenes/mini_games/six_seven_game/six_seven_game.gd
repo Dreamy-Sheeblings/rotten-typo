@@ -20,6 +20,7 @@ func _input(event: InputEvent) -> void:
 
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == expected_key:
+			get_viewport().set_input_as_handled()
 			on_correct_input()
 
 

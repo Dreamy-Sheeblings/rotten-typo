@@ -14,6 +14,7 @@ const MAX_OVERFLOW_CHARACTERS := 5
 var paragraph := "The six or seven quick brown fox jumps over the toilet dog."
 var current_index := 0
 var locked_length := 0
+var backspace_lock_length := 0
 var cursor_display_index := 0
 var display_text := ""
 var previous_text := ""
@@ -48,10 +49,37 @@ func _on_text_changed(new_text: String) -> void:
 	# Lock everything up to the latest space.
 	if new_text.ends_with(" "):
 		locked_length = new_text.length()
+	backspace_lock_length = _get_backspace_lock_length(new_text)
 
 	keyword_manager.check_keywords(paragraph, new_text)
 
 	update_display()
+
+
+func _get_backspace_lock_length(text: String) -> int:
+	var target_index := 0
+	var input_index := 0
+	var first_error := -1
+
+	while target_index < paragraph.length() and input_index < text.length():
+		if paragraph[target_index] == " " and text[input_index] != " ":
+			while input_index < text.length() and text[input_index] != " ":
+				if input_index >= locked_length and first_error < 0:
+					first_error = input_index
+				input_index += 1
+			if input_index < text.length():
+				input_index += 1
+			target_index += 1
+		else:
+			if input_index >= locked_length and text[input_index] != paragraph[target_index] \
+					and first_error < 0:
+				first_error = input_index
+			target_index += 1
+			input_index += 1
+
+	if first_error >= 0:
+		return first_error
+	return text.length()
 
 
 func update_combo(new_text: String) -> void:
@@ -112,7 +140,7 @@ func update_display() -> void:
 	var i := 0
 	while i < paragraph.length():
 		var character := paragraph[i]
-		if character == " " and input_index < current_index and input_field.text[input_index] != " ":
+		if character == " " && input_index < current_index && input_field.text[input_index] != " ":
 			# Keep extra keystrokes after the completed word until the player types a space.
 			var overflow_count := 0
 			while input_index < current_index and input_field.text[input_index] != " ":
@@ -184,10 +212,12 @@ func _add_display_character(character: String, color: String) -> void:
 
 func reset_typing() -> void:
 	locked_length = 0
+	backspace_lock_length = 0
 	current_index = 0
 	previous_text = ""
 	combo_count = 0
 	input_field.clear()
+	combo_counter.update_combo(combo_count)
 	keyword_manager.reset_triggered_rules()
 	update_display()
 
@@ -205,7 +235,7 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventKey:
 		if event.pressed and event.keycode == KEY_BACKSPACE:
 			if input_field.has_focus():
-				if input_field.text.length() <= locked_length:
+				if input_field.text.length() <= backspace_lock_length:
 					get_viewport().set_input_as_handled()
 	if event.is_action_pressed("ui_accept"):
 		if current_index >= paragraph.length():
