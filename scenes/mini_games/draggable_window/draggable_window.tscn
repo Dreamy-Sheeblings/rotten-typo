@@ -85,6 +85,10 @@ offset_bottom = 116.0
 pivot_offset_ratio = Vector2(0.5, 0.5)
 script = ExtResource("1_g6ee3")
 
+[node name="SfxPlayer" type="AudioStreamPlayer" parent="." unique_id=696986719]
+autoplay = true
+bus = &"SFX"
+
 [node name="AnimPlayer" type="AnimationPlayer" parent="." unique_id=1442027292]
 libraries/ = SubResource("AnimationLibrary_ueqxk")
 autoplay = &"appear"

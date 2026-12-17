@@ -3,11 +3,15 @@
 [ext_resource type="PackedScene" uid="uid://cfv3qf601d0c8" path="res://scenes/mini_games/draggable_window/draggable_window.tscn" id="1_y61yg"]
 [ext_resource type="Script" uid="uid://csb568qk6rsea" path="res://scenes/mini_games/skibidi_game/skibidi_game.gd" id="2_xlr2r"]
 [ext_resource type="PackedScene" uid="uid://bl6orjf43h2tv" path="res://scenes/mini_games/skibidi_game/skibidi_mole/skibidi_mole.tscn" id="3_bwfil"]
+[ext_resource type="AudioStream" uid="uid://bij32ms41kx35" path="res://assets/audio/sfx/skibidi-toilet.mp3" id="3_nfj68"]
 
 [node name="SkibidiGame" unique_id=1413924148 instance=ExtResource("1_y61yg")]
 script = ExtResource("2_xlr2r")
 
-[node name="Panel" parent="." index="1" unique_id=48724561]
+[node name="SfxPlayer" parent="." index="0" unique_id=696986719]
+stream = ExtResource("3_nfj68")
+
+[node name="Panel" parent="." index="2" unique_id=48724561]
 offset_right = 239.0
 
 [node name="Title" parent="Panel/VBoxContainer/TitleBar/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(757375024) index="0" unique_id=286367094]

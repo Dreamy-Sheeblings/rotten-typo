@@ -2,12 +2,19 @@
 
 [ext_resource type="PackedScene" uid="uid://cfv3qf601d0c8" path="res://scenes/mini_games/draggable_window/draggable_window.tscn" id="1_y85ew"]
 [ext_resource type="Script" uid="uid://cs83egb0gjifp" path="res://scenes/mini_games/six_seven_game/six_seven_game.gd" id="2_a8fen"]
+[ext_resource type="AudioStream" uid="uid://bf2fwbj35b0bt" path="res://assets/audio/sfx/six-seven.mp3" id="3_hpbn0"]
 
 [node name="SixSevenGame" unique_id=1413924148 instance=ExtResource("1_y85ew")]
 offset_bottom = 158.0
 script = ExtResource("2_a8fen")
 
-[node name="Panel" parent="." index="1" unique_id=48724561]
+[node name="SfxPlayer" parent="." index="0" unique_id=696986719]
+stream = ExtResource("3_hpbn0")
+volume_db = 5.0
+pitch_scale = 1.1
+autoplay = true
+
+[node name="Panel" parent="." index="2" unique_id=48724561]
 offset_bottom = 162.0
 
 [node name="Title" parent="Panel/VBoxContainer/TitleBar/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(757375024) index="0" unique_id=286367094]
