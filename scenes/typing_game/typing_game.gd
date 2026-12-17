@@ -16,6 +16,10 @@ var current_index := 0
 var locked_length := 0
 var cursor_display_index := 0
 var display_text := ""
+var previous_text := ""
+var combo_count: int = 0
+
+@export var combo_counter: ComboCounter
 
 
 func _ready() -> void:
@@ -39,6 +43,8 @@ func _on_text_changed(new_text: String) -> void:
 
 	current_index = new_text.length()
 
+	update_combo(new_text)
+
 	# Lock everything up to the latest space.
 	if new_text.ends_with(" "):
 		locked_length = new_text.length()
@@ -46,6 +52,31 @@ func _on_text_changed(new_text: String) -> void:
 	keyword_manager.check_keywords(paragraph, new_text)
 
 	update_display()
+
+
+func update_combo(new_text: String) -> void:
+	# Ignore deletions and unchanged text.
+	if new_text.length() <= previous_text.length():
+		previous_text = new_text
+		return
+
+	var last_index := new_text.length() - 1
+	var typed_character := new_text[last_index]
+
+	previous_text = new_text
+
+	# Ignore spaces.
+	if typed_character == " ":
+		return
+
+	var expected_character := paragraph[last_index]
+
+	if typed_character == expected_character:
+		combo_count += 1
+		combo_counter.update_combo(combo_count)
+	else:
+		combo_count = 0
+		combo_counter.update_combo(combo_count)
 
 
 func _limit_overflow_input(text: String) -> String:
@@ -154,6 +185,8 @@ func _add_display_character(character: String, color: String) -> void:
 func reset_typing() -> void:
 	locked_length = 0
 	current_index = 0
+	previous_text = ""
+	combo_count = 0
 	input_field.clear()
 	keyword_manager.reset_triggered_rules()
 	update_display()

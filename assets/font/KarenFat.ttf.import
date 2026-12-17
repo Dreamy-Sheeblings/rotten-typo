@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://kcmnhbcrw1hb"
-path="res://.godot/imported/Rockboxcond12.ttf-6ec46e755c0cb4bc7bf74c19c1d5cac8.fontdata"
+uid="uid://d0qx4wtgdt7a"
+path="res://.godot/imported/KarenFat.ttf-de20f051ca9c448b49d4a92e2c60e8cf.fontdata"
 
 [deps]
 
-source_file="res://resources/theme/Rockboxcond12.ttf"
-dest_files=["res://.godot/imported/Rockboxcond12.ttf-6ec46e755c0cb4bc7bf74c19c1d5cac8.fontdata"]
+source_file="res://assets/font/KarenFat.ttf"
+dest_files=["res://.godot/imported/KarenFat.ttf-de20f051ca9c448b49d4a92e2c60e8cf.fontdata"]
 
 [params]
 
