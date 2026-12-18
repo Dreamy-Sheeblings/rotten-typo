@@ -12,16 +12,18 @@ script = ExtResource("2_xlr2r")
 stream = ExtResource("3_nfj68")
 
 [node name="Panel" parent="." index="2" unique_id=48724561]
-offset_right = 239.0
+offset_right = 213.0
+offset_bottom = 174.0
 
 [node name="Title" parent="Panel/VBoxContainer/TitleBar/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(757375024) index="0" unique_id=286367094]
 text = "Skibidi"
 
 [node name="SkibidiMole" parent="Panel/VBoxContainer/MarginContainer/VBoxContainer/ContentContainer" parent_id_path=PackedInt32Array(31227534) index="0" unique_id=1186828229 instance=ExtResource("3_bwfil")]
-position = Vector2(46, 39)
+unique_name_in_owner = true
+position = Vector2(34, 66)
 
 [node name="SkibidiMole2" parent="Panel/VBoxContainer/MarginContainer/VBoxContainer/ContentContainer" parent_id_path=PackedInt32Array(31227534) index="1" unique_id=1674145255 instance=ExtResource("3_bwfil")]
-position = Vector2(122, 39)
+position = Vector2(101, 66)
 
 [node name="SkibidiMole3" parent="Panel/VBoxContainer/MarginContainer/VBoxContainer/ContentContainer" parent_id_path=PackedInt32Array(31227534) index="2" unique_id=1308453113 instance=ExtResource("3_bwfil")]
-position = Vector2(197, 39)
+position = Vector2(163, 64)
