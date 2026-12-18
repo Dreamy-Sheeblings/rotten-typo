@@ -4,8 +4,11 @@
 [ext_resource type="Script" uid="uid://csb568qk6rsea" path="res://scenes/mini_games/skibidi_game/skibidi_game.gd" id="2_xlr2r"]
 [ext_resource type="PackedScene" uid="uid://bl6orjf43h2tv" path="res://scenes/mini_games/skibidi_game/skibidi_mole/skibidi_mole.tscn" id="3_bwfil"]
 [ext_resource type="AudioStream" uid="uid://bij32ms41kx35" path="res://assets/audio/sfx/skibidi-toilet.mp3" id="3_nfj68"]
+[ext_resource type="PackedScene" uid="uid://c2ihnwd24wivb" path="res://scenes/mini_games/skibidi_game/hammer/hammer.tscn" id="5_q45gr"]
 
 [node name="SkibidiGame" unique_id=1413924148 instance=ExtResource("1_y61yg")]
+offset_right = 214.0
+offset_bottom = 176.0
 script = ExtResource("2_xlr2r")
 
 [node name="SfxPlayer" parent="." index="0" unique_id=696986719]
@@ -27,3 +30,6 @@ position = Vector2(101, 66)
 
 [node name="SkibidiMole3" parent="Panel/VBoxContainer/MarginContainer/VBoxContainer/ContentContainer" parent_id_path=PackedInt32Array(31227534) index="2" unique_id=1308453113 instance=ExtResource("3_bwfil")]
 position = Vector2(163, 64)
+
+[node name="Hammer" parent="." index="3" unique_id=1312753076 instance=ExtResource("5_q45gr")]
+position = Vector2(96, 57)
