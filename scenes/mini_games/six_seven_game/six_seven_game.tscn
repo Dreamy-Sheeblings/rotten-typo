@@ -11,6 +11,10 @@
 [ext_resource type="Shader" uid="uid://ddeknqq5c6ios" path="res://scenes/mini_games/six_seven_game/bright.gdshader" id="7_hlxdl"]
 [ext_resource type="Texture2D" uid="uid://dttp10r7k0m6" path="res://scenes/mini_games/six_seven_game/art/seven_67.png" id="8_2lrjf"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g6ee3"]
+bg_color = Color(0.6117647, 0.22745098, 0.007843138, 1)
+corner_detail = 20
+
 [sub_resource type="Animation" id="Animation_6udgc"]
 length = 0.001
 tracks/0/type = "value"
@@ -40,7 +44,7 @@ tracks/1/keys = {
 
 [sub_resource type="Animation" id="Animation_hlxdl"]
 resource_name = "squish"
-length = 0.39999999999999997
+length = 0.4
 loop_mode = 2
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -292,46 +296,45 @@ offset_bottom = 213.0
 [node name="Title" parent="Panel/VBoxContainer/TitleBar/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(757375024) index="0" unique_id=286367094]
 text = "Six Seven"
 
-[node name="BoyAnim" type="AnimationPlayer" parent="Panel/VBoxContainer/MarginContainer/VBoxContainer/ContentContainer" parent_id_path=PackedInt32Array(31227534) index="0" unique_id=1796343781]
+[node name="ContentContainer" parent="Panel/VBoxContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(63679047) index="0" unique_id=31227534]
+theme_override_styles/panel = SubResource("StyleBoxFlat_g6ee3")
+
+[node name="BoyAnim" type="AnimationPlayer" parent="Panel/VBoxContainer/MarginContainer/VBoxContainer/ContentContainer" index="0" unique_id=1796343781]
 libraries/ = SubResource("AnimationLibrary_hm58k")
 autoplay = &"squish"
 
-[node name="MiniAnimPlayer" type="AnimationPlayer" parent="Panel/VBoxContainer/MarginContainer/VBoxContainer/ContentContainer" parent_id_path=PackedInt32Array(31227534) index="1" unique_id=970691868]
+[node name="MiniAnimPlayer" type="AnimationPlayer" parent="Panel/VBoxContainer/MarginContainer/VBoxContainer/ContentContainer" index="1" unique_id=970691868]
 unique_name_in_owner = true
 libraries/ = SubResource("AnimationLibrary_ypd46")
 
-[node name="ColorRect2" type="ColorRect" parent="Panel/VBoxContainer/MarginContainer/VBoxContainer/ContentContainer" parent_id_path=PackedInt32Array(31227534) index="2" unique_id=1592715735]
-layout_mode = 2
-color = Color(0.90887314, 0.35856175, 0.037358895, 0.5647059)
-
-[node name="ColorRect" type="ColorRect" parent="Panel/VBoxContainer/MarginContainer/VBoxContainer/ContentContainer" parent_id_path=PackedInt32Array(31227534) index="3" unique_id=1558192430]
+[node name="ColorRect" type="ColorRect" parent="Panel/VBoxContainer/MarginContainer/VBoxContainer/ContentContainer" index="2" unique_id=1558192430]
 material = SubResource("ShaderMaterial_hm58k")
 layout_mode = 2
 color = Color(0.6118782, 0.22666287, 0.0077121826, 1)
 
-[node name="Boy" type="Sprite2D" parent="Panel/VBoxContainer/MarginContainer/VBoxContainer/ContentContainer" parent_id_path=PackedInt32Array(31227534) index="4" unique_id=694678172]
+[node name="Boy" type="Sprite2D" parent="Panel/VBoxContainer/MarginContainer/VBoxContainer/ContentContainer" index="3" unique_id=694678172]
 texture_filter = 1
 position = Vector2(89, 67)
 texture = ExtResource("4_6udgc")
 
-[node name="LeftHand" type="Sprite2D" parent="Panel/VBoxContainer/MarginContainer/VBoxContainer/ContentContainer" parent_id_path=PackedInt32Array(31227534) index="5" unique_id=20841434]
+[node name="LeftHand" type="Sprite2D" parent="Panel/VBoxContainer/MarginContainer/VBoxContainer/ContentContainer" index="4" unique_id=20841434]
 texture_filter = 1
 position = Vector2(145, 118)
 texture = ExtResource("5_hlxdl")
 
-[node name="RightHand" type="Sprite2D" parent="Panel/VBoxContainer/MarginContainer/VBoxContainer/ContentContainer" parent_id_path=PackedInt32Array(31227534) index="6" unique_id=1036606123]
+[node name="RightHand" type="Sprite2D" parent="Panel/VBoxContainer/MarginContainer/VBoxContainer/ContentContainer" index="5" unique_id=1036606123]
 texture_filter = 1
 position = Vector2(38, 148)
 texture = ExtResource("6_hm58k")
 
-[node name="Six" type="Sprite2D" parent="Panel/VBoxContainer/MarginContainer/VBoxContainer/ContentContainer" parent_id_path=PackedInt32Array(31227534) index="7" unique_id=729048010]
+[node name="Six" type="Sprite2D" parent="Panel/VBoxContainer/MarginContainer/VBoxContainer/ContentContainer" index="6" unique_id=729048010]
 texture_filter = 1
 material = SubResource("ShaderMaterial_6udgc")
 position = Vector2(49, 67)
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("7_fwbmm")
 
-[node name="Seven" type="Sprite2D" parent="Panel/VBoxContainer/MarginContainer/VBoxContainer/ContentContainer" parent_id_path=PackedInt32Array(31227534) index="8" unique_id=1346883631]
+[node name="Seven" type="Sprite2D" parent="Panel/VBoxContainer/MarginContainer/VBoxContainer/ContentContainer" index="7" unique_id=1346883631]
 texture_filter = 1
 material = SubResource("ShaderMaterial_hlxdl")
 position = Vector2(142, 72)
