@@ -401,6 +401,82 @@ tracks/5/keys = {
 "values": [false, true]
 }
 
+[sub_resource type="Animation" id="Animation_ybgoi"]
+resource_name = "head_smashed_descend"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Head:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Head:position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 10), Vector2(0, 114)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Head:rotation")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Head:scale")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("SmashArea/Cls:disabled")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Head:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_l4jog"]
 _data = {
 &"RESET": SubResource("Animation_l4jog"),
@@ -408,7 +484,8 @@ _data = {
 &"head_idle": SubResource("Animation_j5ile"),
 &"head_non": SubResource("Animation_opxxb"),
 &"head_normal_descend": SubResource("Animation_pobgs"),
-&"head_smash": SubResource("Animation_ce1co")
+&"head_smash": SubResource("Animation_ce1co"),
+&"head_smashed_descend": SubResource("Animation_ybgoi")
 }
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ce1co"]
@@ -434,12 +511,15 @@ animations = [{
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_l4jog"]
-radius = 30.0
-height = 88.0
+radius = 48.0
+height = 96.0
 
 [node name="SkibidiMole" type="Node2D" unique_id=1713193454]
 scale = Vector2(0.5, 0.5)
 script = ExtResource("1_bng1m")
+
+[node name="DescendTimer" type="Timer" parent="." unique_id=2067144559]
+wait_time = 1.25
 
 [node name="AnimPlayer" type="AnimationPlayer" parent="." unique_id=171131448]
 libraries/ = SubResource("AnimationLibrary_l4jog")
@@ -462,6 +542,6 @@ metadata/_edit_lock_ = true
 [node name="SmashArea" type="Area2D" parent="." unique_id=381774968]
 
 [node name="Cls" type="CollisionShape2D" parent="SmashArea" unique_id=1180451516]
-position = Vector2(2, -20)
+position = Vector2(2, -4)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_l4jog")

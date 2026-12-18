@@ -4,32 +4,42 @@
 [ext_resource type="Script" uid="uid://csb568qk6rsea" path="res://scenes/mini_games/skibidi_game/skibidi_game.gd" id="2_xlr2r"]
 [ext_resource type="PackedScene" uid="uid://bl6orjf43h2tv" path="res://scenes/mini_games/skibidi_game/skibidi_mole/skibidi_mole.tscn" id="3_bwfil"]
 [ext_resource type="AudioStream" uid="uid://bij32ms41kx35" path="res://assets/audio/sfx/skibidi-toilet.mp3" id="3_nfj68"]
+[ext_resource type="Texture2D" uid="uid://d2n3r41qfy0cs" path="res://scenes/mini_games/skibidi_game/art/wall_skibd.png" id="4_mgqdh"]
 [ext_resource type="PackedScene" uid="uid://c2ihnwd24wivb" path="res://scenes/mini_games/skibidi_game/hammer/hammer.tscn" id="5_q45gr"]
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_q45gr"]
+texture = ExtResource("4_mgqdh")
+
 [node name="SkibidiGame" unique_id=1413924148 instance=ExtResource("1_y61yg")]
-offset_right = 214.0
-offset_bottom = 176.0
+offset_right = 198.0
+offset_bottom = 147.0
 script = ExtResource("2_xlr2r")
+target = 5
+total_time = 15.0
 
 [node name="SfxPlayer" parent="." index="0" unique_id=696986719]
 stream = ExtResource("3_nfj68")
 
 [node name="Panel" parent="." index="2" unique_id=48724561]
-offset_right = 213.0
-offset_bottom = 174.0
+offset_right = 198.0
+offset_bottom = 146.0
 
 [node name="Title" parent="Panel/VBoxContainer/TitleBar/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(757375024) index="0" unique_id=286367094]
 text = "Skibidi"
 
-[node name="SkibidiMole" parent="Panel/VBoxContainer/MarginContainer/VBoxContainer/ContentContainer" parent_id_path=PackedInt32Array(31227534) index="0" unique_id=1186828229 instance=ExtResource("3_bwfil")]
+[node name="ContentContainer" parent="Panel/VBoxContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(63679047) index="0" unique_id=31227534]
 unique_name_in_owner = true
-position = Vector2(34, 66)
+texture_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxTexture_q45gr")
 
-[node name="SkibidiMole2" parent="Panel/VBoxContainer/MarginContainer/VBoxContainer/ContentContainer" parent_id_path=PackedInt32Array(31227534) index="1" unique_id=1674145255 instance=ExtResource("3_bwfil")]
-position = Vector2(101, 66)
+[node name="SkibidiMole" parent="Panel/VBoxContainer/MarginContainer/VBoxContainer/ContentContainer" index="0" unique_id=1186828229 instance=ExtResource("3_bwfil")]
+position = Vector2(28, 50)
 
-[node name="SkibidiMole3" parent="Panel/VBoxContainer/MarginContainer/VBoxContainer/ContentContainer" parent_id_path=PackedInt32Array(31227534) index="2" unique_id=1308453113 instance=ExtResource("3_bwfil")]
-position = Vector2(163, 64)
+[node name="SkibidiMole2" parent="Panel/VBoxContainer/MarginContainer/VBoxContainer/ContentContainer" index="1" unique_id=1674145255 instance=ExtResource("3_bwfil")]
+position = Vector2(95, 50)
+
+[node name="SkibidiMole3" parent="Panel/VBoxContainer/MarginContainer/VBoxContainer/ContentContainer" index="2" unique_id=1308453113 instance=ExtResource("3_bwfil")]
+position = Vector2(162, 50)
 
 [node name="Hammer" parent="." index="3" unique_id=1312753076 instance=ExtResource("5_q45gr")]
 position = Vector2(96, 57)

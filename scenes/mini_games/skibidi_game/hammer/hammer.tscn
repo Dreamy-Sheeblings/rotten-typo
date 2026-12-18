@@ -44,7 +44,7 @@ tracks/2/keys = {
 
 [sub_resource type="Animation" id="Animation_l1f47"]
 resource_name = "smash"
-length = 0.39999999999999997
+length = 0.4
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -100,9 +100,9 @@ libraries/ = SubResource("AnimationLibrary_gf82h")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=1588356041]
 texture_filter = 1
+position = Vector2(58, -15.999998)
 rotation = -0.7853982
 texture = ExtResource("1_hqlxo")
 
 [node name="Cls" type="CollisionShape2D" parent="." unique_id=1466715321]
-position = Vector2(-61, 21)
 shape = SubResource("CircleShape2D_mgqdh")

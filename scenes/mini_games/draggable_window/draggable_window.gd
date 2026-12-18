@@ -6,7 +6,7 @@ class_name DraggableWindow
 @onready var close_button: Button = %CloseButton
 @onready var panel: Panel = $Panel
 @onready var time_bar: ProgressBar = %TimeBar
-
+@onready var content_container: PanelContainer = %ContentContainer
 @export var total_time: float = 10
 
 var window_id: int
