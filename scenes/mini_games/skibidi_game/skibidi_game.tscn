@@ -20,7 +20,7 @@ total_time = 15.0
 [node name="SfxPlayer" parent="." index="0" unique_id=696986719]
 stream = ExtResource("3_nfj68")
 
-[node name="Panel" parent="." index="2" unique_id=48724561]
+[node name="Panel" parent="." index="3" unique_id=48724561]
 offset_right = 198.0
 offset_bottom = 146.0
 
@@ -41,5 +41,5 @@ position = Vector2(95, 50)
 [node name="SkibidiMole3" parent="Panel/VBoxContainer/MarginContainer/VBoxContainer/ContentContainer" index="2" unique_id=1308453113 instance=ExtResource("3_bwfil")]
 position = Vector2(162, 50)
 
-[node name="Hammer" parent="." index="3" unique_id=1312753076 instance=ExtResource("5_q45gr")]
+[node name="Hammer" parent="." index="4" unique_id=1312753076 instance=ExtResource("5_q45gr")]
 position = Vector2(96, 57)

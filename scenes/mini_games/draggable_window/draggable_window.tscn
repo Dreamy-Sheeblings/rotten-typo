@@ -1,6 +1,11 @@
 [gd_scene format=3 uid="uid://cfv3qf601d0c8"]
 
 [ext_resource type="Script" uid="uid://cnvxyemfy1j6s" path="res://scenes/mini_games/draggable_window/draggable_window.gd" id="1_g6ee3"]
+[ext_resource type="AudioStream" uid="uid://b31htlrn25g1l" path="res://assets/audio/sfx/target_acquired.mp3" id="2_cyf4a"]
+[ext_resource type="AudioStream" uid="uid://s3nbvo8nyw8k" path="res://assets/audio/sfx/close_button_pop.mp3" id="2_kqhvk"]
+[ext_resource type="Texture2D" uid="uid://c5nn2r0iyngis" path="res://assets/art/ui/hover_close_button.png" id="3_k1swa"]
+[ext_resource type="Texture2D" uid="uid://cy8qrnehkmhsc" path="res://assets/art/ui/normal_close_button.png" id="3_ueqxk"]
+[ext_resource type="Texture2D" uid="uid://dcggawe73q24p" path="res://assets/art/ui/disabled_close_button.png" id="4_k1swa"]
 
 [sub_resource type="Animation" id="Animation_g6ee3"]
 length = 0.001
@@ -39,6 +44,18 @@ tracks/2/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("SfxPlayer:playing")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
 }
 
 [sub_resource type="Animation" id="Animation_2oao3"]
@@ -85,6 +102,18 @@ tracks/1/keys = {
 "args": [],
 "method": &"queue_free"
 }]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SfxPlayer:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
 }
 
 [sub_resource type="Animation" id="Animation_k1swa"]
@@ -163,6 +192,10 @@ script = ExtResource("1_g6ee3")
 autoplay = true
 bus = &"SFX"
 
+[node name="TargetAcquiredSfx" type="AudioStreamPlayer" parent="." unique_id=1649875254]
+stream = ExtResource("2_cyf4a")
+bus = &"SFX"
+
 [node name="AnimPlayer" type="AnimationPlayer" parent="." unique_id=1442027292]
 libraries/ = SubResource("AnimationLibrary_ueqxk")
 autoplay = &"appear"
@@ -214,13 +247,14 @@ layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
 
-[node name="CloseButton" type="Button" parent="Panel/VBoxContainer/TitleBar/MarginContainer/HBoxContainer" unique_id=778526943]
+[node name="CloseButton" type="TextureButton" parent="Panel/VBoxContainer/TitleBar/MarginContainer/HBoxContainer" unique_id=433620685]
 unique_name_in_owner = true
+texture_filter = 1
 layout_mode = 2
-mouse_filter = 1
-mouse_behavior_recursive = 2
-theme_override_font_sizes/font_size = 16
-text = "X"
+theme_override_sounds/pressed_sound = ExtResource("2_kqhvk")
+texture_normal = ExtResource("3_ueqxk")
+texture_hover = ExtResource("3_k1swa")
+texture_disabled = ExtResource("4_k1swa")
 
 [node name="MarginContainer" type="MarginContainer" parent="Panel/VBoxContainer" unique_id=917726565]
 layout_mode = 2

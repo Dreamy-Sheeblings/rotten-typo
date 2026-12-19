@@ -3,13 +3,15 @@ class_name DraggableWindow
 
 @onready var anim_player: AnimationPlayer = $AnimPlayer
 @onready var title_bar: PanelContainer = %TitleBar
-@onready var close_button: Button = %CloseButton
+@onready var close_button: TextureButton = %CloseButton
 @onready var panel: Panel = $Panel
 @onready var time_bar: ProgressBar = %TimeBar
 # Use a node path here because this script is also inherited by mini-game
 # scenes, where inherited unique-name lookups may not resolve reliably.
 @onready var content_container: PanelContainer = $Panel/VBoxContainer/MarginContainer/VBoxContainer/ContentContainer
 @export var total_time: float = 10
+
+@onready var target_acquired_sfx: AudioStreamPlayer = $TargetAcquiredSfx
 
 var window_id: int
 var dragging: bool = false
@@ -20,79 +22,80 @@ var target_acquired: bool = false
 
 
 func _init() -> void:
-	window_id = get_instance_id()
-	WindowManager.add_window(window_id)
+    window_id = get_instance_id()
+    WindowManager.add_window(window_id)
 
 
 func _ready() -> void:
-	time_left = total_time
-	time_bar.min_value = 0.0
-	time_bar.max_value = 100.0
-	time_bar.value = 0.0
-	focus_mode = Control.FOCUS_CLICK
-	active = true
-	add_to_group("draggable_windows")
-	title_bar.gui_input.connect(on_title_bar_gui_input)
-	close_button.disabled = true
-	close_button.pressed.connect(on_close_button_pressed)
-	call_deferred("grab_focus")
-	WindowManager.window_queue_modified.connect(on_window_queue_modified)
-	tree_exiting.connect(
-		func():
-			WindowManager.remove_window(window_id),
-	)
+    time_left = total_time
+    time_bar.min_value = 0.0
+    time_bar.max_value = 100.0
+    time_bar.value = 0.0
+    focus_mode = Control.FOCUS_CLICK
+    active = true
+    add_to_group("draggable_windows")
+    title_bar.gui_input.connect(on_title_bar_gui_input)
+    close_button.disabled = true
+    close_button.pressed.connect(on_close_button_pressed)
+    call_deferred("grab_focus")
+    WindowManager.window_queue_modified.connect(on_window_queue_modified)
+    tree_exiting.connect(
+        func():
+            WindowManager.remove_window(window_id),
+    )
 
 
 func _process(delta: float) -> void:
-	if total_time <= 0.0:
-		time_left = 0.0
-		time_bar.value = 100.0
-		close_button.disabled = false
-		return
+    if total_time <= 0.0:
+        time_left = 0.0
+        time_bar.value = 100.0
+        close_button.disabled = false
+        return
 
-	time_left = maxf(0.0, time_left - delta)
-	time_bar.value = ((total_time - time_left) / total_time) * 100.0
-	if time_left <= 0.0:
-		close_button.disabled = false
+    time_left = maxf(0.0, time_left - delta)
+    time_bar.value = ((total_time - time_left) / total_time) * 100.0
+    if time_left <= 0.0:
+        close_button.disabled = false
 
 
 func on_window_queue_modified() -> void:
-	if WindowManager.window_queue[0] == window_id:
-		active = true
-	else:
-		active = false
+    if WindowManager.window_queue[0] == window_id:
+        active = true
+    else:
+        active = false
 
 
 func on_close_button_pressed() -> void:
-	close_window()
+    close_window()
 
 
 func close_window() -> void:
-	anim_player.play("disappear")
-	WindowManager.remove_window(window_id)
+    anim_player.play("disappear")
+    WindowManager.remove_window(window_id)
 
 
 func _input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-		if (
-			WindowManager.get_window_at_position(event.position) == window_id
-			and WindowManager.window_queue[0] != window_id
-		):
-			grab_focus()
-			move_to_front()
-			WindowManager.focus_window(window_id)
+    if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+        if (
+            WindowManager.get_window_at_position(event.position) == window_id
+            and WindowManager.window_queue[0] != window_id
+        ):
+            grab_focus()
+            move_to_front()
+            WindowManager.focus_window(window_id)
 
 
 func on_title_bar_gui_input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
-		dragging = event.pressed
-		if dragging:
-			drag_offset = global_position - event.global_position
-	elif event is InputEventMouseMotion and dragging:
-		global_position = event.global_position + drag_offset
+    if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+        dragging = event.pressed
+        if dragging:
+            drag_offset = global_position - event.global_position
+    elif event is InputEventMouseMotion and dragging:
+        global_position = event.global_position + drag_offset
 
 
 func acquire_target() -> void:
-	target_acquired = true
-	anim_player.play("hide_timebar")
-	close_button.disabled = false
+    target_acquired_sfx.play()
+    target_acquired = true
+    anim_player.play("hide_timebar")
+    close_button.disabled = false

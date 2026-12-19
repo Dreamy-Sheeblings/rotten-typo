@@ -9,11 +9,15 @@
 [ext_resource type="Resource" uid="uid://cbvymutf41k2m" path="res://data/keyword_rule/entries/six_seven.tres" id="4_5sq1k"]
 [ext_resource type="AudioStream" uid="uid://ctwhpimh1xbw1" path="res://assets/audio/sfx/keyboard_typing_3.mp3" id="4_dl1ud"]
 [ext_resource type="AudioStream" uid="uid://dt2gchvb7h3tq" path="res://assets/audio/sfx/keyboard_typewriter.mp3" id="5_3qquk"]
+[ext_resource type="AudioStream" uid="uid://dj6ay0wmyqcav" path="res://assets/audio/sfx/keyboard_typing_4.mp3" id="5_fr0l4"]
 [ext_resource type="Resource" uid="uid://c0o2o2e8ge75j" path="res://data/keyword_rule/entries/skibd.tres" id="5_o172u"]
 [ext_resource type="PackedScene" uid="uid://cr8774w8r01iv" path="res://scenes/player_interface/combo_counter/combo_counter.tscn" id="6_5sq1k"]
+[ext_resource type="AudioStream" uid="uid://c5luoe5et1ihd" path="res://assets/audio/sfx/keyboard_typing_5.mp3" id="6_5vqnx"]
 [ext_resource type="AudioStream" uid="uid://d2pyr48p80cd3" path="res://assets/audio/sfx/error_typing.mp3" id="6_dl1ud"]
 [ext_resource type="AudioStream" uid="uid://bwhm0jtamd60e" path="res://assets/audio/sfx/keyboard_typing_error.mp3" id="7_3qquk"]
+[ext_resource type="AudioStream" uid="uid://bp38ueyrgmk2w" path="res://assets/audio/sfx/keyboard_typing_6.mp3" id="7_agvg4"]
 [ext_resource type="PackedScene" uid="uid://n55l6xtary5t" path="res://scenes/player_interface/score_counter/score_counter.tscn" id="7_o172u"]
+[ext_resource type="AudioStream" uid="uid://2ntetammownp" path="res://assets/audio/sfx/keyboard_typing_7.mp3" id="8_jsa8r"]
 
 [node name="TypingGame" type="Control" unique_id=1492260640 node_paths=PackedStringArray("combo_counter", "score_counter")]
 layout_mode = 3
@@ -25,7 +29,7 @@ grow_vertical = 2
 script = ExtResource("1_b76rl")
 combo_counter = NodePath("ComboCounter")
 score_counter = NodePath("ScoreCounter")
-type_key_sfx_list = Array[AudioStream]([ExtResource("2_2af8k"), ExtResource("3_upxe1"), ExtResource("4_dl1ud"), ExtResource("5_3qquk")])
+type_key_sfx_list = Array[AudioStream]([ExtResource("2_2af8k"), ExtResource("3_upxe1"), ExtResource("4_dl1ud"), ExtResource("5_fr0l4"), ExtResource("6_5vqnx"), ExtResource("7_agvg4"), ExtResource("8_jsa8r"), ExtResource("5_3qquk")])
 
 [node name="KeywordManager" parent="." unique_id=1003845467 instance=ExtResource("2_qprt2")]
 keyword_rules = Array[ExtResource("3_ir80k")]([ExtResource("4_5sq1k"), ExtResource("5_o172u")])
