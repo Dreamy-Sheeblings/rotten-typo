@@ -6,7 +6,9 @@ class_name DraggableWindow
 @onready var close_button: Button = %CloseButton
 @onready var panel: Panel = $Panel
 @onready var time_bar: ProgressBar = %TimeBar
-@onready var content_container: PanelContainer = %ContentContainer
+# Use a node path here because this script is also inherited by mini-game
+# scenes, where inherited unique-name lookups may not resolve reliably.
+@onready var content_container: PanelContainer = $Panel/VBoxContainer/MarginContainer/VBoxContainer/ContentContainer
 @export var total_time: float = 10
 
 var window_id: int

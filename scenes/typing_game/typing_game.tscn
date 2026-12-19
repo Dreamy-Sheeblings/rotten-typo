@@ -1,11 +1,18 @@
 [gd_scene format=3 uid="uid://b278i12tw6710"]
 
 [ext_resource type="Script" uid="uid://dotpdkwks2ldg" path="res://scenes/typing_game/typing_game.gd" id="1_b76rl"]
+[ext_resource type="AudioStream" uid="uid://chnmubi3kis1p" path="res://assets/audio/sfx/keyboard_typing_1.mp3" id="2_2af8k"]
 [ext_resource type="PackedScene" uid="uid://dgjygfdkb5tat" path="res://scenes/keyword_manager/keyword_manager.tscn" id="2_qprt2"]
 [ext_resource type="Script" uid="uid://xp34mn835qkx" path="res://data/keyword_rule/keyword_rule.gd" id="3_ir80k"]
+[ext_resource type="AudioStream" uid="uid://dduwcehc0o2l3" path="res://assets/audio/sfx/keyboard_typing_space.mp3" id="3_kaqvb"]
+[ext_resource type="AudioStream" uid="uid://begfkb36v4b1k" path="res://assets/audio/sfx/keyboard_typing_2.mp3" id="3_upxe1"]
 [ext_resource type="Resource" uid="uid://cbvymutf41k2m" path="res://data/keyword_rule/entries/six_seven.tres" id="4_5sq1k"]
+[ext_resource type="AudioStream" uid="uid://ctwhpimh1xbw1" path="res://assets/audio/sfx/keyboard_typing_3.mp3" id="4_dl1ud"]
+[ext_resource type="AudioStream" uid="uid://dt2gchvb7h3tq" path="res://assets/audio/sfx/keyboard_typewriter.mp3" id="5_3qquk"]
 [ext_resource type="Resource" uid="uid://c0o2o2e8ge75j" path="res://data/keyword_rule/entries/skibd.tres" id="5_o172u"]
 [ext_resource type="PackedScene" uid="uid://cr8774w8r01iv" path="res://scenes/player_interface/combo_counter/combo_counter.tscn" id="6_5sq1k"]
+[ext_resource type="AudioStream" uid="uid://d2pyr48p80cd3" path="res://assets/audio/sfx/error_typing.mp3" id="6_dl1ud"]
+[ext_resource type="AudioStream" uid="uid://bwhm0jtamd60e" path="res://assets/audio/sfx/keyboard_typing_error.mp3" id="7_3qquk"]
 [ext_resource type="PackedScene" uid="uid://n55l6xtary5t" path="res://scenes/player_interface/score_counter/score_counter.tscn" id="7_o172u"]
 
 [node name="TypingGame" type="Control" unique_id=1492260640 node_paths=PackedStringArray("combo_counter", "score_counter")]
@@ -18,9 +25,25 @@ grow_vertical = 2
 script = ExtResource("1_b76rl")
 combo_counter = NodePath("ComboCounter")
 score_counter = NodePath("ScoreCounter")
+type_key_sfx_list = Array[AudioStream]([ExtResource("2_2af8k"), ExtResource("3_upxe1"), ExtResource("4_dl1ud"), ExtResource("5_3qquk")])
 
 [node name="KeywordManager" parent="." unique_id=1003845467 instance=ExtResource("2_qprt2")]
 keyword_rules = Array[ExtResource("3_ir80k")]([ExtResource("4_5sq1k"), ExtResource("5_o172u")])
+
+[node name="TypeKeyAudioPlayer" type="AudioStreamPlayer" parent="." unique_id=1261541667]
+bus = &"SFX"
+
+[node name="SpaceKeySfx" type="AudioStreamPlayer" parent="." unique_id=1228618733]
+stream = ExtResource("3_kaqvb")
+bus = &"SFX"
+
+[node name="ErrorTypeSfx" type="AudioStreamPlayer" parent="." unique_id=1998808080]
+stream = ExtResource("7_3qquk")
+bus = &"SFX"
+
+[node name="LimitErrorTypeSfx" type="AudioStreamPlayer" parent="." unique_id=1671019317]
+stream = ExtResource("6_dl1ud")
+bus = &"SFX"
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=365055745]
 layout_mode = 1
