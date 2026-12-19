@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="KeywordRule" format=3 uid="uid://52bhl1iy6xei"]
+
+[ext_resource type="PackedScene" uid="uid://b455vdlxc0lpi" path="res://scenes/mini_games/skeleton_annoy/skeleton_annoy.tscn" id="1_lces4"]
+[ext_resource type="Script" uid="uid://xp34mn835qkx" path="res://data/keyword_rule/keyword_rule.gd" id="1_tin0c"]
+
+[resource]
+script = ExtResource("1_tin0c")
+id = "skeleton"
+keywords = Array[String](["skeleton", "bone", "skull", "shield"])
+inter_scene = ExtResource("1_lces4")
+metadata/_custom_type_script = "uid://xp34mn835qkx"

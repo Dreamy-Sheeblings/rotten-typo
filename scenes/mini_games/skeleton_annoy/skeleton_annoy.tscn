@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://b455vdlxc0lpi"]
+
+[ext_resource type="PackedScene" uid="uid://cfv3qf601d0c8" path="res://scenes/mini_games/draggable_window/draggable_window.tscn" id="1_x6uah"]
+[ext_resource type="AudioStream" uid="uid://dbuwdr7gynppj" path="res://scenes/mini_games/skeleton_annoy/skeleton_rahh.mp3" id="2_f0ajc"]
+[ext_resource type="Script" uid="uid://dh1aul0rttkl4" path="res://scenes/mini_games/skeleton_annoy/skeleton_annoy.gd" id="2_pk24q"]
+[ext_resource type="Texture2D" uid="uid://cxu8pyudsjgx5" path="res://scenes/mini_games/skeleton_annoy/skull.png" id="4_h5ycx"]
+
+[sub_resource type="Animation" id="Animation_v7d25"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Skull:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_eg3ek"]
+resource_name = "rahh"
+length = 6.05
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Skull:frame")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.36666667, 0.73333335, 1.1333333, 1.5666667, 2, 3, 3.2, 3.4, 3.6, 3.8, 4, 5, 5.133333, 5.266667, 5.4, 5.5333333, 5.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4kuf7"]
+_data = {
+&"RESET": SubResource("Animation_v7d25"),
+&"rahh": SubResource("Animation_eg3ek")
+}
+
+[node name="SkeletonAnnoy" unique_id=1413924148 instance=ExtResource("1_x6uah")]
+script = ExtResource("2_pk24q")
+total_time = 6.05
+
+[node name="SfxPlayer" parent="." index="0" unique_id=696986719]
+stream = ExtResource("2_f0ajc")
+
+[node name="Panel" parent="." index="3" unique_id=48724561]
+offset_right = 120.0
+offset_bottom = 157.0
+
+[node name="Title" parent="Panel/VBoxContainer/TitleBar/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(757375024) index="0" unique_id=286367094]
+text = "Skeleton"
+
+[node name="Skull" type="Sprite2D" parent="Panel/VBoxContainer/MarginContainer/VBoxContainer/ContentContainer" parent_id_path=PackedInt32Array(31227534) index="0" unique_id=2114123192]
+position = Vector2(56, 55)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("4_h5ycx")
+hframes = 2
+
+[node name="SkullAnimPlayer" type="AnimationPlayer" parent="Panel/VBoxContainer/MarginContainer/VBoxContainer/ContentContainer" parent_id_path=PackedInt32Array(31227534) index="1" unique_id=1362165350]
+libraries/ = SubResource("AnimationLibrary_4kuf7")
+autoplay = &"rahh"

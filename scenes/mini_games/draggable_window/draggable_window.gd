@@ -10,6 +10,7 @@ class_name DraggableWindow
 # scenes, where inherited unique-name lookups may not resolve reliably.
 @onready var content_container: PanelContainer = $Panel/VBoxContainer/MarginContainer/VBoxContainer/ContentContainer
 @export var total_time: float = 10
+var auto_focus_on_open: bool = true
 
 @onready var target_acquired_sfx: AudioStreamPlayer = $TargetAcquiredSfx
 
@@ -23,7 +24,6 @@ var target_acquired: bool = false
 
 func _init() -> void:
     window_id = get_instance_id()
-    WindowManager.add_window(window_id)
 
 
 func _ready() -> void:
@@ -37,8 +37,10 @@ func _ready() -> void:
     title_bar.gui_input.connect(on_title_bar_gui_input)
     close_button.disabled = true
     close_button.pressed.connect(on_close_button_pressed)
-    call_deferred("grab_focus")
     WindowManager.window_queue_modified.connect(on_window_queue_modified)
+    WindowManager.add_window(window_id, auto_focus_on_open)
+    if auto_focus_on_open:
+        call_deferred("grab_focus")
     tree_exiting.connect(
         func():
             WindowManager.remove_window(window_id),

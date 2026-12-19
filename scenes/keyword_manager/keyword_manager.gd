@@ -63,8 +63,9 @@ func trigger_rule(rule: KeywordRule) -> void:
 		instance.queue_free()
 		return
 
+	if instance is DraggableWindow:
+		instance.auto_focus_on_open = rule.auto_focus
 	effect_container.add_child(instance)
-	instance.grab_focus()
 
 	if instance is Control:
 		var viewport_size := get_viewport().get_visible_rect().size

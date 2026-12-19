@@ -20,7 +20,7 @@ const OVERFLOW_COLOR := "#e78284"
 const DEFAULT_COLOR := "#6c7086"
 const MAX_OVERFLOW_CHARACTERS := 5
 
-var paragraph := "The six or seven quick brown fox jumps over the toilet dog."
+var paragraph := "The six or seven quick brown skeleton jumps over the toilet dog."
 var current_index := 0
 var locked_length := 0
 var backspace_lock_length := 0

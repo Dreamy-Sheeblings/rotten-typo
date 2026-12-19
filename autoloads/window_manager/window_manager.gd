@@ -10,9 +10,12 @@ func _ready():
 		window_queue.push_back(0)
 
 
-func add_window(window_id: int) -> void:
+func add_window(window_id: int, should_focus: bool = true) -> void:
 	if not window_queue.has(window_id):
-		window_queue.push_front(window_id)
+		if should_focus:
+			window_queue.push_front(window_id)
+		else:
+			window_queue.push_back(window_id)
 		window_queue_modified.emit()
 
 
