@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dmnghkiwwdsjd"
-path="res://.godot/imported/head_smash_skibd.png-a7b382e82954df8e989081f6ba2d23c3.ctex"
+uid="uid://d2n3r41qfy0cs"
+path="res://.godot/imported/wall_skibd.png-0e436f4c154587073fcb201fe5dd5117.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://scenes/mini_games/skibidi_game/art/head_smash_skibd.png"
-dest_files=["res://.godot/imported/head_smash_skibd.png-a7b382e82954df8e989081f6ba2d23c3.ctex"]
+source_file="res://scenes/mini_games/skibidi_game/assets/art/wall_skibd.png"
+dest_files=["res://.godot/imported/wall_skibd.png-0e436f4c154587073fcb201fe5dd5117.ctex"]
 
 [params]
 

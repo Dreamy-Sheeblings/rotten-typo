@@ -1,10 +1,12 @@
 [gd_scene format=3 uid="uid://bl6orjf43h2tv"]
 
 [ext_resource type="Script" uid="uid://duqh71gk6gd1d" path="res://scenes/mini_games/skibidi_game/skibidi_mole/skibidi_mole.gd" id="1_bng1m"]
-[ext_resource type="Texture2D" uid="uid://lkoop5pgvpyk" path="res://scenes/mini_games/skibidi_game/art/toilet_skibd.png" id="2_icltm"]
-[ext_resource type="Texture2D" uid="uid://bcklyl7d26gwi" path="res://scenes/mini_games/skibidi_game/art/head_normal_skibd.png" id="3_icltm"]
-[ext_resource type="Texture2D" uid="uid://n1h7kdp7xgvk" path="res://scenes/mini_games/skibidi_game/art/toilet_front_skibd.png" id="3_l4jog"]
-[ext_resource type="Texture2D" uid="uid://dmnghkiwwdsjd" path="res://scenes/mini_games/skibidi_game/art/head_smash_skibd.png" id="4_l4jog"]
+[ext_resource type="Texture2D" uid="uid://lkoop5pgvpyk" path="res://scenes/mini_games/skibidi_game/assets/art/toilet_skibd.png" id="2_icltm"]
+[ext_resource type="AudioStream" uid="uid://040qo0r6yvnd" path="res://scenes/mini_games/skibidi_game/assets/sfx/bongo_skibd.mp3" id="2_j5ile"]
+[ext_resource type="Texture2D" uid="uid://bcklyl7d26gwi" path="res://scenes/mini_games/skibidi_game/assets/art/head_normal_skibd.png" id="3_icltm"]
+[ext_resource type="Texture2D" uid="uid://n1h7kdp7xgvk" path="res://scenes/mini_games/skibidi_game/assets/art/toilet_front_skibd.png" id="3_l4jog"]
+[ext_resource type="AudioStream" uid="uid://qi5m058oqpea" path="res://scenes/mini_games/skibidi_game/assets/sfx/shart_skibd.mp3" id="3_pobgs"]
+[ext_resource type="Texture2D" uid="uid://dmnghkiwwdsjd" path="res://scenes/mini_games/skibidi_game/assets/art/head_smash_skibd.png" id="4_l4jog"]
 
 [sub_resource type="Animation" id="Animation_l4jog"]
 length = 0.001
@@ -79,6 +81,18 @@ tracks/5/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [true]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("ShartSfx:playing")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
 }
 
 [sub_resource type="Animation" id="Animation_icltm"]
@@ -324,6 +338,18 @@ tracks/5/keys = {
 "update": 1,
 "values": [true]
 }
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("ShartSfx:playing")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
 
 [sub_resource type="Animation" id="Animation_ce1co"]
 resource_name = "head_smash"
@@ -517,6 +543,14 @@ height = 96.0
 [node name="SkibidiMole" type="Node2D" unique_id=1713193454]
 scale = Vector2(0.5, 0.5)
 script = ExtResource("1_bng1m")
+
+[node name="BonkSfx" type="AudioStreamPlayer" parent="." unique_id=496386597]
+stream = ExtResource("2_j5ile")
+bus = &"SFX"
+
+[node name="ShartSfx" type="AudioStreamPlayer" parent="." unique_id=1611035704]
+stream = ExtResource("3_pobgs")
+bus = &"SFX"
 
 [node name="DescendTimer" type="Timer" parent="." unique_id=2067144559]
 wait_time = 1.25

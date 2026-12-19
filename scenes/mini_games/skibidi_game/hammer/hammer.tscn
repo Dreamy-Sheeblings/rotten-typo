@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c2ihnwd24wivb"]
 
-[ext_resource type="Texture2D" uid="uid://l4jwib740kut" path="res://scenes/mini_games/skibidi_game/art/hammer.png" id="1_hqlxo"]
+[ext_resource type="Texture2D" uid="uid://l4jwib740kut" path="res://scenes/mini_games/skibidi_game/assets/art/hammer.png" id="1_hqlxo"]
 [ext_resource type="Script" uid="uid://c1w32f1dc3k1q" path="res://scenes/mini_games/skibidi_game/hammer/hammer.gd" id="1_l1f47"]
 
 [sub_resource type="Animation" id="Animation_hqlxo"]
