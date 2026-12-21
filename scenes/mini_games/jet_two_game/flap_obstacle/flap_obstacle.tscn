@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://c500fpi15oakh"]
+
+[ext_resource type="Script" uid="uid://bv31oj82n5jlo" path="res://scenes/mini_games/jet_two_game/flap_obstacle/flap_obstacle.gd" id="1_u257a"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jtjo7"]
+size = Vector2(20, 40)
+
+[node name="FlapObstacle" type="Area2D" unique_id=1606379111]
+script = ExtResource("1_u257a")
+
+[node name="Cls" type="CollisionShape2D" parent="." unique_id=142863613]
+shape = SubResource("RectangleShape2D_jtjo7")

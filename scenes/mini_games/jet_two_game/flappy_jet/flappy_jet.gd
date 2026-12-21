@@ -1,0 +1,53 @@
+class_name FlappyJet
+extends Area2D
+
+@export var flap_strength: float = -200.0
+@export var max_fall_speed: float = 500.0
+@export var jet_size: Vector2 = Vector2(40.0, 20.0)
+
+var velocity: float = 0.0
+var is_alive: bool = false
+
+
+func _physics_process(delta: float) -> void:
+	if not is_alive:
+		return
+
+	# Apply gravity
+	velocity += gravity * delta
+	velocity = minf(velocity, max_fall_speed)
+
+	# Move vertically
+	position.y += velocity * delta
+	_keep_inside_content()
+
+
+func _keep_inside_content() -> void:
+	var content_container := get_parent() as Control
+	if content_container == null:
+		return
+
+	var half_size := jet_size * 0.5
+	var min_y := half_size.y
+	var max_y := content_container.size.y - half_size.y
+	position.y = clampf(position.y, min_y, maxf(min_y, max_y))
+	if position.y <= min_y or position.y >= max_y:
+		velocity = 0.0
+
+
+func flap() -> void:
+	if not is_alive:
+		return
+
+	velocity = flap_strength
+
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("flap"):
+		if not is_alive:
+			is_alive = true
+		flap()
+
+
+func die() -> void:
+	is_alive = false

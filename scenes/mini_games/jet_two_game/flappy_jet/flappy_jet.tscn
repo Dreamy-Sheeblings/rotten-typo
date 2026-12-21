@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bd67ybygevw2b"]
+
+[ext_resource type="Script" uid="uid://cbqlig04pj36e" path="res://scenes/mini_games/jet_two_game/flappy_jet/flappy_jet.gd" id="1_jhwp3"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_iqoc7"]
+size = Vector2(40, 20)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dfs83"]
+height = 40.0
+
+[node name="FlappyJet" type="Area2D" unique_id=1410128740]
+gravity_space_override = 1
+script = ExtResource("1_jhwp3")
+
+[node name="Sprite" type="MeshInstance2D" parent="." unique_id=1019129421]
+mesh = SubResource("QuadMesh_iqoc7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1935047095]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_dfs83")

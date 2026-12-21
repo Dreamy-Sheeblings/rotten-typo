@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://dkye1dwy0bpjq"]
+
+[ext_resource type="PackedScene" uid="uid://cfv3qf601d0c8" path="res://scenes/mini_games/draggable_window/draggable_window.tscn" id="1_iqoc7"]
+[ext_resource type="Script" uid="uid://ih8u6m1ve0pl" path="res://scenes/mini_games/jet_two_game/jet_two_game.gd" id="2_2iljm"]
+[ext_resource type="PackedScene" uid="uid://bd67ybygevw2b" path="res://scenes/mini_games/jet_two_game/flappy_jet/flappy_jet.tscn" id="2_dfs83"]
+[ext_resource type="PackedScene" uid="uid://c500fpi15oakh" path="res://scenes/mini_games/jet_two_game/flap_obstacle/flap_obstacle.tscn" id="4_6pkco"]
+[ext_resource type="AudioStream" uid="uid://b3uweoamhmkqc" path="res://scenes/mini_games/jet_two_game/jet2.mp3" id="4_bgwea"]
+
+[node name="JetTwoGame" unique_id=1413924148 instance=ExtResource("1_iqoc7")]
+offset_right = 237.0
+offset_bottom = 210.0
+script = ExtResource("2_2iljm")
+obstacle_scene = ExtResource("4_6pkco")
+
+[node name="SfxPlayer" parent="." index="0" unique_id=696986719]
+stream = ExtResource("4_bgwea")
+
+[node name="SpawnTimer" type="Timer" parent="." index="3" unique_id=1772066452]
+wait_time = 2.5
+autostart = true
+
+[node name="Panel" parent="." index="4" unique_id=48724561]
+offset_right = 234.0
+offset_bottom = 209.0
+
+[node name="Title" parent="Panel/VBoxContainer/TitleBar/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(757375024) index="0" unique_id=286367094]
+text = "Jet Too"
+
+[node name="FlappyJet" parent="Panel/VBoxContainer/MarginContainer/VBoxContainer/ContentContainer" parent_id_path=PackedInt32Array(31227534) index="0" unique_id=1410128740 instance=ExtResource("2_dfs83")]
+position = Vector2(110, 72)
+
+[node name="Obstacles" type="Node2D" parent="Panel/VBoxContainer/MarginContainer/VBoxContainer/ContentContainer" parent_id_path=PackedInt32Array(31227534) index="1" unique_id=1848649623]
+unique_name_in_owner = true

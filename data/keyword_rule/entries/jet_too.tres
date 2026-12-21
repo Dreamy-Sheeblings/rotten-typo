@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="KeywordRule" format=3 uid="uid://cnjk68lrgh2vk"]
+
+[ext_resource type="Script" uid="uid://xp34mn835qkx" path="res://data/keyword_rule/keyword_rule.gd" id="1_1pu5b"]
+
+[resource]
+script = ExtResource("1_1pu5b")
+id = "jet_too"
+keywords = Array[String](["plane", "holiday", "chill", "fly", "jet", "discount"])
+metadata/_custom_type_script = "uid://xp34mn835qkx"
