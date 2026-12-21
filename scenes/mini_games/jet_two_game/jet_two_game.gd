@@ -5,11 +5,18 @@ class_name JetTwoGame
 
 @onready var spawn_timer: Timer = $SpawnTimer
 @onready var obstacles: Node2D = %Obstacles
+@onready var flappy_jet: FlappyJet = %FlappyJet
 
 
 func _ready() -> void:
 	super._ready()
 	spawn_timer.timeout.connect(on_spawn_timer_timeout)
+	flappy_jet.area_entered.connect(on_jet_area_entered)
+
+
+func on_jet_area_entered(area: Area2D) -> void:
+	if area is FlapObstacle:
+		area.collected()
 
 
 func on_spawn_timer_timeout() -> void:

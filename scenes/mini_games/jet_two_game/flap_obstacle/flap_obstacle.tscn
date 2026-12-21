@@ -1,12 +1,204 @@
 [gd_scene format=3 uid="uid://c500fpi15oakh"]
 
 [ext_resource type="Script" uid="uid://bv31oj82n5jlo" path="res://scenes/mini_games/jet_two_game/flap_obstacle/flap_obstacle.gd" id="1_u257a"]
+[ext_resource type="Shader" uid="uid://cgrsyy7ls3ll7" path="res://scenes/mini_games/jet_two_game/flap_obstacle/glow.gdshader" id="2_ck784"]
+[ext_resource type="Texture2D" uid="uid://bqwsa34aio7hn" path="res://scenes/mini_games/jet_two_game/assets/art/receipt.png" id="2_qh13b"]
+[ext_resource type="AudioStream" uid="uid://cldj0xjjq7d75" path="res://scenes/mini_games/jet_two_game/assets/sfx/ching_jettwo.mp3" id="2_xw0o1"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_jtjo7"]
-size = Vector2(20, 40)
+[sub_resource type="Animation" id="Animation_qh13b"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:skew")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.3, 0.3)]
+}
+
+[sub_resource type="Animation" id="Animation_ck784"]
+resource_name = "appear"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:skew")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.5690509975429023, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_fclcm"]
+resource_name = "collected"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:skew")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.5690509975429023]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.4),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"queue_free"
+}]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.3, 0.3), Vector2(0.5, 0.5)]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("ChingSfx")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_a262a"]
+resource_name = "disappear"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:skew")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, -1.5690509975429023]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.4),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"queue_free"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_xw0o1"]
+resource_name = "idle"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:skew")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.26666668, 0.5, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -0.8726646259971649, 0.8726646259971648, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xw0o1"]
+_data = {
+&"RESET": SubResource("Animation_qh13b"),
+&"appear": SubResource("Animation_ck784"),
+&"collected": SubResource("Animation_fclcm"),
+&"disappear": SubResource("Animation_a262a"),
+&"idle": SubResource("Animation_xw0o1")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_a262a"]
+shader = ExtResource("2_ck784")
+shader_parameter/sheet_frames = Vector2(1, 1)
+shader_parameter/shine_color = Color(1, 1, 0.25490198, 1)
+shader_parameter/progress = 0.55
+shader_parameter/width = 0.16
+shader_parameter/angle = 0.6
+shader_parameter/intensity = 1.5
+shader_parameter/bands = 1.0
+shader_parameter/band_gap = 0.12
+shader_parameter/band_falloff = 0.45
+shader_parameter/hardness = 0.0
+shader_parameter/tail_color = Color(1, 1, 0.3019608, 1)
+shader_parameter/auto_speed = 0.6150000292125
+shader_parameter/auto_pause = 1.0
+shader_parameter/outline_color = Color(0.93445575, 0.786847, 0.31209916, 1)
+shader_parameter/outline_width = 3.0
+shader_parameter/outline_intensity = 1.4170000673075
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ck784"]
+height = 36.0
 
 [node name="FlapObstacle" type="Area2D" unique_id=1606379111]
 script = ExtResource("1_u257a")
 
+[node name="ChingSfx" type="AudioStreamPlayer" parent="." unique_id=1161356112]
+stream = ExtResource("2_xw0o1")
+volume_db = -5.0
+bus = &"SFX"
+
+[node name="AnimPlayer" type="AnimationPlayer" parent="." unique_id=936865811]
+libraries/ = SubResource("AnimationLibrary_xw0o1")
+autoplay = &"appear"
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1407343678]
+texture_filter = 1
+material = SubResource("ShaderMaterial_a262a")
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("2_qh13b")
+
 [node name="Cls" type="CollisionShape2D" parent="." unique_id=142863613]
-shape = SubResource("RectangleShape2D_jtjo7")
+shape = SubResource("CapsuleShape2D_ck784")

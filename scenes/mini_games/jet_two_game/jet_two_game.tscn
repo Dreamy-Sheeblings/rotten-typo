@@ -4,7 +4,14 @@
 [ext_resource type="Script" uid="uid://ih8u6m1ve0pl" path="res://scenes/mini_games/jet_two_game/jet_two_game.gd" id="2_2iljm"]
 [ext_resource type="PackedScene" uid="uid://bd67ybygevw2b" path="res://scenes/mini_games/jet_two_game/flappy_jet/flappy_jet.tscn" id="2_dfs83"]
 [ext_resource type="PackedScene" uid="uid://c500fpi15oakh" path="res://scenes/mini_games/jet_two_game/flap_obstacle/flap_obstacle.tscn" id="4_6pkco"]
-[ext_resource type="AudioStream" uid="uid://b3uweoamhmkqc" path="res://scenes/mini_games/jet_two_game/jet2.mp3" id="4_bgwea"]
+[ext_resource type="AudioStream" uid="uid://b3uweoamhmkqc" path="res://scenes/mini_games/jet_two_game/assets/sfx/jet2.mp3" id="4_bgwea"]
+[ext_resource type="Shader" uid="uid://bb47hvpr8q6r" path="res://scenes/mini_games/jet_two_game/cloud.gdshader" id="5_lji3q"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yxnas"]
+shader = ExtResource("5_lji3q")
+shader_parameter/BackColor = Color(0, 0.4, 0.58, 1)
+shader_parameter/CloudColor = Color(0.18, 0.7, 0.87, 1)
+shader_parameter/speed = 3.0000001425
 
 [node name="JetTwoGame" unique_id=1413924148 instance=ExtResource("1_iqoc7")]
 offset_right = 237.0
@@ -26,8 +33,12 @@ offset_bottom = 209.0
 [node name="Title" parent="Panel/VBoxContainer/TitleBar/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(757375024) index="0" unique_id=286367094]
 text = "Jet Too"
 
-[node name="FlappyJet" parent="Panel/VBoxContainer/MarginContainer/VBoxContainer/ContentContainer" parent_id_path=PackedInt32Array(31227534) index="0" unique_id=1410128740 instance=ExtResource("2_dfs83")]
-position = Vector2(110, 72)
+[node name="ContentContainer" parent="Panel/VBoxContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(63679047) index="0" unique_id=31227534]
+material = SubResource("ShaderMaterial_yxnas")
 
-[node name="Obstacles" type="Node2D" parent="Panel/VBoxContainer/MarginContainer/VBoxContainer/ContentContainer" parent_id_path=PackedInt32Array(31227534) index="1" unique_id=1848649623]
+[node name="FlappyJet" parent="Panel/VBoxContainer/MarginContainer/VBoxContainer/ContentContainer" index="0" unique_id=1410128740 instance=ExtResource("2_dfs83")]
+unique_name_in_owner = true
+position = Vector2(100, 72)
+
+[node name="Obstacles" type="Node2D" parent="Panel/VBoxContainer/MarginContainer/VBoxContainer/ContentContainer" index="1" unique_id=1848649623]
 unique_name_in_owner = true

@@ -5,8 +5,11 @@ extends Area2D
 @export var max_fall_speed: float = 500.0
 @export var jet_size: Vector2 = Vector2(40.0, 20.0)
 
+@onready var anim_player: AnimationPlayer = $AnimPlayer
+
 var velocity: float = 0.0
 var is_alive: bool = false
+var flappable: bool = false
 
 
 func _physics_process(delta: float) -> void:
@@ -33,6 +36,8 @@ func _keep_inside_content() -> void:
 	position.y = clampf(position.y, min_y, maxf(min_y, max_y))
 	if position.y <= min_y or position.y >= max_y:
 		velocity = 0.0
+		if position.y >= max_y:
+			die()
 
 
 func flap() -> void:
@@ -42,12 +47,20 @@ func flap() -> void:
 	velocity = flap_strength
 
 
+func set_flappable(value: bool):
+	flappable = value
+
+
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("flap"):
-		if not is_alive:
+		if not is_alive and flappable:
 			is_alive = true
 		flap()
 
 
 func die() -> void:
 	is_alive = false
+	anim_player.play("crash")
+	await anim_player.animation_finished
+	position.y = 72
+	anim_player.play("appear")
