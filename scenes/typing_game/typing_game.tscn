@@ -19,6 +19,30 @@
 [ext_resource type="PackedScene" uid="uid://n55l6xtary5t" path="res://scenes/player_interface/score_counter/score_counter.tscn" id="7_o172u"]
 [ext_resource type="AudioStream" uid="uid://2ntetammownp" path="res://assets/audio/sfx/keyboard_typing_7.mp3" id="8_jsa8r"]
 [ext_resource type="Resource" uid="uid://52bhl1iy6xei" path="res://data/keyword_rule/entries/skeleton.tres" id="14_5vqnx"]
+[ext_resource type="Texture2D" uid="uid://cy8qrnehkmhsc" path="res://assets/art/ui/normal_close_button.png" id="18_agvg4"]
+[ext_resource type="Texture2D" uid="uid://c5nn2r0iyngis" path="res://assets/art/ui/hover_close_button.png" id="19_d2k4v"]
+[ext_resource type="Texture2D" uid="uid://dcggawe73q24p" path="res://assets/art/ui/disabled_close_button.png" id="20_bsgoa"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5vqnx"]
+bg_color = Color(0, 0.3529412, 0.6117647, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.105882354, 0.21176471, 0.3647059, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_agvg4"]
+bg_color = Color(0.3764706, 0.75686276, 0.8980392, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.105882354, 0.21176471, 0.3647059, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d2k4v"]
+content_margin_top = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.6, 0.6, 0.6, 0)
 
 [node name="TypingGame" type="Control" unique_id=1492260640 node_paths=PackedStringArray("combo_counter", "score_counter")]
 layout_mode = 3
@@ -50,25 +74,71 @@ bus = &"SFX"
 stream = ExtResource("6_dl1ud")
 bus = &"SFX"
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=365055745]
+[node name="Panel" type="Panel" parent="." unique_id=1537526755]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_5vqnx")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=147911616]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TitleBar" type="PanelContainer" parent="Panel/VBoxContainer" unique_id=1090027080]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_agvg4")
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/VBoxContainer/TitleBar" unique_id=1074101101]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 4
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/VBoxContainer/TitleBar/MarginContainer" unique_id=1305397084]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/VBoxContainer/TitleBar/MarginContainer/HBoxContainer" unique_id=554466966]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0.3529412, 0.6117647, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 30
+text = "Rotted Typo"
+
+[node name="Control" type="Control" parent="Panel/VBoxContainer/TitleBar/MarginContainer/HBoxContainer" unique_id=1804222586]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CloseButton" type="TextureButton" parent="Panel/VBoxContainer/TitleBar/MarginContainer/HBoxContainer" unique_id=1994350234]
+texture_filter = 1
+layout_mode = 2
+texture_normal = ExtResource("18_agvg4")
+texture_hover = ExtResource("19_d2k4v")
+texture_disabled = ExtResource("20_bsgoa")
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/VBoxContainer" unique_id=365055745]
+layout_mode = 2
+size_flags_vertical = 3
 theme_override_constants/margin_left = 16
-theme_override_constants/margin_top = 16
+theme_override_constants/margin_top = 8
 theme_override_constants/margin_right = 16
-theme_override_constants/margin_bottom = 16
+theme_override_constants/margin_bottom = 8
 
-[node name="InputField" type="LineEdit" parent="MarginContainer" unique_id=1988783517]
+[node name="InputField" type="LineEdit" parent="Panel/VBoxContainer/MarginContainer" unique_id=1988783517]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="TypingText" type="RichTextLabel" parent="MarginContainer" unique_id=705704582]
+[node name="TypingText" type="RichTextLabel" parent="Panel/VBoxContainer/MarginContainer" unique_id=705704582]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_d2k4v")
 bbcode_enabled = true
 text = "The quick brown fox jumps over the lazy dog."
 
