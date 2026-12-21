@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="KeywordRule" format=3 uid="uid://bkvo4rio3mlch"]
+
+[ext_resource type="PackedScene" uid="uid://dramgo768fsea" path="res://scenes/mini_games/foto_annoy/foto_annoy.tscn" id="1_6lbiq"]
+[ext_resource type="Script" uid="uid://xp34mn835qkx" path="res://data/keyword_rule/keyword_rule.gd" id="1_heuwp"]
+
+[resource]
+script = ExtResource("1_heuwp")
+id = "foto"
+keywords = Array[String](["photo", "printed", "pin", "alien"])
+inter_scene = ExtResource("1_6lbiq")
+metadata/_custom_type_script = "uid://xp34mn835qkx"

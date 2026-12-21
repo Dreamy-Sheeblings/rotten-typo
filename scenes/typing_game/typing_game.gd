@@ -21,7 +21,7 @@ const OVERFLOW_COLOR := "#FF5B42"
 const DEFAULT_COLOR := "#D5E8E6"
 const MAX_OVERFLOW_CHARACTERS := 5
 
-var paragraph := "The six or seven quick brown skeleton jumps over the toilet dog. adji ajdwi djaiw djawi awjdia daji dajwid"
+var paragraph := "The photo six or seven quick brown skeleton jumps over the toilet dog. adji ajdwi djaiw djawi awjdia daji dajwid"
 var current_index := 0
 var locked_length := 0
 var backspace_lock_length := 0
