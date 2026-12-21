@@ -9,11 +9,13 @@ var displayed_score: float = 0.0
 
 
 func _ready() -> void:
+	visible = false
 	score_count_label.text = "0"
 	score_count_label.pivot_offset = score_count_label.size / 2.0
 
 
 func set_score(value: int) -> void:
+	show()
 	if score_tween and score_tween.is_running():
 		score_tween.kill()
 

@@ -4,7 +4,7 @@ class_name TypingGame
 @export var combo_counter: ComboCounter
 @export var score_counter: ScoreCounter
 @export var type_key_sfx_list: Array[AudioStream]
-@export var ignored_keycodes: Array[int] = [KEY_ENTER, KEY_KP_ENTER]
+@export var ignored_keycodes: Array[int] = [KEY_ENTER, KEY_KP_ENTER, KEY_TAB]
 
 @onready var typing_text: RichTextLabel = %TypingText
 @onready var input_field: LineEdit = %InputField
@@ -50,6 +50,8 @@ func on_window_queue_modified() -> void:
 
 
 func _on_text_changed(new_text: String) -> void:
+	if typing_cursor.visible == false:
+		typing_cursor.show()
 	if previous_text.is_empty() and not new_text.is_empty():
 		word_started_at_usec = Time.get_ticks_usec()
 	new_text = _limit_overflow_input(new_text)
