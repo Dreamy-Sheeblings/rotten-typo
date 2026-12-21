@@ -21,7 +21,7 @@ const OVERFLOW_COLOR := "#FF5B42"
 const DEFAULT_COLOR := "#D5E8E6"
 const MAX_OVERFLOW_CHARACTERS := 5
 
-var paragraph := "The six or seven quick brown skeleton jumps over the toilet dog."
+var paragraph := "The six or seven quick brown skeleton jumps over the toilet dog. adji ajdwi djaiw djawi awjdia daji dajwid"
 var current_index := 0
 var locked_length := 0
 var backspace_lock_length := 0
@@ -243,36 +243,43 @@ func update_display() -> void:
 
 
 func update_cursor_position() -> void:
-	if display_text.is_empty():
-		return
-
 	# Find which visual line contains the cursor.
-	var line: int
-
-	if cursor_display_index < display_text.length():
-		line = typing_text.get_character_line(cursor_display_index)
-	else:
-		line = typing_text.get_character_line(display_text.length() - 1)
+	var line := 0
+	if not display_text.is_empty():
+		if cursor_display_index < display_text.length():
+			line = typing_text.get_character_line(cursor_display_index)
+		else:
+			line = typing_text.get_character_line(display_text.length() - 1)
 
 	# Get the first character index of this visual line.
-	var line_range := typing_text.get_line_range(line)
-	var line_start := line_range.x
+	var line_start := 0
+	if not display_text.is_empty():
+		var line_range := typing_text.get_line_range(line)
+		line_start = line_range.x
 
 	# Get the text between the beginning of this line
 	# and the current typing position.
-	var line_prefix := display_text.substr(line_start, cursor_display_index - line_start)
+	var line_prefix := display_text.substr(line_start, maxi(cursor_display_index - line_start, 0))
 
 	# Measure the entire substring to preserve kerning.
 	var font := typing_text.get_theme_font("normal_font")
 	var font_size := typing_text.get_theme_font_size("normal_font_size")
 
 	var cursor_x := font.get_string_size(line_prefix, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
+	var text_stylebox := typing_text.get_theme_stylebox("normal")
+	var content_left := text_stylebox.get_content_margin(SIDE_LEFT)
+	var content_top := text_stylebox.get_content_margin(SIDE_TOP)
 
 	# Get the vertical position of the current line.
 	var cursor_y := typing_text.get_line_offset(line)
 
 	# Position the cursor relative to the shared parent.
-	typing_cursor.position = typing_text.position + Vector2(cursor_x, cursor_y)
+	var cursor_canvas_position := typing_text.get_global_transform_with_canvas() \
+			* Vector2(content_left + cursor_x, content_top + cursor_y)
+	var cursor_parent_canvas_transform = typing_cursor \
+			.get_parent() \
+			.get_global_transform_with_canvas()
+	typing_cursor.position = cursor_parent_canvas_transform.affine_inverse() * cursor_canvas_position
 
 	typing_cursor.size.y = typing_text.get_line_height(line)
 
