@@ -18,13 +18,23 @@ func _ready() -> void:
 	flappy_jet.area_entered.connect(on_jet_area_entered)
 	flappy_jet.jet_started.connect(on_jet_started)
 	flappy_jet.jet_crashed.connect(on_jet_crashed)
+	activated.connect(on_activated)
+	deactivated.connect(on_deactivated)
+
+
+func on_activated() -> void:
+	flappy_jet.playable = true
+
+
+func on_deactivated() -> void:
+	flappy_jet.playable = false
 
 
 func on_jet_area_entered(area: Area2D) -> void:
 	if area is FlapObstacle:
 		area.collected()
 		remaining -= 1
-		print(remaining)
+
 		if remaining == 0:
 			acquire_target()
 

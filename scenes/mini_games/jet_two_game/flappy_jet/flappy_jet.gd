@@ -13,6 +13,7 @@ signal jet_crashed
 var velocity: float = 0.0
 var is_alive: bool = false
 var flappable: bool = false
+var playable: bool = true
 
 
 func _physics_process(delta: float) -> void:
@@ -55,6 +56,8 @@ func set_flappable(value: bool):
 
 
 func _input(event: InputEvent) -> void:
+	if not playable:
+		return
 	if event.is_action_pressed("flap"):
 		if not is_alive and flappable:
 			jet_started.emit()

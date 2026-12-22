@@ -1,6 +1,9 @@
 extends Control
 class_name DraggableWindow
 
+signal activated
+signal deactivated
+
 @onready var anim_player: AnimationPlayer = $AnimPlayer
 @onready var title_bar: PanelContainer = %TitleBar
 @onready var close_button: TextureButton = %CloseButton
@@ -68,8 +71,10 @@ func _process(delta: float) -> void:
 func on_window_queue_modified() -> void:
 	if WindowManager.window_queue[0] == window_id:
 		active = true
+		activated.emit()
 	else:
 		active = false
+		deactivated.emit()
 	var title_bar_style: StyleBoxFlat = title_bar.get_theme_stylebox("panel")
 	var background_color := title_bar_style.bg_color
 	background_color.b = 1.0 if active else 0.7254902
