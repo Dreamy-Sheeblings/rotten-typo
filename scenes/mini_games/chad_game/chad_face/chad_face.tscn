@@ -2,63 +2,46 @@
 
 [ext_resource type="Texture2D" uid="uid://cad161twnmek" path="res://scenes/mini_games/chad_game/chad_face/face_chad.png" id="1_ceq1x"]
 [ext_resource type="Script" uid="uid://ckhlble4olq6t" path="res://scenes/mini_games/chad_game/chad_face/chad_face.gd" id="1_pb8ly"]
+[ext_resource type="Texture2D" uid="uid://deipuf8rwyavk" path="res://scenes/mini_games/chad_game/chad_face/tut_chad.png" id="3_w16oh"]
+[ext_resource type="Texture2D" uid="uid://c32nj6qgf4hag" path="res://scenes/mini_games/chad_game/chad_hand/hand_chad.png" id="4_od3un"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_pb8ly"]
-atlas = ExtResource("1_ceq1x")
-region = Rect2(0, 0, 79, 113)
+[sub_resource type="Animation" id="Animation_w16oh"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Tutorial/Hand:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-3, 23.000002)]
+}
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_obt2b"]
-atlas = ExtResource("1_ceq1x")
-region = Rect2(79, 0, 79, 113)
+[sub_resource type="Animation" id="Animation_od3un"]
+resource_name = "tutorial"
+length = 0.8
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Tutorial/Hand:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.73333335),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-27, 14.000001), Vector2(20.999996, 35)]
+}
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_w16oh"]
-atlas = ExtResource("1_ceq1x")
-region = Rect2(158, 0, 79, 113)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_od3un"]
-atlas = ExtResource("1_ceq1x")
-region = Rect2(237, 0, 79, 113)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_urxsh"]
-atlas = ExtResource("1_ceq1x")
-region = Rect2(316, 0, 79, 113)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_80out"]
-atlas = ExtResource("1_ceq1x")
-region = Rect2(395, 0, 79, 113)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_nwkm3"]
-atlas = ExtResource("1_ceq1x")
-region = Rect2(474, 0, 79, 113)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_ah58a"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_pb8ly")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_obt2b")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_w16oh")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_od3un")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_urxsh")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_80out")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_nwkm3")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 5.0
-}]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_urxsh"]
+_data = {
+&"RESET": SubResource("Animation_w16oh"),
+&"tutorial": SubResource("Animation_od3un")
+}
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ceq1x"]
 radius = 7.10063
@@ -67,9 +50,17 @@ height = 63.558598
 [node name="ChadFace" type="Node2D" unique_id=1305786609]
 script = ExtResource("1_pb8ly")
 
-[node name="AnimSprite" type="AnimatedSprite2D" parent="." unique_id=888506163]
+[node name="AnimPlayer" type="AnimationPlayer" parent="." unique_id=1455627460]
+libraries/ = SubResource("AnimationLibrary_urxsh")
+autoplay = &"tutorial"
+
+[node name="TutorialTimer" type="Timer" parent="." unique_id=708830573]
+wait_time = 5.0
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=510677115]
 texture_filter = 1
-sprite_frames = SubResource("SpriteFrames_ah58a")
+texture = ExtResource("1_ceq1x")
+hframes = 7
 
 [node name="MewArea" type="Area2D" parent="." unique_id=1576931145]
 
@@ -77,3 +68,19 @@ sprite_frames = SubResource("SpriteFrames_ah58a")
 position = Vector2(1.0000005, 15.999999)
 rotation = -1.1580592
 shape = SubResource("CapsuleShape2D_ceq1x")
+
+[node name="Tutorial" type="Node2D" parent="." unique_id=1053134072]
+
+[node name="Line" type="Sprite2D" parent="Tutorial" unique_id=806757888]
+texture_filter = 1
+position = Vector2(2, 17)
+rotation = 0.40453783
+texture = ExtResource("3_w16oh")
+
+[node name="Hand" type="Sprite2D" parent="Tutorial" unique_id=1921498961]
+modulate = Color(2.5203042, 2.5203042, 2.5203042, 1)
+texture_filter = 1
+position = Vector2(-3, 23.000002)
+rotation = 0.38716692
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("4_od3un")

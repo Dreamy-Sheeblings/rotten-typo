@@ -22,7 +22,7 @@ const DEFAULT_COLOR := "#D5E8E6"
 const MAX_OVERFLOW_CHARACTERS := 5
 const CORRECTION_BONUS_DECAY_SECONDS := 30.0
 
-var paragraph := "The photo six or seven quick brown skeleton jumps over the toilet plane. adji ajdw"
+var paragraph := "The photo six or seven chad brown skeleton jumps over the toilet plane. adji ajdw"
 var current_index := 0
 var locked_length := 0
 var backspace_lock_length := 0
@@ -130,7 +130,7 @@ func _update_score_for_completed_words(text: String) -> void:
 			scored_word_count += 1
 			word_started_at_usec = Time.get_ticks_usec()
 		elif (
-				word_index < scored_word_count and not word_correction_bonus_awarded[word_index] \
+			word_index < scored_word_count and not word_correction_bonus_awarded[word_index] \
 					and word_initial_text[word_index] != expected_word
 			and typed_word == expected_word
 		):

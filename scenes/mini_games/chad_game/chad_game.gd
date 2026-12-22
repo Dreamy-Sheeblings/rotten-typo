@@ -2,6 +2,18 @@ extends DraggableWindow
 class_name ChadGame
 
 @onready var chad_hand: Area2D = $ChadHand
+@onready var chad_face: ChadFace = %ChadFace
+@onready var halo: ColorRect = %Halo
+
+
+func _ready() -> void:
+	super._ready()
+	chad_face.mew_done.connect(on_mew_done)
+
+
+func on_mew_done() -> void:
+	halo.show()
+	acquire_target()
 
 
 func _process(_delta: float) -> void:
