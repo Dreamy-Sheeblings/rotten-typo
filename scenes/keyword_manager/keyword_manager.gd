@@ -34,11 +34,23 @@ func check_keywords(paragraph_text: String, typed_text: String) -> void:
 			if target.is_empty():
 				continue
 
-			var keyword_position := paragraph_lower.find(target)
-			if keyword_position >= 0 and target_index >= keyword_position + target.length():
+			var keyword_end := _find_keyword_end(paragraph_lower, target)
+			if keyword_end >= 0 and target_index >= keyword_end:
 				triggered_rules.append(rule)
 				trigger_rule(rule)
 				break
+
+
+func _find_keyword_end(paragraph_lower: String, target: String) -> int:
+	var keyword_position := paragraph_lower.find(target)
+	if keyword_position < 0:
+		return -1
+
+	var keyword_end := keyword_position + target.length()
+	if keyword_end < paragraph_lower.length() \
+			and (paragraph_lower[keyword_end] == "." or paragraph_lower[keyword_end] == ","):
+		keyword_end += 1
+	return keyword_end
 
 
 func reset_triggered_rules() -> void:
