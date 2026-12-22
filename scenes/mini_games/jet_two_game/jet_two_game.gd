@@ -2,21 +2,42 @@ extends DraggableWindow
 class_name JetTwoGame
 
 @export var obstacle_scene: PackedScene
+@export var target: int = 5
 
 @onready var spawn_timer: Timer = $SpawnTimer
 @onready var obstacles: Node2D = %Obstacles
 @onready var flappy_jet: FlappyJet = %FlappyJet
 
+var remaining: int
+
 
 func _ready() -> void:
 	super._ready()
+	remaining = target
 	spawn_timer.timeout.connect(on_spawn_timer_timeout)
 	flappy_jet.area_entered.connect(on_jet_area_entered)
+	flappy_jet.jet_started.connect(on_jet_started)
+	flappy_jet.jet_crashed.connect(on_jet_crashed)
 
 
 func on_jet_area_entered(area: Area2D) -> void:
 	if area is FlapObstacle:
 		area.collected()
+		remaining -= 1
+		print(remaining)
+		if remaining == 0:
+			acquire_target()
+
+
+func on_jet_started() -> void:
+	spawn_timer.start()
+	spawn_obstacle()
+
+
+func on_jet_crashed() -> void:
+	spawn_timer.stop()
+	for obstacle in obstacles.get_children() as Array[FlapObstacle]:
+		obstacle.disappear()
 
 
 func on_spawn_timer_timeout() -> void:

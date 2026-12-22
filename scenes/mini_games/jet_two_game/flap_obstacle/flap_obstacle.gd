@@ -22,8 +22,12 @@ func collected() -> void:
 func _process(delta: float) -> void:
 	position.x -= horizontal_speed * delta
 	if position.x <= 60:
-		anim_player.play("disappear")
-		await anim_player.animation_finished
+		disappear()
+
+
+func disappear() -> void:
+	anim_player.play("disappear")
+	await anim_player.animation_finished
 
 
 func on_animation_finished(anim_name: StringName) -> void:

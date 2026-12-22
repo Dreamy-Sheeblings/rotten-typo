@@ -18,13 +18,14 @@ offset_right = 237.0
 offset_bottom = 210.0
 script = ExtResource("2_2iljm")
 obstacle_scene = ExtResource("4_6pkco")
+target = 5
+total_time = 20.0
 
 [node name="SfxPlayer" parent="." index="0" unique_id=696986719]
 stream = ExtResource("4_bgwea")
 
 [node name="SpawnTimer" type="Timer" parent="." index="3" unique_id=1772066452]
 wait_time = 2.5
-autostart = true
 
 [node name="Panel" parent="." index="4" unique_id=48724561]
 offset_right = 234.0

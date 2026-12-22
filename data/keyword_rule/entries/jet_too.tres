@@ -5,5 +5,5 @@
 [resource]
 script = ExtResource("1_1pu5b")
 id = "jet_too"
-keywords = Array[String](["plane", "holiday", "chill", "fly", "jet", "discount"])
+keywords = Array[String](["plane", "holiday", "chill", "fly", "jet", "discount", "darling"])
 metadata/_custom_type_script = "uid://xp34mn835qkx"

@@ -1,6 +1,9 @@
 class_name FlappyJet
 extends Area2D
 
+signal jet_started
+signal jet_crashed
+
 @export var flap_strength: float = -200.0
 @export var max_fall_speed: float = 500.0
 @export var jet_size: Vector2 = Vector2(40.0, 20.0)
@@ -54,11 +57,13 @@ func set_flappable(value: bool):
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("flap"):
 		if not is_alive and flappable:
+			jet_started.emit()
 			is_alive = true
 		flap()
 
 
 func die() -> void:
+	jet_crashed.emit()
 	is_alive = false
 	anim_player.play("crash")
 	await anim_player.animation_finished
