@@ -1,9 +1,12 @@
 [gd_resource type="Resource" script_class="KeywordRule" format=3 uid="uid://cnjk68lrgh2vk"]
 
 [ext_resource type="Script" uid="uid://xp34mn835qkx" path="res://data/keyword_rule/keyword_rule.gd" id="1_1pu5b"]
+[ext_resource type="PackedScene" uid="uid://dkye1dwy0bpjq" path="res://scenes/mini_games/jet_two_game/jet_two_game.tscn" id="1_poiqg"]
 
 [resource]
 script = ExtResource("1_1pu5b")
 id = "jet_too"
 keywords = Array[String](["plane", "holiday", "chill", "fly", "jet", "discount", "darling"])
+inter_scene = ExtResource("1_poiqg")
+auto_focus = true
 metadata/_custom_type_script = "uid://xp34mn835qkx"

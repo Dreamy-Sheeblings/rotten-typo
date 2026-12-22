@@ -153,20 +153,20 @@ _data = {
 }
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r7mce"]
-bg_color = Color(0.80784315, 1, 1, 1)
+bg_color = Color(0.30980393, 0.7176471, 0.7019608, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0, 0, 0, 1)
+border_color = Color(0.19215687, 0.19607843, 0.43529412, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g6ee3"]
-bg_color = Color(0.11764706, 0.6, 0.6, 1)
+bg_color = Color(0.3882353, 0.47843137, 0.7254902, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0, 0, 0, 1)
+border_color = Color(0.19215687, 0.19607843, 0.43529412, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2oao3"]
 bg_color = Color(0, 0.6431373, 0.8784314, 1)
@@ -233,8 +233,8 @@ layout_mode = 2
 [node name="Title" type="Label" parent="Panel/VBoxContainer/TitleBar/MarginContainer/HBoxContainer" unique_id=286367094]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0.19215687, 0.19607843, 0.43529412, 1)
+theme_override_colors/font_outline_color = Color(0.19215687, 0.19607843, 0.43529412, 1)
 theme_override_constants/shadow_offset_x = 1
 theme_override_constants/shadow_offset_y = 1
 theme_override_constants/outline_size = 4

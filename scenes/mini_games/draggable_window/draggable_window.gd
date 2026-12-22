@@ -28,6 +28,8 @@ func _init() -> void:
 
 
 func _ready() -> void:
+	var title_bar_style: StyleBoxFlat = title_bar.get_theme_stylebox("panel").duplicate()
+	title_bar.add_theme_stylebox_override("panel", title_bar_style)
 	time_left = total_time
 	time_bar.min_value = 0.0
 	time_bar.max_value = 100.0
@@ -68,6 +70,10 @@ func on_window_queue_modified() -> void:
 		active = true
 	else:
 		active = false
+	var title_bar_style: StyleBoxFlat = title_bar.get_theme_stylebox("panel")
+	var background_color := title_bar_style.bg_color
+	background_color.b = 1.0 if active else 0.7254902
+	title_bar_style.bg_color = background_color
 
 
 func on_close_button_pressed() -> void:

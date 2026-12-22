@@ -107,10 +107,12 @@ bus = &"SFX"
 
 [node name="SpaceKeySfx" type="AudioStreamPlayer" parent="." unique_id=1228618733]
 stream = ExtResource("3_kaqvb")
+volume_db = 2.0
 bus = &"SFX"
 
 [node name="ErrorTypeSfx" type="AudioStreamPlayer" parent="." unique_id=1998808080]
 stream = ExtResource("7_3qquk")
+volume_db = 5.0
 bus = &"SFX"
 
 [node name="LimitErrorTypeSfx" type="AudioStreamPlayer" parent="." unique_id=1671019317]
