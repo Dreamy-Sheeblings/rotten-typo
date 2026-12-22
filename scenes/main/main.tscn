@@ -1,11 +1,28 @@
 [gd_scene format=3 uid="uid://dq08n6x7bxor8"]
 
 [ext_resource type="Script" uid="uid://cxj7b3fb8nym3" path="res://scenes/main/main.gd" id="1_iuonh"]
-[ext_resource type="PackedScene" uid="uid://b278i12tw6710" path="res://scenes/typing_game/typing_game.tscn" id="2_iuonh"]
 
 [node name="Main" type="Node" unique_id=475000052]
 script = ExtResource("1_iuonh")
 
-[node name="TypingGame" parent="." unique_id=1492260640 instance=ExtResource("2_iuonh")]
+[node name="Menu" type="Node" parent="." unique_id=567351866]
 
-[node name="EffectContainer" type="Node" parent="." unique_id=669539724 groups=["effects container"]]
+[node name="Label" type="Label" parent="Menu" unique_id=994000560]
+offset_left = 74.0
+offset_top = 149.0
+offset_right = 234.0
+offset_bottom = 187.0
+theme_override_font_sizes/font_size = 40
+text = "Rotted Typo"
+
+[node name="PlayButton" type="Button" parent="Menu" unique_id=1908076189]
+unique_name_in_owner = true
+offset_left = 379.0
+offset_top = 136.0
+offset_right = 458.0
+offset_bottom = 167.0
+text = "Play"
+
+[node name="GameLayer" type="Node" parent="." unique_id=986319835]
+
+[node name="EffectContainer" type="Node" parent="GameLayer" unique_id=669539724 groups=["effects container"]]

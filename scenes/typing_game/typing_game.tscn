@@ -43,7 +43,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_d2k4v"]
 resource_name = "appear"
-length = 0.4
+length = 0.8
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -51,16 +51,47 @@ tracks/0/path = NodePath("Panel:scale")
 tracks/0/interp = 5
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.3, 0.4),
+"times": PackedFloat32Array(0, 0.53333336, 0.8),
 "transitions": PackedFloat32Array(1, 0.4352752, 1),
 "update": 0,
 "values": [Vector2(0, 0), Vector2(1.25, 1.25), Vector2(1, 1)]
 }
 
+[sub_resource type="Animation" id="Animation_kiajv"]
+resource_name = "disappear"
+length = 0.39999999999999997
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Panel:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0, 0)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.4),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"queue_free"
+}]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_bsgoa"]
 _data = {
 &"RESET": SubResource("Animation_bsgoa"),
-&"appear": SubResource("Animation_d2k4v")
+&"appear": SubResource("Animation_d2k4v"),
+&"disappear": SubResource("Animation_kiajv")
 }
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5vqnx"]
@@ -164,6 +195,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="CloseButton" type="TextureButton" parent="Panel/VBoxContainer/TitleBar/MarginContainer/HBoxContainer" unique_id=1994350234]
+unique_name_in_owner = true
 texture_filter = 1
 layout_mode = 2
 texture_normal = ExtResource("18_agvg4")

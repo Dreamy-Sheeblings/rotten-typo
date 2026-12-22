@@ -35,3 +35,14 @@ func set_score(value: int) -> void:
 func _set_displayed_score(value: float) -> void:
 	displayed_score = value
 	score_count_label.text = "[wave amp=15 freq=10]%d[/wave]" % roundi(value)
+
+
+func text_disappear():
+	var disappear_tween = create_tween()
+	disappear_tween.set_parallel()
+	disappear_tween \
+			.tween_property(score_count_label, "scale", Vector2.ZERO, 0.4) \
+			.set_ease(Tween.EASE_IN_OUT) \
+			.set_trans(Tween.TRANS_CIRC)
+
+	await disappear_tween.finished

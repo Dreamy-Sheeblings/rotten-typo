@@ -14,6 +14,8 @@ class_name TypingGame
 @onready var space_key_sfx: AudioStreamPlayer = $SpaceKeySfx
 @onready var error_type_sfx: AudioStreamPlayer = $ErrorTypeSfx
 @onready var limit_error_type_sfx: AudioStreamPlayer = $LimitErrorTypeSfx
+@onready var anim_player: AnimationPlayer = $AnimPlayer
+@onready var close_button: TextureButton = %CloseButton
 
 const CORRECT_COLOR := "#4ADD82"
 const INCORRECT_COLOR := "#FF6082"
@@ -46,6 +48,7 @@ func _ready() -> void:
 	input_field.text_changed.connect(_on_text_changed)
 	input_field.modulate.a = 0.0
 	input_field.grab_focus()
+	close_button.pressed.connect(on_close_pressed)
 	word_started_at_usec = Time.get_ticks_usec()
 	_reset_word_score_tracking()
 	update_display()
@@ -54,6 +57,18 @@ func _ready() -> void:
 func on_window_queue_modified() -> void:
 	if WindowManager.window_queue[0] == 0:
 		input_field.grab_focus()
+
+
+func on_close_pressed() -> void:
+	typing_cursor.hide()
+	combo_counter.text_disappear()
+	score_counter.text_disappear()
+	var effect_container := get_tree().get_first_node_in_group("effects container")
+	if effect_container:
+		for window in effect_container.get_children() as Array[DraggableWindow]:
+			window.close_window()
+			await window.anim_player.animation_finished
+	anim_player.play("disappear")
 
 
 func _on_text_changed(new_text: String) -> void:

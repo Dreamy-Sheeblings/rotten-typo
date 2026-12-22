@@ -48,3 +48,5 @@ func text_disappear():
 			.tween_property(combo_label, "self_modulate", Color(1, 1, 1, 0), 0.4) \
 			.set_ease(Tween.EASE_IN_OUT) \
 			.set_trans(Tween.TRANS_CIRC)
+
+	await disappear_tween.finished
