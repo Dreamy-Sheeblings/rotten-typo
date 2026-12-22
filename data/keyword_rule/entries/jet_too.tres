@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_1pu5b")
 id = "jet_too"
-keywords = Array[String](["plane", "holiday", "chill", "fly", "jet", "discount", "darling"])
+keywords = Array[String](["plane", "holiday", "chill", "fly", "jet", "discount", "darling", "my hand"])
 inter_scene = ExtResource("1_poiqg")
 auto_focus = true
 metadata/_custom_type_script = "uid://xp34mn835qkx"

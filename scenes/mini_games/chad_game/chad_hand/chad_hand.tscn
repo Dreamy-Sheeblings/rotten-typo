@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bcry4a4pelea0"]
+
+[ext_resource type="Texture2D" uid="uid://c32nj6qgf4hag" path="res://scenes/mini_games/chad_game/chad_hand/hand_chad.png" id="1_0viav"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_v0wkq"]
+radius = 7.0
+height = 44.0
+
+[node name="ChadHand" type="Area2D" unique_id=1611976994]
+scale = Vector2(0.5, 0.5)
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=132809165]
+texture_filter = 1
+texture = ExtResource("1_0viav")
+
+[node name="Cls" type="CollisionShape2D" parent="." unique_id=1022036741]
+position = Vector2(7, -28)
+shape = SubResource("CapsuleShape2D_v0wkq")

@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://hfunogga55qk"]
+
+[ext_resource type="Texture2D" uid="uid://cad161twnmek" path="res://scenes/mini_games/chad_game/chad_face/face_chad.png" id="1_ceq1x"]
+[ext_resource type="Script" uid="uid://ckhlble4olq6t" path="res://scenes/mini_games/chad_game/chad_face/chad_face.gd" id="1_pb8ly"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pb8ly"]
+atlas = ExtResource("1_ceq1x")
+region = Rect2(0, 0, 79, 113)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_obt2b"]
+atlas = ExtResource("1_ceq1x")
+region = Rect2(79, 0, 79, 113)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w16oh"]
+atlas = ExtResource("1_ceq1x")
+region = Rect2(158, 0, 79, 113)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_od3un"]
+atlas = ExtResource("1_ceq1x")
+region = Rect2(237, 0, 79, 113)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_urxsh"]
+atlas = ExtResource("1_ceq1x")
+region = Rect2(316, 0, 79, 113)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_80out"]
+atlas = ExtResource("1_ceq1x")
+region = Rect2(395, 0, 79, 113)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nwkm3"]
+atlas = ExtResource("1_ceq1x")
+region = Rect2(474, 0, 79, 113)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ah58a"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pb8ly")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_obt2b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w16oh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_od3un")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_urxsh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_80out")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nwkm3")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ceq1x"]
+radius = 7.10063
+height = 63.558598
+
+[node name="ChadFace" type="Node2D" unique_id=1305786609]
+script = ExtResource("1_pb8ly")
+
+[node name="AnimSprite" type="AnimatedSprite2D" parent="." unique_id=888506163]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_ah58a")
+
+[node name="MewArea" type="Area2D" parent="." unique_id=1576931145]
+
+[node name="Cls" type="CollisionShape2D" parent="MewArea" unique_id=680817998]
+position = Vector2(1.0000005, 15.999999)
+rotation = -1.1580592
+shape = SubResource("CapsuleShape2D_ceq1x")
