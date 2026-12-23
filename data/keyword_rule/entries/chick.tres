@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="KeywordRule" format=3 uid="uid://724rgxb4s4nk"]
+
+[ext_resource type="Script" uid="uid://xp34mn835qkx" path="res://data/keyword_rule/keyword_rule.gd" id="1_1q24j"]
+[ext_resource type="PackedScene" uid="uid://cvo6ydyiir71" path="res://scenes/mini_games/chicken_annoy/chicken_annoy.tscn" id="1_b23jc"]
+
+[resource]
+script = ExtResource("1_1q24j")
+id = "chick"
+keywords = Array[String](["chicken", "hen", "rooster", "scream", "loud", "screaming", "tree"])
+inter_scene = ExtResource("1_b23jc")
+metadata/_custom_type_script = "uid://xp34mn835qkx"
