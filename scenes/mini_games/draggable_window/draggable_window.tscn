@@ -190,11 +190,11 @@ script = ExtResource("1_g6ee3")
 
 [node name="SfxPlayer" type="AudioStreamPlayer" parent="." unique_id=696986719]
 autoplay = true
-bus = &"SFX"
+bus = &"sfx"
 
 [node name="TargetAcquiredSfx" type="AudioStreamPlayer" parent="." unique_id=1649875254]
 stream = ExtResource("2_cyf4a")
-bus = &"SFX"
+bus = &"sfx"
 
 [node name="AnimPlayer" type="AnimationPlayer" parent="." unique_id=1442027292]
 libraries/ = SubResource("AnimationLibrary_ueqxk")

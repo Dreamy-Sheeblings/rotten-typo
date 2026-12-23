@@ -546,11 +546,11 @@ script = ExtResource("1_bng1m")
 
 [node name="BonkSfx" type="AudioStreamPlayer" parent="." unique_id=496386597]
 stream = ExtResource("2_j5ile")
-bus = &"SFX"
+bus = &"sfx"
 
 [node name="ShartSfx" type="AudioStreamPlayer" parent="." unique_id=1611035704]
 stream = ExtResource("3_pobgs")
-bus = &"SFX"
+bus = &"sfx"
 
 [node name="DescendTimer" type="Timer" parent="." unique_id=2067144559]
 wait_time = 1.25

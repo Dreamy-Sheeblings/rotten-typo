@@ -188,7 +188,7 @@ script = ExtResource("1_u257a")
 [node name="ChingSfx" type="AudioStreamPlayer" parent="." unique_id=1161356112]
 stream = ExtResource("2_xw0o1")
 volume_db = -5.0
-bus = &"SFX"
+bus = &"sfx"
 
 [node name="AnimPlayer" type="AnimationPlayer" parent="." unique_id=936865811]
 libraries/ = SubResource("AnimationLibrary_xw0o1")
