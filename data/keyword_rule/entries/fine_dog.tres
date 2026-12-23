@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="KeywordRule" format=3 uid="uid://eltydj7k5yyd"]
+
+[ext_resource type="Script" uid="uid://xp34mn835qkx" path="res://data/keyword_rule/keyword_rule.gd" id="1_55wyh"]
+
+[resource]
+script = ExtResource("1_55wyh")
+id = "fine_dog"
+keywords = Array[String](["fine", "dog", "firefighter", "room", "on fire", "sit still"])
+metadata/_custom_type_script = "uid://xp34mn835qkx"

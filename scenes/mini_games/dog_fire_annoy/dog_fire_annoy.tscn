@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://b8w8tti5k1fgj"]
+
+[ext_resource type="PackedScene" uid="uid://cfv3qf601d0c8" path="res://scenes/mini_games/draggable_window/draggable_window.tscn" id="1_hhou8"]
+[ext_resource type="AudioStream" uid="uid://ch7siexkgr2eq" path="res://scenes/mini_games/dog_fire_annoy/fine_dog.mp3" id="2_2872b"]
+[ext_resource type="Shader" uid="uid://bbvxisw074c68" path="res://scenes/mini_games/dog_fire_annoy/fire_sea.gdshader" id="2_buryw"]
+[ext_resource type="Shader" uid="uid://d1nx4eadyvnay" path="res://scenes/mini_games/dog_fire_annoy/squiggle.gdshader" id="2_htqp2"]
+[ext_resource type="Texture2D" uid="uid://mhe0a4vmima5" path="res://scenes/mini_games/dog_fire_annoy/dog_fire.png" id="3_buryw"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_buryw"]
+shader = ExtResource("2_buryw")
+shader_parameter/fireMovement = Vector2(-0.01, -0.5)
+shader_parameter/distortionMovement = Vector2(-0.09, -0.3)
+shader_parameter/normalStrength = 40.0
+shader_parameter/distortionStrength = 0.1
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_htqp2"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_hcagq"]
+noise = SubResource("FastNoiseLite_htqp2")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1f2tv"]
+shader = ExtResource("2_htqp2")
+shader_parameter/scale = Vector2(1, 1)
+shader_parameter/strength = 1.0
+shader_parameter/fps = 6.0
+shader_parameter/noise = SubResource("NoiseTexture2D_hcagq")
+
+[node name="DogFireAnnoy" unique_id=1413924148 instance=ExtResource("1_hhou8")]
+offset_bottom = 153.0
+
+[node name="SfxPlayer" parent="." index="0" unique_id=696986719]
+stream = ExtResource("2_2872b")
+
+[node name="Panel" parent="." index="3" unique_id=48724561]
+offset_bottom = 155.0
+
+[node name="Title" parent="Panel/VBoxContainer/TitleBar/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(757375024) index="0" unique_id=286367094]
+text = "Dog in Fire"
+
+[node name="ContentContainer" parent="Panel/VBoxContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(63679047) index="0" unique_id=31227534]
+material = SubResource("ShaderMaterial_buryw")
+
+[node name="DogFire" type="Sprite2D" parent="Panel/VBoxContainer/MarginContainer/VBoxContainer/ContentContainer" index="0" unique_id=1174736063]
+material = SubResource("ShaderMaterial_1f2tv")
+position = Vector2(73, 53)
+texture = ExtResource("3_buryw")
