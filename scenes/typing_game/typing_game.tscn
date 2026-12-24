@@ -28,6 +28,7 @@
 [ext_resource type="Texture2D" uid="uid://c5nn2r0iyngis" path="res://assets/art/ui/hover_close_button.png" id="19_d2k4v"]
 [ext_resource type="Texture2D" uid="uid://dcggawe73q24p" path="res://assets/art/ui/disabled_close_button.png" id="20_bsgoa"]
 [ext_resource type="Resource" uid="uid://bpku56t663ln" path="res://data/keyword_rule/entries/laugh_cat.tres" id="20_ge446"]
+[ext_resource type="Resource" uid="uid://dpeoxyl5qyb4t" path="res://data/keyword_rule/entries/plankton.tres" id="21_81fnk"]
 [ext_resource type="AudioStream" uid="uid://s3nbvo8nyw8k" path="res://assets/audio/sfx/close_button_pop.mp3" id="21_v56xh"]
 
 [sub_resource type="Animation" id="Animation_bsgoa"]
@@ -136,7 +137,7 @@ libraries/ = SubResource("AnimationLibrary_bsgoa")
 autoplay = &"appear"
 
 [node name="KeywordManager" parent="." unique_id=1003845467 instance=ExtResource("2_qprt2")]
-keyword_rules = Array[ExtResource("3_ir80k")]([ExtResource("4_5sq1k"), ExtResource("5_o172u"), ExtResource("14_5vqnx"), ExtResource("15_bsgoa"), ExtResource("16_f44oa"), ExtResource("17_kiajv"), ExtResource("18_gbbeq"), ExtResource("19_3iuw4"), ExtResource("20_ge446")])
+keyword_rules = Array[ExtResource("3_ir80k")]([ExtResource("4_5sq1k"), ExtResource("5_o172u"), ExtResource("14_5vqnx"), ExtResource("15_bsgoa"), ExtResource("16_f44oa"), ExtResource("17_kiajv"), ExtResource("18_gbbeq"), ExtResource("19_3iuw4"), ExtResource("20_ge446"), ExtResource("21_81fnk")])
 
 [node name="TypeKeyAudioPlayer" type="AudioStreamPlayer" parent="." unique_id=1261541667]
 bus = &"sfx"

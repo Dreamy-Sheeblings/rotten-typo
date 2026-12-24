@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://bm8s0f724188m"]
+
+[ext_resource type="PackedScene" uid="uid://cfv3qf601d0c8" path="res://scenes/mini_games/draggable_window/draggable_window.tscn" id="1_nv7kd"]
+[ext_resource type="AudioStream" uid="uid://bcrthklyiiyxe" path="res://scenes/mini_games/plankton_moan_annoy/plankton_augh.mp3" id="2_oy7yf"]
+[ext_resource type="Texture2D" uid="uid://csj51n4duwu3n" path="res://scenes/mini_games/plankton_moan_annoy/plankton.png" id="3_ae000"]
+
+[sub_resource type="Animation" id="Animation_oy7yf"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Plankton:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_ae000"]
+resource_name = "moan"
+length = 4.96
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Plankton:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 4.96),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_uqnkk"]
+_data = {
+&"RESET": SubResource("Animation_oy7yf"),
+&"moan": SubResource("Animation_ae000")
+}
+
+[node name="PlanktonMoanAnnoy" unique_id=1413924148 instance=ExtResource("1_nv7kd")]
+offset_right = 117.0
+offset_bottom = 139.0
+
+[node name="SfxPlayer" parent="." index="0" unique_id=696986719]
+stream = ExtResource("2_oy7yf")
+
+[node name="Panel" parent="." index="3" unique_id=48724561]
+offset_right = 117.0
+offset_bottom = 138.0
+
+[node name="Title" parent="Panel/VBoxContainer/TitleBar/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(757375024) index="0" unique_id=286367094]
+text = "Plankton"
+
+[node name="Plankton" type="Sprite2D" parent="Panel/VBoxContainer/MarginContainer/VBoxContainer/ContentContainer" parent_id_path=PackedInt32Array(31227534) index="0" unique_id=754104091]
+texture_filter = 1
+position = Vector2(58, 46)
+texture = ExtResource("3_ae000")
+
+[node name="PlanktonAnim" type="AnimationPlayer" parent="Panel/VBoxContainer/MarginContainer/VBoxContainer/ContentContainer" parent_id_path=PackedInt32Array(31227534) index="1" unique_id=86386456]
+libraries/ = SubResource("AnimationLibrary_uqnkk")
+autoplay = &"moan"

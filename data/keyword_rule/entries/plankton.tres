@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="KeywordRule" format=3 uid="uid://dpeoxyl5qyb4t"]
+
+[ext_resource type="Script" uid="uid://xp34mn835qkx" path="res://data/keyword_rule/keyword_rule.gd" id="1_4r61r"]
+[ext_resource type="PackedScene" uid="uid://bm8s0f724188m" path="res://scenes/mini_games/plankton_moan_annoy/plankton_moan_annoy.tscn" id="1_eu43x"]
+
+[resource]
+script = ExtResource("1_4r61r")
+id = "plankton"
+keywords = Array[String](["plankton", "moan", "awkward"])
+inter_scene = ExtResource("1_eu43x")
+metadata/_custom_type_script = "uid://xp34mn835qkx"
