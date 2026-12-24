@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://b0e7ny35b4q6u"]
+
+[ext_resource type="PackedScene" uid="uid://cfv3qf601d0c8" path="res://scenes/mini_games/draggable_window/draggable_window.tscn" id="1_htaow"]
+[ext_resource type="AudioStream" uid="uid://oeqldjkmbsn1" path="res://scenes/mini_games/laugh_cat_annoy/cat_laughing.mp3" id="2_uqa5v"]
+[ext_resource type="Texture2D" uid="uid://c4bwyjeyneunf" path="res://scenes/mini_games/laugh_cat_annoy/laugh_cat.png" id="3_1iy7v"]
+
+[sub_resource type="Animation" id="Animation_uqa5v"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("LaughingCat:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("LaughingCat:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_1iy7v"]
+resource_name = "laugh"
+length = 3.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("LaughingCat:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.7333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [1, 0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("LaughingCat:scale")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.7, 1.5666667, 2.1666667, 2.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.1, 1.1), Vector2(0.9, 0.9), Vector2(1.1, 1.1), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8k2sr"]
+_data = {
+&"RESET": SubResource("Animation_uqa5v"),
+&"laugh": SubResource("Animation_1iy7v")
+}
+
+[node name="LaughCatAnnoy" unique_id=1413924148 instance=ExtResource("1_htaow")]
+
+[node name="SfxPlayer" parent="." index="0" unique_id=696986719]
+stream = ExtResource("2_uqa5v")
+
+[node name="Panel" parent="." index="3" unique_id=48724561]
+offset_right = 128.0
+offset_bottom = 135.0
+
+[node name="Title" parent="Panel/VBoxContainer/TitleBar/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(757375024) index="0" unique_id=286367094]
+text = "Laugh Cat"
+
+[node name="LaughingCat" type="Sprite2D" parent="Panel/VBoxContainer/MarginContainer/VBoxContainer/ContentContainer" parent_id_path=PackedInt32Array(31227534) index="0" unique_id=170521046]
+texture_filter = 1
+position = Vector2(57.999996, 42)
+texture = ExtResource("3_1iy7v")
+hframes = 2
+frame = 1
+
+[node name="CatAnimPlayer" type="AnimationPlayer" parent="Panel/VBoxContainer/MarginContainer/VBoxContainer/ContentContainer" parent_id_path=PackedInt32Array(31227534) index="1" unique_id=1671221937]
+libraries/ = SubResource("AnimationLibrary_8k2sr")
+autoplay = &"laugh"

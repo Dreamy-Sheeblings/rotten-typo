@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="KeywordRule" format=3 uid="uid://bpku56t663ln"]
+
+[ext_resource type="Script" uid="uid://xp34mn835qkx" path="res://data/keyword_rule/keyword_rule.gd" id="1_538s6"]
+[ext_resource type="PackedScene" uid="uid://b0e7ny35b4q6u" path="res://scenes/mini_games/laugh_cat_annoy/laugh_cat_annoy.tscn" id="1_jpky1"]
+
+[resource]
+script = ExtResource("1_538s6")
+id = "laugh_cat"
+keywords = Array[String](["laugh", "cat", "embarrassing", "embarrassed", "embarrassment", "in your face"])
+inter_scene = ExtResource("1_jpky1")
+metadata/_custom_type_script = "uid://xp34mn835qkx"
