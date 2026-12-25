@@ -5,6 +5,7 @@
 [ext_resource type="AudioStream" uid="uid://ceh8t6427u6g1" path="res://assets/audio/sfx/audio_window_open.mp3" id="2_l3cfh"]
 [ext_resource type="AudioStream" uid="uid://c0trjc5iua55w" path="res://assets/audio/sfx/audio_window_shrink.mp3" id="3_6q06x"]
 [ext_resource type="AudioStream" uid="uid://pkbrmyvvqvt3" path="res://assets/audio/sfx/button_pressed_sfx.mp3" id="3_k2fmo"]
+[ext_resource type="Shader" uid="uid://b7w8ee1w7uni4" path="res://scenes/main/crt.gdshader" id="6_ow5a4"]
 
 [sub_resource type="Animation" id="Animation_k2fmo"]
 length = 0.001
@@ -23,7 +24,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_l3cfh"]
 resource_name = "appear"
-length = 0.39999999999999997
+length = 0.4
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -53,7 +54,7 @@ tracks/1/keys = {
 
 [sub_resource type="Animation" id="Animation_6q06x"]
 resource_name = "shrink"
-length = 0.19999999999999998
+length = 0.2
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -148,6 +149,15 @@ corner_radius_top_left = 4
 corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hujxm"]
+shader = ExtResource("6_ow5a4")
+shader_parameter/curvature = 10.0000001341108
+shader_parameter/scanline_intensity = 0.1
+shader_parameter/scanline_frequency = 180.0
+shader_parameter/vignette_multiplier = 0.2500000037253
+shader_parameter/vignette_strength = 5.0
+shader_parameter/texture_lod = 0.2
 
 [node name="Main" type="Node" unique_id=475000052]
 script = ExtResource("1_iuonh")
@@ -288,3 +298,14 @@ value = 0.5
 [node name="GameLayer" type="Node" parent="." unique_id=986319835]
 
 [node name="EffectContainer" type="Node" parent="GameLayer" unique_id=669539724 groups=["effects container"]]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=745465230]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1946110676]
+material = SubResource("ShaderMaterial_hujxm")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
