@@ -7,8 +7,12 @@ class_name JetTwoGame
 @onready var spawn_timer: Timer = $SpawnTimer
 @onready var obstacles: Node2D = %Obstacles
 @onready var flappy_jet: FlappyJet = %FlappyJet
-
+# Tutorial
+@onready var tut_panel: PanelContainer = $TutPanel
+@onready var tut_timer: Timer = $TutTimer
+@onready var tut_anim_player: AnimationPlayer = $TutAnimPlayer
 var remaining: int
+var tutorial_showing: bool = false
 
 
 func _ready() -> void:
@@ -20,6 +24,8 @@ func _ready() -> void:
 	flappy_jet.jet_crashed.connect(on_jet_crashed)
 	activated.connect(on_activated)
 	deactivated.connect(on_deactivated)
+	tut_panel.scale = Vector2.ZERO
+	tut_timer.timeout.connect(on_tut_timeout)
 
 
 func on_activated() -> void:
@@ -40,6 +46,9 @@ func on_jet_area_entered(area: Area2D) -> void:
 
 
 func on_jet_started() -> void:
+	if tutorial_showing:
+		tut_anim_player.play("disappear")
+		tutorial_showing = false
 	spawn_timer.start()
 	spawn_obstacle()
 
@@ -52,6 +61,11 @@ func on_jet_crashed() -> void:
 
 func on_spawn_timer_timeout() -> void:
 	spawn_obstacle()
+
+
+func on_tut_timeout() -> void:
+	tut_anim_player.play("appear")
+	tutorial_showing = true
 
 
 func spawn_obstacle() -> void:

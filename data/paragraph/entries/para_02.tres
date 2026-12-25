@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Paragraph" format=3 uid="uid://da1tiuxxnefq8"]
+
+[ext_resource type="Script" uid="uid://cm80s4cnt25mk" path="res://data/paragraph/paragraph.gd" id="1_j7fwh"]
+
+[resource]
+script = ExtResource("1_j7fwh")
+id = "para_02"
+content = "At the mountain airbase, mechanic Hana wiped grease from her sleeves as a silver plane taxied into the open hangar after a turbulent test run. She had booked a discount ticket to fly south next month, hoping to escape the cold once the inspection schedule cleared. Nearby, an old dog slept beside a stack of toolboxes, unbothered by the loud clatter of wrenches echoing across the steel floor. Hana noticed an awkward rattle near the starboard intake, a minor mechanical flaw that could become serious before dusk. Outside the bay doors, a rooster strutted past the perimeter fence and let out a sharp scream that startled a flock of swallows into the nearest tree. Hana tightened the final housing bolt, stepped back to admire the handsome symmetry of the rebuilt turbine, and felt a quiet surge of masculinity—the steady confidence of a crew that refused to cut corners under pressure. Inside the briefing office, she reviewed six or seven diagnostic printouts, pausing to examine a faded alien patch sewn onto her mentor’s flight jacket. Beside the ledger sat a dented riot shield from the base museum, while the old radiator gave a low moan as evening frost crept across the runway. Hana logged her final clearance note, grabbed her coat, and walked out into the crisp mountain air knowing the aircraft was ready for dawn."
+metadata/_custom_type_script = "uid://cm80s4cnt25mk"

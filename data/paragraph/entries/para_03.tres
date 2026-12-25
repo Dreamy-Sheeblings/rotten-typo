@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Paragraph" format=3 uid="uid://bsx0walbgow1l"]
+
+[ext_resource type="Script" uid="uid://cm80s4cnt25mk" path="res://data/paragraph/paragraph.gd" id="1_xk62x"]
+
+[resource]
+script = ExtResource("1_xk62x")
+id = "para_03"
+content = "During the late evening watch at the forestry outpost, ranger Nora checked the perimeter sensors while a stray chicken scratched near the porch steps in the fading light. She had spent 67 minutes clearing fallen timber from the ridge trail, leaving her boots caked in mud and her shoulders aching from the climb. Inside the main cabin, she brewed strong tea and noticed how fine the dry cedar kindling burned inside the iron stove as temperatures dropped outside. On the oak table lay a printed topographic map held down by a heavy skeleton key, alongside a candid photo of her rescue team standing beside a firefighting plane after last summer’s campaign. Nora smiled at the memory, remembering how her partner had told her to hold my hand while crossing a narrow rope bridge over the gorge—a moment of embarrassed laughter that had broken the exhaustion of a twelve-hour shift. Outside the window, a loud gust of wind shook the pine branches, making the cabin rafters moan softly against the cold. She checked the alpha radio channel for updates from the valley station, glanced at a miniature toilet paper roll kept in her emergency pack as a running joke among the crew, and sat down to write her nightly report. By midnight, the ridge was quiet, the equipment was secured, and the station stood ready for whatever weather arrived by morning."
+metadata/_custom_type_script = "uid://cm80s4cnt25mk"
