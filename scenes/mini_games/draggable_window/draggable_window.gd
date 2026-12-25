@@ -25,6 +25,7 @@ var is_closing: bool = false
 var time_left: float
 var target_acquired: bool = false
 var done_count: bool = false
+var timebar_hid: bool = false
 
 
 func _init() -> void:
@@ -66,7 +67,9 @@ func _process(delta: float) -> void:
 	if time_left <= 0.0:
 		if not done_count:
 			done_count = true
-			hide_timebar()
+			if not timebar_hid:
+				timebar_hid = true
+				hide_timebar()
 
 
 func on_window_queue_modified() -> void:
@@ -121,7 +124,9 @@ func on_title_bar_gui_input(event: InputEvent) -> void:
 func acquire_target() -> void:
 	target_acquired_sfx.play()
 	target_acquired = true
-	hide_timebar()
+	if not timebar_hid:
+		timebar_hid = true
+		hide_timebar()
 
 
 func hide_timebar() -> void:
