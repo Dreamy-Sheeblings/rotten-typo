@@ -216,16 +216,24 @@ theme_override_constants/margin_top = 8
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 8
 
-[node name="InputField" type="LineEdit" parent="Panel/VBoxContainer/MarginContainer" unique_id=1988783517]
+[node name="TypingText" type="RichTextLabel" parent="." unique_id=705704582]
 unique_name_in_owner = true
-layout_mode = 2
-
-[node name="TypingText" type="RichTextLabel" parent="Panel/VBoxContainer/MarginContainer" unique_id=705704582]
-unique_name_in_owner = true
-layout_mode = 2
+layout_mode = 0
+offset_left = 16.0
+offset_top = 61.0
+offset_right = 624.0
+offset_bottom = 301.0
 theme_override_styles/normal = SubResource("StyleBoxFlat_d2k4v")
 bbcode_enabled = true
 text = "The quick brown fox jumps over the lazy dog."
+
+[node name="InputField" type="LineEdit" parent="." unique_id=1988783517]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 16.0
+offset_top = 61.0
+offset_right = 624.0
+offset_bottom = 301.0
 
 [node name="TypingCursor" type="ColorRect" parent="." unique_id=1773417934]
 unique_name_in_owner = true
@@ -238,14 +246,14 @@ offset_bottom = 35.0
 
 [node name="ComboCounter" parent="." unique_id=99453350 instance=ExtResource("6_5sq1k")]
 layout_mode = 0
-offset_left = 510.0
-offset_top = 267.0
-offset_right = 599.0
-offset_bottom = 330.0
+offset_left = 463.0
+offset_top = 292.0
+offset_right = 552.0
+offset_bottom = 355.0
 
 [node name="ScoreCounter" parent="." unique_id=285223480 instance=ExtResource("7_o172u")]
 layout_mode = 1
-offset_left = 45.0
-offset_top = 261.0
-offset_right = -487.0
-offset_bottom = -39.0
+offset_left = 77.0
+offset_top = 295.0
+offset_right = -455.0
+offset_bottom = -5.0

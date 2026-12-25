@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_1kjps")
 id = "chad"
-keywords = Array[String](["chad", "gigantic", "sigma", "handsome", "alpha", "mew"])
+keywords = Array[String](["chad", "gigantic", "sigma", "handsome", "alpha", "mew", "masculine", "masculinity"])
 inter_scene = ExtResource("1_iqsn4")
 auto_focus = true
 metadata/_custom_type_script = "uid://xp34mn835qkx"

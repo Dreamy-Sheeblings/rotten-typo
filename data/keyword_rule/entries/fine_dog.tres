@@ -6,6 +6,6 @@
 [resource]
 script = ExtResource("1_55wyh")
 id = "fine_dog"
-keywords = Array[String](["fine", "dog", "firefighter", "room", "on fire", "sit still"])
+keywords = Array[String](["fine", "dog", "firefighter", "room", "fire", "sit still"])
 inter_scene = ExtResource("1_v8y1b")
 metadata/_custom_type_script = "uid://xp34mn835qkx"

@@ -24,13 +24,13 @@ const DEFAULT_COLOR := "#D5E8E6"
 const MAX_OVERFLOW_CHARACTERS := 5
 const CORRECTION_BONUS_DECAY_SECONDS := 30.0
 
-var paragraph := "The photo six or seven chad brown skeleton jumps over the toilet plane. adji ajdw"
+var paragraph := "Skibidi holiday skull fine poop. Every morning, he wakes up shouting random phrases about poop, doo doo, and how someone needs to take a dump. My parents keep telling him to stop watching those videos, but he refuses to listen. Yesterday, he showed me a video of a tiny Plankton character making an incredibly awkward moan while staring directly at the camera. I couldn't understand why anyone would find it entertaining, but my brother laughed so hard that he nearly dropped his phone. Later, he challenged me to a game where we had to identify random objects as quickly as possible. One of the pictures showed a gigantic dog wearing a firefighter uniform, while another featured a handsome guy pretending to be an alpha male. Somehow, he managed to connect every single picture to a different meme."
 var current_index := 0
-var locked_length := 0
-var backspace_lock_length := 0
 var cursor_display_index := 0
 var display_text := ""
 var previous_text := ""
+var setting_normalized_input := false
+var cursor_update_pending := false
 
 var combo_count: int = 0
 var score: int = 0
@@ -55,7 +55,7 @@ func _ready() -> void:
 
 
 func on_window_queue_modified() -> void:
-	if WindowManager.window_queue[0] == 0:
+	if not WindowManager.window_queue.is_empty() and WindowManager.window_queue[0] == 0:
 		input_field.grab_focus()
 
 
@@ -72,30 +72,38 @@ func on_close_pressed() -> void:
 
 
 func _on_text_changed(new_text: String) -> void:
+	if setting_normalized_input:
+		return
+	if not new_text.begins_with(previous_text):
+		_restore_input_text(previous_text)
+		return
 	if typing_cursor.visible == false:
 		typing_cursor.show()
 	if previous_text.is_empty() and not new_text.is_empty():
 		word_started_at_usec = Time.get_ticks_usec()
 	new_text = _remove_spaces_at_word_start(new_text)
-	new_text = _remove_space_after_overflow_word(new_text)
 	new_text = _limit_overflow_input(new_text)
 	if input_field.text != new_text:
+		setting_normalized_input = true
 		input_field.text = new_text
 		input_field.caret_column = new_text.length()
+		setting_normalized_input = false
 
 	current_index = new_text.length()
 
 	update_combo(new_text)
 	_update_score_for_completed_words(new_text)
 
-	# Advancing with a space commits the completed word, including mistakes.
-	if new_text.ends_with(" "):
-		locked_length = new_text.length()
-	backspace_lock_length = _get_backspace_lock_length(new_text)
-
 	keyword_manager.check_keywords(paragraph, new_text)
 
 	update_display()
+
+
+func _restore_input_text(text: String) -> void:
+	setting_normalized_input = true
+	input_field.text = text
+	input_field.caret_column = text.length()
+	setting_normalized_input = false
 
 
 func _remove_spaces_at_word_start(text: String) -> String:
@@ -107,37 +115,21 @@ func _remove_spaces_at_word_start(text: String) -> String:
 	return filtered_text
 
 
-func _remove_space_after_overflow_word(text: String) -> String:
-	var expected_words := paragraph.split(" ", false)
-	var word_start := 0
-	var word_index := 0
-	for input_index in range(text.length()):
-		if text[input_index] != " ":
-			continue
-		if word_index >= expected_words.size():
-			return text.substr(0, input_index)
-		var typed_word_length := input_index - word_start
-		if typed_word_length != expected_words[word_index].length():
-			current_word_space_errors += 1
-			if not limit_error_type_sfx.playing:
-				limit_error_type_sfx.play()
-			return text.substr(0, input_index)
-		word_index += 1
-		word_start = input_index + 1
-	return text
-
-
 func _update_score_for_completed_words(text: String) -> void:
 	var typed_words := text.strip_edges().split(" ", false)
 	var expected_words := paragraph.split(" ", false)
 	for word_index in range(mini(typed_words.size(), expected_words.size())):
 		var expected_word: String = expected_words[word_index]
 		var typed_word: String = typed_words[word_index]
-		if typed_word.length() < expected_word.length():
+		var word_is_committed := word_index < text.count(" ")
+		var word_is_correct_and_complete := typed_word == expected_word
+		if not word_is_committed and not word_is_correct_and_complete:
 			continue
 
 		if word_index == scored_word_count:
-			var word_score := add_word_score(expected_word, typed_word, current_word_space_errors)
+			var word_errors := current_word_space_errors \
+				+ int(typed_word.length() != expected_word.length())
+			var word_score := add_word_score(expected_word, typed_word, word_errors)
 			word_score_values[word_index] = word_score
 			word_scored_at_usec[word_index] = Time.get_ticks_usec()
 			word_initial_text[word_index] = typed_word
@@ -196,64 +188,70 @@ func _reset_word_score_tracking() -> void:
 		word_correction_bonus_awarded.append(false)
 
 
-func _get_backspace_lock_length(text: String) -> int:
-	var target_index := 0
-	var input_index := 0
-	var first_error := -1
-
-	while target_index < paragraph.length() and input_index < text.length():
-		if paragraph[target_index] == " " and text[input_index] != " ":
-			while input_index < text.length() and text[input_index] != " ":
-				if input_index >= locked_length and first_error < 0:
-					first_error = input_index
-				input_index += 1
-			if input_index < text.length():
-				input_index += 1
-			target_index += 1
-		else:
-			if input_index >= locked_length and text[input_index] != paragraph[target_index] \
-					and first_error < 0:
-				first_error = input_index
-			target_index += 1
-			input_index += 1
-
-	if first_error >= 0:
-		return first_error
-	return text.length()
-
-
 func update_combo(new_text: String) -> void:
-	# Ignore deletions and unchanged text.
+	# Ignore deletions and unchanged text; compare newly typed characters after
+	# accounting for extra characters typed before a target word separator.
 	if new_text.length() <= previous_text.length():
 		previous_text = new_text
 		return
 
-	var last_index := new_text.length() - 1
-	var typed_character := new_text[last_index]
-
+	var first_new_index := previous_text.length()
 	previous_text = new_text
-
-	if typed_character == " ":
-		if last_index < paragraph.length() and paragraph[last_index] == " ":
+	for input_index in range(first_new_index, new_text.length()):
+		var typed_character := new_text[input_index]
+		var expected_character := _expected_character_for_input(new_text, input_index)
+		if typed_character == " " and expected_character == " ":
 			space_key_sfx.play()
-		else:
+			continue
+		if expected_character.is_empty() or typed_character != expected_character:
 			error_type_sfx.play()
 			combo_count = 0
 			combo_counter.update_combo(combo_count)
-		return
-	if last_index >= paragraph.length():
-		return
+		else:
+			play_random_key_sfx()
+			combo_count += 1
+			combo_counter.update_combo(combo_count)
 
-	var expected_character := paragraph[last_index]
 
-	if typed_character == expected_character:
-		play_random_key_sfx()
-		combo_count += 1
-		combo_counter.update_combo(combo_count)
-	else:
-		error_type_sfx.play()
-		combo_count = 0
-		combo_counter.update_combo(combo_count)
+func _expected_character_for_input(text: String, desired_input_index: int) -> String:
+	var target_index := 0
+	var input_index := 0
+	while target_index < paragraph.length() and input_index < text.length():
+		if paragraph[target_index] == " " and text[input_index] != " ":
+			while input_index < text.length() and text[input_index] != " ":
+				if input_index == desired_input_index:
+					return ""
+				input_index += 1
+			if input_index < text.length():
+				if input_index == desired_input_index:
+					return " "
+				input_index += 1
+			target_index += 1
+		else:
+			if input_index == desired_input_index:
+				return paragraph[target_index]
+			target_index += 1
+			input_index += 1
+	return ""
+
+
+func _get_next_expected_character(text: String) -> String:
+	var target_index := 0
+	var input_index := 0
+	while target_index < paragraph.length() and input_index < text.length():
+		if paragraph[target_index] == " " and text[input_index] != " ":
+			while input_index < text.length() and text[input_index] != " ":
+				input_index += 1
+			if input_index >= text.length():
+				return " "
+			input_index += 1
+			target_index += 1
+		else:
+			target_index += 1
+			input_index += 1
+	if target_index < paragraph.length():
+		return paragraph[target_index]
+	return ""
 
 
 func play_random_key_sfx() -> void:
@@ -283,7 +281,9 @@ func _limit_overflow_input(text: String) -> String:
 			target_index += 1
 			input_index += 1
 
-	return text.substr(0, mini(text.length(), paragraph.length()))
+	if target_index >= paragraph.length() and input_index < text.length():
+		return text.substr(0, input_index)
+	return text
 
 
 func update_display() -> void:
@@ -321,7 +321,14 @@ func update_display() -> void:
 		i += 1
 	typing_text.append_text("[/wave]")
 
-	call_deferred("update_cursor_position")
+	if not cursor_update_pending:
+		cursor_update_pending = true
+		call_deferred("_update_cursor_position_deferred")
+
+
+func _update_cursor_position_deferred() -> void:
+	cursor_update_pending = false
+	update_cursor_position()
 
 
 func update_cursor_position() -> void:
@@ -374,8 +381,6 @@ func _add_display_character(character: String, color: String) -> void:
 
 
 func reset_typing() -> void:
-	locked_length = 0
-	backspace_lock_length = 0
 	current_index = 0
 	previous_text = ""
 	combo_count = 0
@@ -407,33 +412,18 @@ func _input(event: InputEvent) -> void:
 			input_field.grab_focus()
 			WindowManager.focus_window(0)
 	if event is InputEventKey:
-		if event.pressed and event.keycode == KEY_SPACE and input_field.has_focus():
-			var typed_text := input_field.text
-			var last_index := typed_text.length() - 1
-			var current_word_index := typed_text.count(" ")
-			var current_word_start := typed_text.rfind(" ") + 1
-			var expected_words := paragraph.split(" ", false)
-			if current_word_index < expected_words.size() \
-					and typed_text.length() - current_word_start \
-					!= expected_words[current_word_index].length():
-				current_word_space_errors += 1
-				if not limit_error_type_sfx.playing:
-					limit_error_type_sfx.play()
-				get_viewport().set_input_as_handled()
-				return
-			if (
-				last_index >= 0 and last_index < paragraph.length() \
-						and typed_text.ends_with(" ")
-				and paragraph[last_index] != " "
-			):
-				current_word_space_errors += 1
-				if not limit_error_type_sfx.playing:
-					limit_error_type_sfx.play()
-				get_viewport().set_input_as_handled()
-		if event.pressed and event.keycode == KEY_BACKSPACE:
-			if input_field.has_focus():
-				if input_field.text.length() <= backspace_lock_length:
-					get_viewport().set_input_as_handled()
+		if event.pressed and not event.echo and event.keycode == KEY_SPACE \
+				and input_field.has_focus() \
+				and _get_next_expected_character(input_field.text) != " ":
+			current_word_space_errors += 1
+			combo_count = 0
+			combo_counter.update_combo(combo_count)
+			if not limit_error_type_sfx.playing:
+				limit_error_type_sfx.play()
+			get_viewport().set_input_as_handled()
+		if event.pressed and event.keycode in [KEY_BACKSPACE, KEY_DELETE] \
+				and input_field.has_focus():
+			get_viewport().set_input_as_handled()
 	if event.is_action_pressed("ui_accept"):
 		if current_index >= paragraph.length():
 			print("Finished!")

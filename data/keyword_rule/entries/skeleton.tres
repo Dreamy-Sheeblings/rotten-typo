@@ -6,6 +6,6 @@
 [resource]
 script = ExtResource("1_tin0c")
 id = "skeleton"
-keywords = Array[String](["skeleton", "bone", "skull", "shield"])
+keywords = Array[String](["skeleton", "bone", "skull", "shield", "taunt"])
 inter_scene = ExtResource("1_lces4")
 metadata/_custom_type_script = "uid://xp34mn835qkx"

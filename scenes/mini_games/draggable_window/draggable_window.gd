@@ -21,6 +21,7 @@ var window_id: int
 var dragging: bool = false
 var drag_offset := Vector2.ZERO
 var active: bool = false
+var is_closing: bool = false
 var time_left: float
 var target_acquired: bool = false
 var done_count: bool = false
@@ -86,6 +87,13 @@ func on_close_button_pressed() -> void:
 
 
 func close_window() -> void:
+	if is_closing:
+		return
+	is_closing = true
+	remove_from_group("draggable_windows")
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for control in find_children("*", "Control", true, false):
+		control.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	anim_player.play("disappear")
 	WindowManager.remove_window(window_id)
 

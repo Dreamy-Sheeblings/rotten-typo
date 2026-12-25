@@ -3,7 +3,8 @@ class_name KeywordManager
 
 @export var keyword_rules: Array[KeywordRule]
 
-var triggered_rules: Array[KeywordRule] = []
+var triggered_occurrences: Dictionary = {}
+var rule_windows: Dictionary = {}
 
 
 func check_keywords(paragraph_text: String, typed_text: String) -> void:
@@ -26,26 +27,28 @@ func check_keywords(paragraph_text: String, typed_text: String) -> void:
 			input_index += 1
 
 	for rule in keyword_rules:
-		if triggered_rules.has(rule):
-			continue
+		var fired_ends: Array = triggered_occurrences.get(rule, [])
 
 		for keyword in rule.keywords:
 			var target := keyword.strip_edges().to_lower()
 			if target.is_empty():
 				continue
 
-			var keyword_end := _find_keyword_end(paragraph_lower, target)
-			if keyword_end >= 0 and target_index >= keyword_end:
-				triggered_rules.append(rule)
-				trigger_rule(rule)
-				break
+			var search_from := 0
+			while true:
+				var keyword_position := paragraph_lower.find(target, search_from)
+				if keyword_position < 0:
+					break
+				var keyword_end := _keyword_end_at(paragraph_lower, target, keyword_position)
+				if _has_keyword_boundaries(paragraph_lower, target, keyword_position) \
+						and target_index >= keyword_end and not fired_ends.has(keyword_end):
+					fired_ends.append(keyword_end)
+					trigger_rule(rule)
+				search_from = keyword_position + 1
+		triggered_occurrences[rule] = fired_ends
 
 
-func _find_keyword_end(paragraph_lower: String, target: String) -> int:
-	var keyword_position := paragraph_lower.find(target)
-	if keyword_position < 0:
-		return -1
-
+func _keyword_end_at(paragraph_lower: String, target: String, keyword_position: int) -> int:
 	var keyword_end := keyword_position + target.length()
 	if keyword_end < paragraph_lower.length() \
 			and (paragraph_lower[keyword_end] == "." or paragraph_lower[keyword_end] == ","):
@@ -53,8 +56,26 @@ func _find_keyword_end(paragraph_lower: String, target: String) -> int:
 	return keyword_end
 
 
+func _has_keyword_boundaries(text: String, target: String, start: int) -> bool:
+	var end := start + target.length()
+	if start > 0 and _is_word_character(text.unicode_at(start - 1)) \
+			and _is_word_character(target.unicode_at(0)):
+		return false
+	if end < text.length() and _is_word_character(target.unicode_at(target.length() - 1)) \
+			and _is_word_character(text.unicode_at(end)):
+		return false
+	return true
+
+
+func _is_word_character(character_code: int) -> bool:
+	return (character_code >= 48 and character_code <= 57) \
+		or (character_code >= 65 and character_code <= 90) \
+		or (character_code >= 97 and character_code <= 122) \
+		or character_code == 95
+
+
 func reset_triggered_rules() -> void:
-	triggered_rules.clear()
+	triggered_occurrences.clear()
 
 
 func _input(event: InputEvent) -> void:
@@ -75,9 +96,22 @@ func trigger_rule(rule: KeywordRule) -> void:
 		instance.queue_free()
 		return
 
+	var previous_window = rule_windows.get(rule)
+	if is_instance_valid(previous_window):
+		if previous_window is DraggableWindow:
+			previous_window.close_window()
+		previous_window.hide()
+		previous_window.queue_free()
+	rule_windows.erase(rule)
+
 	if instance is DraggableWindow:
 		instance.auto_focus_on_open = rule.auto_focus
 	effect_container.add_child(instance)
+	rule_windows[rule] = instance
+	instance.tree_exiting.connect(func():
+		if rule_windows.get(rule) == instance:
+			rule_windows.erase(rule)
+	)
 
 	if instance is Control:
 		var viewport_size := get_viewport().get_visible_rect().size
