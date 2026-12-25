@@ -15,6 +15,8 @@ class_name TypingGame
 @onready var error_type_sfx: AudioStreamPlayer = $ErrorTypeSfx
 @onready var limit_error_type_sfx: AudioStreamPlayer = $LimitErrorTypeSfx
 @onready var anim_player: AnimationPlayer = $AnimPlayer
+# UI Button
+@onready var replay_button: TextureButton = %ReplayButton
 @onready var close_button: TextureButton = %CloseButton
 
 const CORRECT_COLOR := "#4ADD82"
@@ -49,6 +51,7 @@ func _ready() -> void:
 	input_field.modulate.a = 0.0
 	input_field.grab_focus()
 	close_button.pressed.connect(on_close_pressed)
+	replay_button.pressed.connect(on_replay_pressed)
 	word_started_at_usec = Time.get_ticks_usec()
 	_reset_word_score_tracking()
 	update_display()
@@ -57,6 +60,12 @@ func _ready() -> void:
 func on_window_queue_modified() -> void:
 	if not WindowManager.window_queue.is_empty() and WindowManager.window_queue[0] == 0:
 		input_field.grab_focus()
+
+
+func on_replay_pressed() -> void:
+	replay_button.disabled = true
+	await get_tree().create_timer(0.8).timeout
+	replay_button.disabled = false
 
 
 func on_close_pressed() -> void:
@@ -128,7 +137,7 @@ func _update_score_for_completed_words(text: String) -> void:
 
 		if word_index == scored_word_count:
 			var word_errors := current_word_space_errors \
-				+ int(typed_word.length() != expected_word.length())
+					+ int(typed_word.length() != expected_word.length())
 			var word_score := add_word_score(expected_word, typed_word, word_errors)
 			word_score_values[word_index] = word_score
 			word_scored_at_usec[word_index] = Time.get_ticks_usec()
