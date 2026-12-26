@@ -18,8 +18,14 @@
 [ext_resource type="AudioStream" uid="uid://bp38ueyrgmk2w" path="res://assets/audio/sfx/keyboard_typing_6.mp3" id="7_agvg4"]
 [ext_resource type="PackedScene" uid="uid://n55l6xtary5t" path="res://scenes/player_interface/score_counter/score_counter.tscn" id="7_o172u"]
 [ext_resource type="AudioStream" uid="uid://2ntetammownp" path="res://assets/audio/sfx/keyboard_typing_7.mp3" id="8_jsa8r"]
+[ext_resource type="Script" uid="uid://cm80s4cnt25mk" path="res://data/paragraph/paragraph.gd" id="10_jvihn"]
+[ext_resource type="Resource" uid="uid://db8m1dn1vnoyp" path="res://data/paragraph/entries/para_01.tres" id="11_kr2qx"]
+[ext_resource type="Resource" uid="uid://da1tiuxxnefq8" path="res://data/paragraph/entries/para_02.tres" id="12_to75f"]
+[ext_resource type="Resource" uid="uid://bsx0walbgow1l" path="res://data/paragraph/entries/para_03.tres" id="13_qegwx"]
 [ext_resource type="Resource" uid="uid://52bhl1iy6xei" path="res://data/keyword_rule/entries/skeleton.tres" id="14_5vqnx"]
+[ext_resource type="Resource" uid="uid://cm5vwu2wbyri7" path="res://data/paragraph/entries/para_04.tres" id="14_to75f"]
 [ext_resource type="Resource" uid="uid://bkvo4rio3mlch" path="res://data/keyword_rule/entries/foto.tres" id="15_bsgoa"]
+[ext_resource type="Resource" uid="uid://ty44nskklkbb" path="res://data/paragraph/entries/para_05.tres" id="15_qegwx"]
 [ext_resource type="Resource" uid="uid://cnjk68lrgh2vk" path="res://data/keyword_rule/entries/jet_too.tres" id="16_f44oa"]
 [ext_resource type="Resource" uid="uid://c7prao50uihyt" path="res://data/keyword_rule/entries/chad.tres" id="17_kiajv"]
 [ext_resource type="Texture2D" uid="uid://cy8qrnehkmhsc" path="res://assets/art/ui/normal_close_button.png" id="18_agvg4"]
@@ -54,6 +60,30 @@ tracks/1/path = NodePath("TypingText:modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Panel/VBoxContainer/TitleBar/MarginContainer/HBoxContainer/ReplayButton:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("TypingCursor:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
@@ -130,11 +160,125 @@ tracks/2/keys = {
 "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
 }
 
+[sub_resource type="Animation" id="Animation_to75f"]
+resource_name = "replay"
+length = 1.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TypingText:modulate")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"pick_random_paragraph"
+}, {
+"args": [],
+"method": &"reset_typing"
+}]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Panel/VBoxContainer/TitleBar/MarginContainer/HBoxContainer/ReplayButton:disabled")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("ComboCounter")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"text_disappear"
+}]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("ScoreCounter")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"text_disappear"
+}]
+}
+tracks/5/type = "method"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("InputField")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(1.2),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [true],
+"method": &"grab_focus"
+}]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("TypingCursor:modulate")
+tracks/6/interp = 2
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.4, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/7/type = "method"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("TypingCursor")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0.39999998),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"hide"
+}]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_bsgoa"]
 _data = {
 &"RESET": SubResource("Animation_bsgoa"),
 &"appear": SubResource("Animation_d2k4v"),
-&"disappear": SubResource("Animation_kiajv")
+&"disappear": SubResource("Animation_kiajv"),
+&"replay": SubResource("Animation_to75f")
 }
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5vqnx"]
@@ -185,6 +329,7 @@ script = ExtResource("1_b76rl")
 combo_counter = NodePath("ComboCounter")
 score_counter = NodePath("ScoreCounter")
 type_key_sfx_list = Array[AudioStream]([ExtResource("2_2af8k"), ExtResource("3_upxe1"), ExtResource("4_dl1ud"), ExtResource("5_fr0l4"), ExtResource("6_5vqnx"), ExtResource("7_agvg4"), ExtResource("8_jsa8r"), ExtResource("5_3qquk")])
+paragraph_list = Array[ExtResource("10_jvihn")]([ExtResource("11_kr2qx"), ExtResource("12_to75f"), ExtResource("13_qegwx"), ExtResource("14_to75f"), ExtResource("15_qegwx")])
 
 [node name="AnimPlayer" type="AnimationPlayer" parent="." unique_id=1068390430]
 libraries/ = SubResource("AnimationLibrary_bsgoa")

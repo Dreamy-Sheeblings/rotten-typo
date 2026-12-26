@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Paragraph" format=3 uid="uid://cm5vwu2wbyri7"]
+
+[ext_resource type="Script" uid="uid://cm80s4cnt25mk" path="res://data/paragraph/paragraph.gd" id="1_yp6st"]
+
+[resource]
+script = ExtResource("1_yp6st")
+id = "para_04"
+content = "At the bustling city museum, archivist Leo tried to sit still while cataloging 67 fossil fragments beside a printed gallery map pinned near the entrance. Across the marble room, a gigantic dinosaur skeleton towered over visitors while a handsome tour guide explained its bone structure with calm masculinity. Outside the courtyard window, a stray chicken pecked beneath an oak tree, startling a sleeping cat that let out a loud scream. Leo suppressed an awkward laugh when a tourist dropped a photo of an alien exhibit, feeling second-hand embarrassment before slipping away on his holiday break to catch a discount plane home."
+metadata/_custom_type_script = "uid://cm80s4cnt25mk"

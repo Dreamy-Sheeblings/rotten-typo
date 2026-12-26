@@ -16,6 +16,9 @@ func _ready() -> void:
 
 func set_score(value: int) -> void:
 	show()
+	if value == 0:
+		text_disappear()
+		return
 	if score_tween and score_tween.is_running():
 		score_tween.kill()
 
@@ -41,7 +44,7 @@ func text_disappear():
 	var disappear_tween = create_tween()
 	disappear_tween.set_parallel()
 	disappear_tween \
-			.tween_property(score_count_label, "scale", Vector2.ZERO, 0.4) \
+			.tween_property(score_count_label, "scale", Vector2.ZERO, 0.2) \
 			.set_ease(Tween.EASE_IN_OUT) \
 			.set_trans(Tween.TRANS_CIRC)
 

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Paragraph" format=3 uid="uid://ty44nskklkbb"]
+
+[ext_resource type="Script" uid="uid://cm80s4cnt25mk" path="res://data/paragraph/paragraph.gd" id="1_4o375"]
+
+[resource]
+script = ExtResource("1_4o375")
+id = "para_05"
+content = "On the night shift at a mountain fire tower, ranger Maya kept watch for forest fire sparks while an old dog slept beside her boots. She had spent six or seven hours checking alpha radio relays, her chill evening broken only when the wooden floorboards gave a low moan. Through binoculars, she spotted a firefighter crew near the ridge, a rooster perched on a shield sign, and a darling couple whispering hold my hand beneath the stars. Maya glanced at a plankton poster above the toilet door, tossed a pin onto her jet travel brochure, and smiled knowing everything stayed fine."
+metadata/_custom_type_script = "uid://cm80s4cnt25mk"

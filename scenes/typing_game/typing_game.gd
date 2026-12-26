@@ -5,6 +5,7 @@ class_name TypingGame
 @export var score_counter: ScoreCounter
 @export var type_key_sfx_list: Array[AudioStream]
 @export var ignored_keycodes: Array[int] = [KEY_ENTER, KEY_KP_ENTER, KEY_TAB]
+@export var paragraph_list: Array[Paragraph]
 
 @onready var typing_text: RichTextLabel = %TypingText
 @onready var input_field: LineEdit = %InputField
@@ -27,8 +28,9 @@ const MAX_OVERFLOW_CHARACTERS := 5
 const CORRECTION_BONUS_DECAY_SECONDS := 30.0
 const DISPLAY_LINE_COUNT := 7
 const CURSOR_LINE_INDEX := 3
+const TRAILING_DISPLAY_LINES := DISPLAY_LINE_COUNT - CURSOR_LINE_INDEX - 1
 
-var paragraph := "Skibidi holiday skull fine poop. Every morning, he wakes up shouting random phrases about poop, doo doo, and how someone needs to take a dump. My parents keep telling him to stop watching those videos, but he refuses to listen. Yesterday, he showed me a video of a tiny Plankton character making an incredibly awkward moan while staring directly at the camera. I couldn't understand why anyone would find it entertaining, but my brother laughed so hard that he nearly dropped his phone. Later, he challenged me to a game where we had to identify random objects as quickly as possible. One of the pictures showed a gigantic dog wearing a firefighter uniform, while another featured a handsome guy pretending to be an alpha male. Somehow, he managed to connect every single picture to a different meme.\n"
+var paragraph: String
 var current_index := 0
 var cursor_display_index := 0
 var display_text := ""
@@ -48,6 +50,7 @@ var word_started_at_usec: int = 0
 
 
 func _ready() -> void:
+	pick_random_paragraph()
 	WindowManager.window_queue_modified.connect(on_window_queue_modified)
 	input_field.text_changed.connect(_on_text_changed)
 	typing_text.scroll_active = false
@@ -81,9 +84,7 @@ func on_window_queue_modified() -> void:
 
 
 func on_replay_pressed() -> void:
-	replay_button.disabled = true
-	await get_tree().create_timer(0.8).timeout
-	replay_button.disabled = false
+	anim_player.play("replay")
 
 
 func on_close_pressed() -> void:
@@ -286,6 +287,22 @@ func play_random_key_sfx() -> void:
 	type_key_audio_player.play()
 
 
+func pick_random_paragraph() -> void:
+	var candidates: Array[Paragraph] = []
+	for listed_paragraph in paragraph_list:
+		if listed_paragraph.content != paragraph:
+			candidates.append(listed_paragraph)
+
+	if candidates.is_empty():
+		candidates = paragraph_list
+
+	if candidates.is_empty():
+		return
+
+	var picked_paragraph: Paragraph = candidates.pick_random()
+	paragraph = picked_paragraph.content
+
+
 func _limit_overflow_input(text: String) -> String:
 	var target_index := 0
 	var input_index := 0
@@ -348,6 +365,9 @@ func update_display() -> void:
 		i += 1
 	typing_text.append_text("[/wave]")
 	typing_text.append_text("\n".repeat(CURSOR_LINE_INDEX))
+	# Keep enough blank space after the paragraph for the final typed line to
+	# reach the same centered cursor row as it does while typing earlier lines.
+	typing_text.append_text("\n".repeat(TRAILING_DISPLAY_LINES))
 
 	if not cursor_update_pending:
 		cursor_update_pending = true
