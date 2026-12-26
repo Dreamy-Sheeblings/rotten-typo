@@ -24,7 +24,7 @@ const CORRECT_COLOR := "#4ADD82"
 const INCORRECT_COLOR := "#FF6082"
 const OVERFLOW_COLOR := "#FF5B42"
 const DEFAULT_COLOR := "#D5E8E6"
-const MAX_OVERFLOW_CHARACTERS := 5
+const MAX_OVERFLOW_CHARACTERS := 3
 const CORRECTION_BONUS_DECAY_SECONDS := 30.0
 const DISPLAY_LINE_COUNT := 7
 const CURSOR_LINE_INDEX := 3
@@ -51,12 +51,13 @@ var word_started_at_usec: int = 0
 
 func _ready() -> void:
 	pick_random_paragraph()
-	WindowManager.window_queue_modified.connect(on_window_queue_modified)
+	# WindowManager.window_queue_modified.connect(on_window_queue_modified)
 	input_field.text_changed.connect(_on_text_changed)
 	typing_text.scroll_active = false
 	typing_text.scroll_following = false
 	input_field.modulate.a = 0.0
-	input_field.grab_focus()
+	input_field.focus_mode = Control.FOCUS_ALL
+	_focus_typing_input_at_end()
 	close_button.pressed.connect(on_close_pressed)
 	replay_button.pressed.connect(on_replay_pressed)
 	_configure_typing_text_viewport()
@@ -78,11 +79,6 @@ func _configure_typing_text_viewport() -> void:
 	input_field.size.y = viewport_height
 
 
-func on_window_queue_modified() -> void:
-	if not WindowManager.window_queue.is_empty() and WindowManager.window_queue[0] == 0:
-		input_field.grab_focus()
-
-
 func on_replay_pressed() -> void:
 	anim_player.play("replay")
 
@@ -91,15 +87,20 @@ func on_close_pressed() -> void:
 	typing_cursor.hide()
 	combo_counter.text_disappear()
 	score_counter.text_disappear()
+	close_all_mini_windows()
+	anim_player.play("disappear")
+
+
+func close_all_mini_windows():
 	var effect_container := get_tree().get_first_node_in_group("effects container")
 	if effect_container:
 		for window in effect_container.get_children() as Array[DraggableWindow]:
 			window.close_window()
 			await window.anim_player.animation_finished
-	anim_player.play("disappear")
 
 
 func _on_text_changed(new_text: String) -> void:
+	print("TEXT RECEIVED: ", new_text)
 	if setting_normalized_input:
 		return
 	if not new_text.begins_with(previous_text):
@@ -449,18 +450,37 @@ func reset_typing() -> void:
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo \
 			and event.keycode in ignored_keycodes:
+		if input_field.has_focus() and event.keycode in [KEY_ENTER, KEY_KP_ENTER]:
+			_play_limit_error_sfx()
 		get_viewport().set_input_as_handled()
 		return
 
+	# A clicked control can take focus back after the window queue changes. If
+	# the first key arrives while the typing game is active, reclaim focus in
+	# _input so the same key can continue through Godot's GUI input pass.
+	if event is InputEventKey and event.pressed and not event.echo \
+			and not input_field.has_focus() \
+			and not WindowManager.window_queue.is_empty() \
+			and WindowManager.window_queue[0] == 0:
+		_focus_typing_input_at_end()
+		# If focus was lost during the click, the LineEdit won't receive this
+		# key later in the GUI input pass. Insert its printable character here
+		# and consume the event to avoid either dropping or duplicating it.
+		if event.unicode >= 32 and event.unicode != 127:
+			input_field.insert_text_at_caret(String.chr(event.unicode))
+			get_viewport().set_input_as_handled()
+
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-		if typing_text.get_global_rect().has_point(event.global_position):
-			for window in get_tree().get_nodes_in_group("draggable_windows"):
-				if window is Control and window.visible and window.get_global_rect().has_point(
-						event.position
-					):
-					return
-			input_field.grab_focus()
+		# A click on a mini-game window belongs to that window. Any other click
+		# immediately returns keyboard focus to the typing game, regardless of
+		# which part of the typing game was clicked.
+		if WindowManager.get_window_at_position(event.position) == -1:
 			WindowManager.focus_window(0)
+			var clicked_header_button := replay_button.get_global_rect().has_point(event.position) \
+					or close_button.get_global_rect().has_point(event.position)
+			if not clicked_header_button:
+				# Let the clicked control finish processing before restoring the caret.
+				call_deferred("_focus_typing_input_at_end")
 	if event is InputEventKey:
 		if event.pressed and not event.echo and event.keycode == KEY_SPACE \
 				and input_field.has_focus() \
@@ -473,7 +493,18 @@ func _input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 		if event.pressed and event.keycode in [KEY_BACKSPACE, KEY_DELETE] \
 				and input_field.has_focus():
+			_play_limit_error_sfx()
 			get_viewport().set_input_as_handled()
 	if event.is_action_pressed("ui_accept"):
 		if current_index >= paragraph.length():
 			print("Finished!")
+
+
+func _focus_typing_input_at_end() -> void:
+	input_field.grab_focus()
+	input_field.caret_column = input_field.text.length()
+
+
+func _play_limit_error_sfx() -> void:
+	if not limit_error_type_sfx.playing:
+		limit_error_type_sfx.play()

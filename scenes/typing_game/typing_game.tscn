@@ -38,6 +38,7 @@
 [ext_resource type="AudioStream" uid="uid://s3nbvo8nyw8k" path="res://assets/audio/sfx/close_button_pop.mp3" id="21_v56xh"]
 [ext_resource type="Texture2D" uid="uid://bd8rr10oweraw" path="res://assets/art/ui/replay_button.png" id="25_bajgo"]
 [ext_resource type="AudioStream" uid="uid://nnaquro50sh" path="res://assets/audio/sfx/replay_button_sfx.mp3" id="25_v6h4e"]
+[ext_resource type="PackedScene" uid="uid://dygejnkv03qxj" path="res://scenes/player_interface/focus_bar/focus_bar.tscn" id="39_qegwx"]
 
 [sub_resource type="Animation" id="Animation_bsgoa"]
 length = 0.001
@@ -272,6 +273,20 @@ tracks/7/keys = {
 "method": &"hide"
 }]
 }
+tracks/8/type = "method"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath(".")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"close_all_mini_windows"
+}]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_bsgoa"]
 _data = {
@@ -431,8 +446,8 @@ layout_mode = 0
 offset_left = 16.0
 offset_top = 61.0
 offset_right = 624.0
-offset_bottom = 301.0
-theme_override_font_sizes/normal_font_size = 36
+offset_bottom = 284.0
+theme_override_font_sizes/normal_font_size = 28
 theme_override_styles/normal = SubResource("StyleBoxFlat_d2k4v")
 bbcode_enabled = true
 text = "The quick brown fox jumps over the lazy dog."
@@ -444,7 +459,7 @@ layout_mode = 0
 offset_left = 16.0
 offset_top = 61.0
 offset_right = 624.0
-offset_bottom = 301.0
+offset_bottom = 284.0
 
 [node name="TypingCursor" type="ColorRect" parent="." unique_id=1773417934]
 unique_name_in_owner = true
@@ -458,13 +473,16 @@ offset_bottom = 35.0
 [node name="ComboCounter" parent="." unique_id=99453350 instance=ExtResource("6_5sq1k")]
 layout_mode = 0
 offset_left = 463.0
-offset_top = 292.0
+offset_top = 267.0
 offset_right = 552.0
-offset_bottom = 355.0
+offset_bottom = 330.0
 
 [node name="ScoreCounter" parent="." unique_id=285223480 instance=ExtResource("7_o172u")]
 layout_mode = 1
 offset_left = 77.0
-offset_top = 295.0
+offset_top = 265.0
 offset_right = -455.0
-offset_bottom = -5.0
+offset_bottom = -35.0
+
+[node name="FocusBar" parent="." unique_id=1167144992 instance=ExtResource("39_qegwx")]
+layout_mode = 1

@@ -58,11 +58,27 @@ func set_flappable(value: bool):
 func _input(event: InputEvent) -> void:
 	if not playable:
 		return
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		var game_window := _find_game_window()
+		if game_window == null or WindowManager.window_queue.is_empty():
+			return
+		if WindowManager.window_queue[0] != game_window.window_id \
+				or WindowManager.get_window_at_position(event.position) != game_window.window_id:
+			return
 	if event.is_action_pressed("flap"):
 		if not is_alive and flappable:
 			jet_started.emit()
 			is_alive = true
 		flap()
+
+
+func _find_game_window() -> DraggableWindow:
+	var ancestor: Node = self
+	while ancestor != null:
+		if ancestor is DraggableWindow:
+			return ancestor
+		ancestor = ancestor.get_parent()
+	return null
 
 
 func die() -> void:

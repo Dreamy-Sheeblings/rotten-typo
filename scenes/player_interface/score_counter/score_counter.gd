@@ -18,6 +18,7 @@ func set_score(value: int) -> void:
 	show()
 	if value == 0:
 		text_disappear()
+		displayed_score = 0
 		return
 	if score_tween and score_tween.is_running():
 		score_tween.kill()
