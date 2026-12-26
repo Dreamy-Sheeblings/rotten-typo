@@ -287,9 +287,11 @@ offset_left = 16.0
 offset_top = 61.0
 offset_right = 624.0
 offset_bottom = 301.0
+theme_override_font_sizes/normal_font_size = 36
 theme_override_styles/normal = SubResource("StyleBoxFlat_d2k4v")
 bbcode_enabled = true
 text = "The quick brown fox jumps over the lazy dog."
+scroll_active = false
 
 [node name="InputField" type="LineEdit" parent="." unique_id=1988783517]
 unique_name_in_owner = true

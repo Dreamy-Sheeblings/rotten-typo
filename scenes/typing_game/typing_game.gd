@@ -25,8 +25,10 @@ const OVERFLOW_COLOR := "#FF5B42"
 const DEFAULT_COLOR := "#D5E8E6"
 const MAX_OVERFLOW_CHARACTERS := 5
 const CORRECTION_BONUS_DECAY_SECONDS := 30.0
+const DISPLAY_LINE_COUNT := 7
+const CURSOR_LINE_INDEX := 3
 
-var paragraph := "Skibidi holiday skull fine poop. Every morning, he wakes up shouting random phrases about poop, doo doo, and how someone needs to take a dump. My parents keep telling him to stop watching those videos, but he refuses to listen. Yesterday, he showed me a video of a tiny Plankton character making an incredibly awkward moan while staring directly at the camera. I couldn't understand why anyone would find it entertaining, but my brother laughed so hard that he nearly dropped his phone. Later, he challenged me to a game where we had to identify random objects as quickly as possible. One of the pictures showed a gigantic dog wearing a firefighter uniform, while another featured a handsome guy pretending to be an alpha male. Somehow, he managed to connect every single picture to a different meme."
+var paragraph := "Skibidi holiday skull fine poop. Every morning, he wakes up shouting random phrases about poop, doo doo, and how someone needs to take a dump. My parents keep telling him to stop watching those videos, but he refuses to listen. Yesterday, he showed me a video of a tiny Plankton character making an incredibly awkward moan while staring directly at the camera. I couldn't understand why anyone would find it entertaining, but my brother laughed so hard that he nearly dropped his phone. Later, he challenged me to a game where we had to identify random objects as quickly as possible. One of the pictures showed a gigantic dog wearing a firefighter uniform, while another featured a handsome guy pretending to be an alpha male. Somehow, he managed to connect every single picture to a different meme.\n"
 var current_index := 0
 var cursor_display_index := 0
 var display_text := ""
@@ -48,13 +50,29 @@ var word_started_at_usec: int = 0
 func _ready() -> void:
 	WindowManager.window_queue_modified.connect(on_window_queue_modified)
 	input_field.text_changed.connect(_on_text_changed)
+	typing_text.scroll_active = false
+	typing_text.scroll_following = false
 	input_field.modulate.a = 0.0
 	input_field.grab_focus()
 	close_button.pressed.connect(on_close_pressed)
 	replay_button.pressed.connect(on_replay_pressed)
+	_configure_typing_text_viewport()
 	word_started_at_usec = Time.get_ticks_usec()
 	_reset_word_score_tracking()
 	update_display()
+
+
+func _configure_typing_text_viewport() -> void:
+	var font := typing_text.get_theme_font("normal_font")
+	var font_size := typing_text.get_theme_font_size("normal_font_size")
+	var line_height := font.get_height(font_size)
+	var style_box := typing_text.get_theme_stylebox("normal")
+	var viewport_height := ceilf(
+		line_height * DISPLAY_LINE_COUNT + style_box.get_content_margin(SIDE_TOP)
+		+ style_box.get_content_margin(SIDE_BOTTOM)
+	)
+	typing_text.size.y = viewport_height
+	input_field.size.y = viewport_height
 
 
 func on_window_queue_modified() -> void:
@@ -329,6 +347,7 @@ func update_display() -> void:
 			_add_display_character(character, color)
 		i += 1
 	typing_text.append_text("[/wave]")
+	typing_text.append_text("\n".repeat(CURSOR_LINE_INDEX))
 
 	if not cursor_update_pending:
 		cursor_update_pending = true
@@ -348,6 +367,8 @@ func update_cursor_position() -> void:
 			line = typing_text.get_character_line(cursor_display_index)
 		else:
 			line = typing_text.get_character_line(display_text.length() - 1)
+	var top_line := maxi(0, line - CURSOR_LINE_INDEX)
+	typing_text.scroll_to_line(top_line)
 
 	# Get the first character index of this visual line.
 	var line_start := 0
@@ -369,7 +390,7 @@ func update_cursor_position() -> void:
 	var content_top := text_stylebox.get_content_margin(SIDE_TOP)
 
 	# Get the vertical position of the current line.
-	var cursor_y := typing_text.get_line_offset(line)
+	var cursor_y := typing_text.get_line_offset(line) - typing_text.get_line_offset(top_line)
 
 	# Position the cursor relative to the shared parent.
 	var cursor_canvas_position := typing_text.get_global_transform_with_canvas() \
