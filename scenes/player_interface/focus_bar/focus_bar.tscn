@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://dygejnkv03qxj"]
 
+[ext_resource type="Script" uid="uid://dwfknbvcvvnhi" path="res://scenes/player_interface/focus_bar/focus_bar.gd" id="1_kmi65"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qegwx"]
 bg_color = Color(0.89411765, 0.85490197, 0.44705883, 1)
 border_width_left = 4
@@ -38,6 +40,7 @@ anchor_bottom = 1.0
 offset_top = -27.0
 grow_horizontal = 2
 grow_vertical = 0
+script = ExtResource("1_kmi65")
 
 [node name="ProgressBar" type="ProgressBar" parent="." unique_id=35748451]
 texture_filter = 1
@@ -55,4 +58,3 @@ grow_vertical = 0
 theme_override_styles/background = SubResource("StyleBoxFlat_qegwx")
 theme_override_styles/fill = SubResource("StyleBoxFlat_2oao3")
 value = 50.0
-show_percentage = false

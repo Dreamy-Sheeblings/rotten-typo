@@ -1,8 +1,6 @@
 extends Control
 class_name TypingGame
 
-@export var combo_counter: ComboCounter
-@export var score_counter: ScoreCounter
 @export var type_key_sfx_list: Array[AudioStream]
 @export var ignored_keycodes: Array[int] = [KEY_ENTER, KEY_KP_ENTER, KEY_TAB]
 @export var paragraph_list: Array[Paragraph]
@@ -19,7 +17,12 @@ class_name TypingGame
 # UI Button
 @onready var replay_button: TextureButton = %ReplayButton
 @onready var close_button: TextureButton = %CloseButton
+# UI Progress
+@onready var score_counter: ScoreCounter = $ScoreCounter
+@onready var combo_counter: ComboCounter = $ComboCounter
+@onready var focus_bar: FocusBar = $FocusBar
 
+@onready var focus_drop_timer: Timer = $FocusDropTimer
 const CORRECT_COLOR := "#4ADD82"
 const INCORRECT_COLOR := "#FF6082"
 const OVERFLOW_COLOR := "#FF5B42"
@@ -40,8 +43,10 @@ var cursor_update_pending := false
 
 var combo_count: int = 0
 var score: int = 0
+var focus_progress: float = 50
 var scored_word_count := 0
 var current_word_space_errors := 0
+var current_word_focus_penalties := 0
 var word_score_values: Array[int] = []
 var word_scored_at_usec: Array[int] = []
 var word_initial_text: Array[String] = []
@@ -50,6 +55,8 @@ var word_started_at_usec: int = 0
 
 
 func _ready() -> void:
+	add_to_group("typing_game")
+	WindowManager.window_queue_modified.connect(_on_window_queue_modified)
 	pick_random_paragraph()
 	# WindowManager.window_queue_modified.connect(on_window_queue_modified)
 	input_field.text_changed.connect(_on_text_changed)
@@ -60,6 +67,7 @@ func _ready() -> void:
 	_focus_typing_input_at_end()
 	close_button.pressed.connect(on_close_pressed)
 	replay_button.pressed.connect(on_replay_pressed)
+	focus_drop_timer.timeout.connect(on_focus_drop_timeout)
 	_configure_typing_text_viewport()
 	word_started_at_usec = Time.get_ticks_usec()
 	_reset_word_score_tracking()
@@ -91,6 +99,15 @@ func on_close_pressed() -> void:
 	anim_player.play("disappear")
 
 
+func on_focus_drop_timeout() -> void:
+	focus_bar_progress(-1.5)
+
+
+func focus_bar_progress(value: float) -> void:
+	focus_progress = min(100, focus_progress + value)
+	focus_bar.set_focus(focus_progress)
+
+
 func close_all_mini_windows():
 	var effect_container := get_tree().get_first_node_in_group("effects container")
 	if effect_container:
@@ -100,7 +117,6 @@ func close_all_mini_windows():
 
 
 func _on_text_changed(new_text: String) -> void:
-	print("TEXT RECEIVED: ", new_text)
 	if setting_normalized_input:
 		return
 	if not new_text.begins_with(previous_text):
@@ -108,6 +124,8 @@ func _on_text_changed(new_text: String) -> void:
 		return
 	if typing_cursor.visible == false:
 		typing_cursor.show()
+		focus_bar.show_focus()
+		focus_drop_timer.start()
 	if previous_text.is_empty() and not new_text.is_empty():
 		word_started_at_usec = Time.get_ticks_usec()
 	new_text = _remove_spaces_at_word_start(new_text)
@@ -156,6 +174,7 @@ func _update_score_for_completed_words(text: String) -> void:
 			continue
 
 		if word_index == scored_word_count:
+			focus_bar_progress(maxi(typed_word.length() - current_word_focus_penalties, 0))
 			var word_errors := current_word_space_errors \
 					+ int(typed_word.length() != expected_word.length())
 			var word_score := add_word_score(expected_word, typed_word, word_errors)
@@ -163,6 +182,7 @@ func _update_score_for_completed_words(text: String) -> void:
 			word_scored_at_usec[word_index] = Time.get_ticks_usec()
 			word_initial_text[word_index] = typed_word
 			current_word_space_errors = 0
+			current_word_focus_penalties = 0
 			scored_word_count += 1
 			word_started_at_usec = Time.get_ticks_usec()
 		elif (
@@ -233,6 +253,7 @@ func update_combo(new_text: String) -> void:
 			space_key_sfx.play()
 			continue
 		if expected_character.is_empty() or typed_character != expected_character:
+			current_word_focus_penalties += 1
 			error_type_sfx.play()
 			combo_count = 0
 			combo_counter.update_combo(combo_count)
@@ -438,6 +459,8 @@ func reset_typing() -> void:
 	score = 0
 	scored_word_count = 0
 	current_word_space_errors = 0
+	current_word_focus_penalties = 0
+	focus_progress = 50
 	word_started_at_usec = Time.get_ticks_usec()
 	_reset_word_score_tracking()
 	score_counter.set_score(score)
@@ -451,6 +474,7 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo \
 			and event.keycode in ignored_keycodes:
 		if input_field.has_focus() and event.keycode in [KEY_ENTER, KEY_KP_ENTER]:
+			current_word_focus_penalties += 1
 			_play_limit_error_sfx()
 		get_viewport().set_input_as_handled()
 		return
@@ -486,6 +510,7 @@ func _input(event: InputEvent) -> void:
 				and input_field.has_focus() \
 				and _get_next_expected_character(input_field.text) != " ":
 			current_word_space_errors += 1
+			current_word_focus_penalties += 1
 			combo_count = 0
 			combo_counter.update_combo(combo_count)
 			if not limit_error_type_sfx.playing:
@@ -493,6 +518,7 @@ func _input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 		if event.pressed and event.keycode in [KEY_BACKSPACE, KEY_DELETE] \
 				and input_field.has_focus():
+			current_word_focus_penalties += 1
 			_play_limit_error_sfx()
 			get_viewport().set_input_as_handled()
 	if event.is_action_pressed("ui_accept"):
@@ -503,6 +529,13 @@ func _input(event: InputEvent) -> void:
 func _focus_typing_input_at_end() -> void:
 	input_field.grab_focus()
 	input_field.caret_column = input_field.text.length()
+	current_index = input_field.text.length()
+	update_display()
+
+
+func _on_window_queue_modified() -> void:
+	if not WindowManager.window_queue.is_empty() and WindowManager.window_queue[0] == 0:
+		call_deferred("_focus_typing_input_at_end")
 
 
 func _play_limit_error_sfx() -> void:

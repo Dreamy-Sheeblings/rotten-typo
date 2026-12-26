@@ -93,6 +93,7 @@ func close_window() -> void:
 	if is_closing:
 		return
 	is_closing = true
+	_update_typing_game_focus(3.0)
 	remove_from_group("draggable_windows")
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	for control in find_children("*", "Control", true, false):
@@ -122,11 +123,20 @@ func on_title_bar_gui_input(event: InputEvent) -> void:
 
 
 func acquire_target() -> void:
+	if target_acquired:
+		return
 	target_acquired_sfx.play()
 	target_acquired = true
+	_update_typing_game_focus(15.0)
 	if not timebar_hid:
 		timebar_hid = true
 		hide_timebar()
+
+
+func _update_typing_game_focus(value: float) -> void:
+	var typing_game := get_tree().get_first_node_in_group("typing_game") as TypingGame
+	if typing_game:
+		typing_game.focus_bar_progress(value)
 
 
 func hide_timebar() -> void:
