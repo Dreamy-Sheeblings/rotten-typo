@@ -6,6 +6,7 @@
 [ext_resource type="AudioStream" uid="uid://c0trjc5iua55w" path="res://assets/audio/sfx/audio_window_shrink.mp3" id="3_6q06x"]
 [ext_resource type="AudioStream" uid="uid://pkbrmyvvqvt3" path="res://assets/audio/sfx/button_pressed_sfx.mp3" id="3_k2fmo"]
 [ext_resource type="Shader" uid="uid://b7w8ee1w7uni4" path="res://scenes/main/crt.gdshader" id="6_ow5a4"]
+[ext_resource type="Texture2D" uid="uid://bq8kquvxtipib" path="res://assets/art/ui/mouse_cursor.png" id="7_hujxm"]
 
 [sub_resource type="Animation" id="Animation_k2fmo"]
 length = 0.001
@@ -179,6 +180,14 @@ one_shot = true
 
 [node name="Menu" type="Node" parent="." unique_id=567351866]
 
+[node name="ColorRect" type="ColorRect" parent="Menu" unique_id=596525503]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.030651154, 0, 0.46894258, 1)
+
 [node name="Logo" type="Label" parent="Menu" unique_id=994000560]
 offset_left = 74.0
 offset_top = 149.0
@@ -309,3 +318,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+
+[node name="Mouse" type="Sprite2D" parent="." unique_id=1620594686]
+texture_filter = 1
+position = Vector2(110, 77)
+texture = ExtResource("7_hujxm")
+offset = Vector2(12, 16)

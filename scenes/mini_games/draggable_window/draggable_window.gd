@@ -104,6 +104,10 @@ func close_window() -> void:
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		if not close_button.disabled and close_button.get_global_rect().has_point(event.position):
+			close_window()
+			get_viewport().set_input_as_handled()
+			return
 		if (
 			WindowManager.get_window_at_position(event.position) == window_id
 			and WindowManager.window_queue[0] != window_id

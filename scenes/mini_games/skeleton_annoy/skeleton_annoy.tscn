@@ -44,8 +44,10 @@ _data = {
 }
 
 [node name="SkeletonAnnoy" unique_id=1413924148 instance=ExtResource("1_x6uah")]
+offset_right = 120.0
+offset_bottom = 158.0
 script = ExtResource("2_pk24q")
-total_time = 6.05
+total_time = 15.0
 
 [node name="SfxPlayer" parent="." index="0" unique_id=696986719]
 stream = ExtResource("2_f0ajc")

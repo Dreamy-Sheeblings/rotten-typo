@@ -28,6 +28,7 @@ shader_parameter/noise = SubResource("NoiseTexture2D_hcagq")
 
 [node name="DogFireAnnoy" unique_id=1413924148 instance=ExtResource("1_hhou8")]
 offset_bottom = 153.0
+total_time = 15.0
 
 [node name="SfxPlayer" parent="." index="0" unique_id=696986719]
 stream = ExtResource("2_2872b")

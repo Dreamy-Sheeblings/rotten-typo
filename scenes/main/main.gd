@@ -11,11 +11,13 @@ extends Node
 @onready var audio_anim_player: AnimationPlayer = $AudioAnimPlayer
 @onready var audio_container: PanelContainer = $Menu/AudioContainer
 @onready var audio_timer: Timer = $AudioTimer
+@onready var mouse: Sprite2D = $Mouse
 
 var inside_audio_panel: bool = false
 
 
 func _ready() -> void:
+	Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
 	audio_container.scale = Vector2.ZERO
 	play_button.pressed.connect(on_play)
 	screen_button.pressed.connect(on_screen_pressed)
@@ -46,6 +48,19 @@ func on_audio_timeout() -> void:
 func on_audio_container_entered() -> void:
 	audio_timer.stop()
 	inside_audio_panel = true
+
+
+func _process(_delta: float) -> void:
+	var mouse_position := get_viewport().get_mouse_position()
+	mouse.global_position = mouse_position
+
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion:
+		mouse.show()
+	elif event is InputEventKey and event.pressed \
+			and get_tree().get_first_node_in_group("typing_game") != null:
+		mouse.hide()
 
 
 func on_audio_container_exited() -> void:

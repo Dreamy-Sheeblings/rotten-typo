@@ -23,6 +23,9 @@ shader_parameter/hdr = false
 shader_parameter/seed = 1.0
 
 [node name="ChickenAnnoy" unique_id=1413924148 instance=ExtResource("1_ojob8")]
+offset_right = 152.0
+offset_bottom = 138.0
+total_time = 15.0
 
 [node name="SfxPlayer" parent="." index="0" unique_id=696986719]
 stream = ExtResource("2_akcxw")

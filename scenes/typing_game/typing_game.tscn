@@ -42,6 +42,7 @@
 [ext_resource type="AudioStream" uid="uid://doqrfcwgj6nvl" path="res://assets/audio/sfx/win_sfx.mp3" id="32_ej0qf"]
 [ext_resource type="AudioStream" uid="uid://fh2m4038xav0" path="res://assets/audio/sfx/lose_sfx.mp3" id="33_5tsjo"]
 [ext_resource type="AudioStream" uid="uid://bvynwf22kub51" path="res://assets/audio/sfx/word_done_sfx.mp3" id="34_ewfx4"]
+[ext_resource type="AudioStream" uid="uid://cml4ipi184qio" path="res://assets/audio/music/theme_song.mp3" id="35_coa8p"]
 [ext_resource type="PackedScene" uid="uid://dygejnkv03qxj" path="res://scenes/player_interface/focus_bar/focus_bar.tscn" id="39_qegwx"]
 
 [sub_resource type="Animation" id="Animation_bsgoa"]
@@ -1020,6 +1021,12 @@ bus = &"sfx"
 stream = ExtResource("34_ewfx4")
 volume_db = -5.0
 bus = &"sfx"
+
+[node name="ThemeSong" type="AudioStreamPlayer" parent="." unique_id=1780844384]
+stream = ExtResource("35_coa8p")
+volume_db = -15.0
+autoplay = true
+bus = &"music"
 
 [node name="FocusDropTimer" type="Timer" parent="." unique_id=1060269004]
 
