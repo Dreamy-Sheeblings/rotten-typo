@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="KeywordRule" format=3 uid="uid://dmwm2isl4pr58"]
+
+[ext_resource type="PackedScene" uid="uid://dx0ggeumscd1k" path="res://scenes/mini_games/chill_guy_annoy/chill_guy_annoy.tscn" id="1_egofv"]
+[ext_resource type="Script" uid="uid://xp34mn835qkx" path="res://data/keyword_rule/keyword_rule.gd" id="1_ndejk"]
+
+[resource]
+script = ExtResource("1_ndejk")
+id = "chill_guy"
+keywords = Array[String](["chill", "guy", "stand", "calm", "smiled"])
+inter_scene = ExtResource("1_egofv")
+metadata/_custom_type_script = "uid://xp34mn835qkx"

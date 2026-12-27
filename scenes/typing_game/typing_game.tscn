@@ -45,6 +45,7 @@
 [ext_resource type="AudioStream" uid="uid://nnaquro50sh" path="res://assets/audio/sfx/replay_button_sfx.mp3" id="25_v6h4e"]
 [ext_resource type="AudioStream" uid="uid://doqrfcwgj6nvl" path="res://assets/audio/sfx/win_sfx.mp3" id="32_ej0qf"]
 [ext_resource type="AudioStream" uid="uid://fh2m4038xav0" path="res://assets/audio/sfx/lose_sfx.mp3" id="33_5tsjo"]
+[ext_resource type="Resource" uid="uid://dmwm2isl4pr58" path="res://data/keyword_rule/entries/chill_guy.tres" id="33_uwq51"]
 [ext_resource type="AudioStream" uid="uid://bvynwf22kub51" path="res://assets/audio/sfx/word_done_sfx.mp3" id="34_ewfx4"]
 [ext_resource type="AudioStream" uid="uid://cml4ipi184qio" path="res://assets/audio/music/theme_song.mp3" id="35_coa8p"]
 [ext_resource type="PackedScene" uid="uid://dygejnkv03qxj" path="res://scenes/player_interface/focus_bar/focus_bar.tscn" id="39_qegwx"]
@@ -994,7 +995,7 @@ libraries/ = SubResource("AnimationLibrary_bsgoa")
 autoplay = &"appear"
 
 [node name="KeywordManager" parent="." unique_id=1003845467 instance=ExtResource("2_qprt2")]
-keyword_rules = Array[ExtResource("3_ir80k")]([ExtResource("4_5sq1k"), ExtResource("5_o172u"), ExtResource("14_5vqnx"), ExtResource("15_bsgoa"), ExtResource("16_f44oa"), ExtResource("17_kiajv"), ExtResource("18_gbbeq"), ExtResource("19_3iuw4"), ExtResource("20_ge446"), ExtResource("21_81fnk")])
+keyword_rules = Array[ExtResource("3_ir80k")]([ExtResource("4_5sq1k"), ExtResource("5_o172u"), ExtResource("14_5vqnx"), ExtResource("15_bsgoa"), ExtResource("16_f44oa"), ExtResource("17_kiajv"), ExtResource("18_gbbeq"), ExtResource("19_3iuw4"), ExtResource("20_ge446"), ExtResource("21_81fnk"), ExtResource("33_uwq51")])
 
 [node name="TypeKeyAudioPlayer" type="AudioStreamPlayer" parent="." unique_id=1261541667]
 bus = &"sfx"
