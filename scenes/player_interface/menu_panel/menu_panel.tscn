@@ -1,0 +1,378 @@
+[gd_scene format=3 uid="uid://crhs7si1lx42k"]
+
+[ext_resource type="Script" uid="uid://wjwou4o7s7iy" path="res://scenes/player_interface/menu_panel/menu_panel.gd" id="1_vco2b"]
+[ext_resource type="AudioStream" uid="uid://bdgrflbtg7gnb" path="res://assets/audio/sfx/button_hover_sfx.mp3" id="1_yewxo"]
+[ext_resource type="AudioStream" uid="uid://ceh8t6427u6g1" path="res://assets/audio/sfx/audio_window_open.mp3" id="2_eyqwx"]
+[ext_resource type="AudioStream" uid="uid://cbo2ushtlo40y" path="res://assets/audio/sfx/menu_open_sfx.mp3" id="2_jfbx7"]
+[ext_resource type="AudioStream" uid="uid://pkbrmyvvqvt3" path="res://assets/audio/sfx/button_pressed_sfx.mp3" id="2_vco2b"]
+[ext_resource type="AudioStream" uid="uid://c0trjc5iua55w" path="res://assets/audio/sfx/audio_window_shrink.mp3" id="3_jfbx7"]
+
+[sub_resource type="Animation" id="Animation_7nrtk"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AudioContainer:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_iwyit"]
+resource_name = "appear"
+length = 0.39999999999999997
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AudioContainer:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 0.329, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1.25, 1.25), Vector2(1, 1)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AudioOpenSfx")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_eyqwx"]
+resource_name = "shrink"
+length = 0.19999999999999998
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AudioContainer:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.001358e-05, 1.001358e-05)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AudioWindowShrink")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_kbgnl"]
+_data = {
+&"RESET": SubResource("Animation_7nrtk"),
+&"appear": SubResource("Animation_iwyit"),
+&"shrink": SubResource("Animation_eyqwx")
+}
+
+[sub_resource type="Animation" id="Animation_jfbx7"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_kbgnl"]
+resource_name = "appear"
+length = 0.39999999999999997
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 0.37892914, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1.25, 1.25), Vector2(1, 1)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MenuOpenSfx")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_m1lld"]
+resource_name = "shrink"
+length = 0.19999999999999998
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0, 0)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AudioWindowShrink")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_m1lld"]
+_data = {
+&"RESET": SubResource("Animation_jfbx7"),
+&"appear": SubResource("Animation_kbgnl"),
+&"shrink": SubResource("Animation_m1lld")
+}
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k8kch"]
+bg_color = Color(0.9411765, 0.9372549, 0.8784314, 1)
+shadow_color = Color(0, 0, 0, 1)
+shadow_size = 1
+shadow_offset = Vector2(2, 2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eyqwx"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_bottom = 2.0
+bg_color = Color(0.9411765, 0.9372549, 0.8784314, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jfbx7"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_bottom = 2.0
+bg_color = Color(0.1882353, 0.29411766, 0.5568628, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.5137255, 0.84313726, 0.91764706, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7nrtk"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_bottom = 2.0
+bg_color = Color(0.1882353, 0.29411766, 0.5568628, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yewxo"]
+bg_color = Color(0.9411765, 0.9372549, 0.8784314, 1)
+shadow_color = Color(0, 0, 0, 1)
+shadow_size = 1
+shadow_offset = Vector2(2, 2)
+
+[sub_resource type="SphereMesh" id="SphereMesh_hujxm"]
+lightmap_size_hint = Vector2i(237, 119)
+radius = 7.5
+height = 15.0
+
+[sub_resource type="MeshTexture" id="MeshTexture_vco2b"]
+mesh = SubResource("SphereMesh_hujxm")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iwyit"]
+bg_color = Color(0.1882353, 0.29411766, 0.5568628, 1)
+border_width_left = 2
+border_width_top = 4
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(0.1882353, 0.29411766, 0.5568628, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kbgnl"]
+bg_color = Color(0.5137255, 0.84313726, 0.91764706, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.1882353, 0.29411766, 0.5568628, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="MenuPanel" type="Control" unique_id=851549871]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_vco2b")
+
+[node name="MenuOpenSfx" type="AudioStreamPlayer" parent="." unique_id=1684198887]
+stream = ExtResource("2_jfbx7")
+volume_db = -15.0
+pitch_scale = 0.7
+bus = &"sfx"
+
+[node name="AudioOpenSfx" type="AudioStreamPlayer" parent="." unique_id=478427701]
+stream = ExtResource("2_eyqwx")
+bus = &"sfx"
+
+[node name="AudioWindowShrink" type="AudioStreamPlayer" parent="." unique_id=158352220]
+stream = ExtResource("3_jfbx7")
+bus = &"sfx"
+
+[node name="AudioTimer" type="Timer" parent="." unique_id=1639856836]
+wait_time = 0.25
+one_shot = true
+
+[node name="AudioAnimPlayer" type="AnimationPlayer" parent="." unique_id=1091714624]
+libraries/ = SubResource("AnimationLibrary_kbgnl")
+
+[node name="AnimPlayer" type="AnimationPlayer" parent="." unique_id=1537996616]
+libraries/ = SubResource("AnimationLibrary_m1lld")
+autoplay = &"appear"
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1379908896]
+layout_mode = 0
+offset_right = 154.0
+offset_bottom = 105.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_k8kch")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=1079794417]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="PlayButton" type="Button" parent="PanelContainer/VBoxContainer" unique_id=1943899379]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_sounds/hover_sound = ExtResource("1_yewxo")
+theme_override_sounds/pressed_sound = ExtResource("2_vco2b")
+theme_override_colors/font_color = Color(0.27450982, 0.53333336, 0.7411765, 1)
+theme_override_colors/font_pressed_color = Color(0.5137255, 0.84313726, 0.91764706, 1)
+theme_override_colors/font_hover_color = Color(0.9411765, 0.9372549, 0.8784314, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_eyqwx")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_jfbx7")
+theme_override_styles/hover = SubResource("StyleBoxFlat_7nrtk")
+text = "Play"
+alignment = 0
+
+[node name="AudioButton" type="Button" parent="PanelContainer/VBoxContainer" unique_id=1449092971]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_sounds/hover_sound = ExtResource("1_yewxo")
+theme_override_colors/font_color = Color(0.27450982, 0.53333336, 0.7411765, 1)
+theme_override_colors/font_hover_color = Color(0.9411765, 0.9372549, 0.8784314, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_eyqwx")
+theme_override_styles/hover = SubResource("StyleBoxFlat_7nrtk")
+button_mask = 0
+text = "Audio"
+alignment = 0
+
+[node name="ScreenButton" type="Button" parent="PanelContainer/VBoxContainer" unique_id=670821346]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_sounds/hover_sound = ExtResource("1_yewxo")
+theme_override_sounds/pressed_sound = ExtResource("2_vco2b")
+theme_override_colors/font_color = Color(0.27450982, 0.53333336, 0.7411765, 1)
+theme_override_colors/font_pressed_color = Color(0.5137255, 0.84313726, 0.91764706, 1)
+theme_override_colors/font_hover_color = Color(0.9411765, 0.9372549, 0.8784314, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_eyqwx")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_jfbx7")
+theme_override_styles/hover = SubResource("StyleBoxFlat_7nrtk")
+text = "Full Screen"
+alignment = 0
+
+[node name="AudioContainer" type="PanelContainer" parent="." unique_id=13006993]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 157.0
+offset_top = 35.0
+offset_right = 297.0
+offset_bottom = 137.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_yewxo")
+
+[node name="MarginContainer" type="MarginContainer" parent="AudioContainer" unique_id=928819833]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="AudioContainer/MarginContainer" unique_id=1605958146]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="MusicLabel" type="Label" parent="AudioContainer/MarginContainer/VBoxContainer" unique_id=1188728393]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.27450982, 0.53333336, 0.7411765, 1)
+theme_override_font_sizes/font_size = 24
+text = "Music"
+
+[node name="MusicSlider" type="HSlider" parent="AudioContainer/MarginContainer/VBoxContainer" unique_id=936272417]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_icons/grabber = SubResource("MeshTexture_vco2b")
+theme_override_icons/grabber_highlight = SubResource("MeshTexture_vco2b")
+theme_override_styles/slider = SubResource("StyleBoxFlat_iwyit")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_kbgnl")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_kbgnl")
+max_value = 1.0
+step = 0.01
+value = 0.5
+
+[node name="SfxLabel" type="Label" parent="AudioContainer/MarginContainer/VBoxContainer" unique_id=1173724463]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.27450982, 0.53333336, 0.7411765, 1)
+theme_override_font_sizes/font_size = 24
+text = "Sound Effects"
+
+[node name="SfxSlider" type="HSlider" parent="AudioContainer/MarginContainer/VBoxContainer" unique_id=787156998]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_icons/grabber = SubResource("MeshTexture_vco2b")
+theme_override_icons/grabber_highlight = SubResource("MeshTexture_vco2b")
+theme_override_styles/slider = SubResource("StyleBoxFlat_iwyit")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_kbgnl")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_kbgnl")
+max_value = 1.0
+step = 0.01
+value = 0.5
