@@ -58,6 +58,9 @@ var word_scored_at_usec: Array[int] = []
 var word_initial_text: Array[String] = []
 var word_correction_bonus_awarded: Array[bool] = []
 var word_started_at_usec: int = 0
+var typing_started_at_usec: int = 0
+var attempted_character_count: int = 0
+var correct_character_count: int = 0
 var session_completed: bool = false
 var focus_drop_rate: float
 
@@ -154,6 +157,8 @@ func _on_text_changed(new_text: String) -> void:
 		focus_drop_rate_increase_timer.start()
 	if previous_text.is_empty() and not new_text.is_empty():
 		word_started_at_usec = Time.get_ticks_usec()
+		if typing_started_at_usec == 0:
+			typing_started_at_usec = word_started_at_usec
 	new_text = _remove_spaces_at_word_start(new_text)
 	new_text = _limit_overflow_input(new_text)
 	if input_field.text != new_text:
@@ -177,21 +182,41 @@ func _on_text_changed(new_text: String) -> void:
 func complete_game() -> void:
 	session_completed = true
 	input_field.editable = false
-	end_result_label.text = "Congratulations!\n\nYou have completed the paragraph with [wave amp=15 freq=10][color=#39ac00]%d[/color] points[/wave] and a total combo of [shake rate=25.0 level=2][color=#fe8504]%d" % [
-		score,
-		total_combo,
-	]
+	end_result_label.text = _build_end_result_text(
+		"Congratulations!",
+		"You have completed the paragraph",
+	)
 	anim_player.play("completed")
 
 
 func lose_game() -> void:
 	session_completed = true
 	input_field.editable = false
-	end_result_label.text = "Out of focus!\n\nYou have earned [wave amp=15 freq=10][color=#39ac00]%d[/color] points[/wave] and a total combo of [shake rate=25.0 level=2][color=#fe8504]%d" % [
+	end_result_label.text = _build_end_result_text("Out of focus!", "You have earned")
+	anim_player.play("lose")
+
+
+func _build_end_result_text(title: String, result_description: String) -> String:
+	var accuracy := 0.0
+	if attempted_character_count > 0:
+		accuracy = 100.0 * float(correct_character_count) / attempted_character_count
+	var elapsed_minutes := 0.0
+	if typing_started_at_usec > 0:
+		elapsed_minutes = maxf(
+			float(Time.get_ticks_usec() - typing_started_at_usec) / 60_000_000.0,
+			0.001 / 60.0,
+		)
+	var wpm := 0.0
+	if elapsed_minutes > 0.0:
+		wpm = float(correct_character_count) / 5.0 / elapsed_minutes
+	return "%s\n\n%s [wave amp=15 freq=10][color=#39ac00]%d[/color] points[/wave], combo [shake rate=25.0 level=2][color=#fe8504]%d[/color][/shake]\n\nAccuracy: [wave amp=15 freq=10][color=#ff55a2]%.1f%%[/color][/wave]\nSpeed: [shake rate=25.0 level=2][color=#fed41a]%.1f[/color] WPM" % [
+		title,
+		result_description,
 		score,
 		total_combo,
+		accuracy,
+		wpm,
 	]
-	anim_player.play("lose")
 
 
 func _restore_input_text(text: String) -> void:
@@ -306,15 +331,21 @@ func update_combo(new_text: String) -> void:
 		var typed_character := new_text[input_index]
 		var expected_character := _expected_character_for_input(new_text, input_index)
 		if typed_character == " " and expected_character == " ":
+			attempted_character_count += 1
+			correct_character_count += 1
 			space_key_sfx.play()
 			continue
 		if expected_character.is_empty() or typed_character != expected_character:
+			if not expected_character.is_empty():
+				attempted_character_count += 1
 			current_word_focus_penalties += 1
 			focus_bar_progress(-1)
 			error_type_sfx.play()
 			combo_count = 0
 			combo_counter.update_combo(combo_count)
 		else:
+			attempted_character_count += 1
+			correct_character_count += 1
 			play_random_key_sfx()
 			combo_count += 1
 			total_combo += 1
@@ -520,6 +551,9 @@ func _add_display_character(character: String, color: String) -> void:
 
 func reset_typing() -> void:
 	input_field.editable = true
+	typing_started_at_usec = 0
+	attempted_character_count = 0
+	correct_character_count = 0
 	current_index = 0
 	previous_text = ""
 	combo_count = 0

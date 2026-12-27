@@ -1129,9 +1129,9 @@ offset_bottom = 35.0
 [node name="EndResultLabel" type="RichTextLabel" parent="." unique_id=1469845327]
 layout_mode = 0
 offset_left = 60.0
-offset_top = 103.0
+offset_top = 101.0
 offset_right = 580.0
-offset_bottom = 276.0
+offset_bottom = 313.0
 pivot_offset_ratio = Vector2(0.5, 0.5)
 theme_override_colors/default_color = Color(0.8352941, 0.9098039, 0.9019608, 1)
 theme_override_font_sizes/normal_font_size = 30
