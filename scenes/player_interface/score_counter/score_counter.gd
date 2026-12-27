@@ -2,6 +2,7 @@ extends Control
 class_name ScoreCounter
 
 @onready var score_count_label: RichTextLabel = %ScoreCountLabel
+@onready var increase_sfx: AudioStreamPlayer = $IncreaseSfx
 
 var score_tween: Tween
 var pop_tween: Tween
@@ -29,6 +30,7 @@ func set_score(value: int) -> void:
 	if pop_tween and pop_tween.is_running():
 		pop_tween.kill()
 	score_count_label.scale = Vector2.ONE
+	increase_sfx.play()
 	pop_tween = create_tween()
 	pop_tween.tween_property(score_count_label, "scale", Vector2.ONE * 1.25, 0.2) \
 			.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)

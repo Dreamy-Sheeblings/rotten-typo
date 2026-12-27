@@ -3,10 +3,13 @@ class_name ChadFace
 
 signal mew_done
 
+@export var chad_hand: ChadHand
+
 @onready var mew_area: Area2D = $MewArea
 @onready var sprite: Sprite2D = $Sprite
 @onready var tutorial: Node2D = $Tutorial
 @onready var tutorial_timer: Timer = $TutorialTimer
+@onready var whoosh_sfx: AudioStreamPlayer = $WhooshSfx
 
 var is_dragging := false
 var is_inside_jawline := false
@@ -44,6 +47,9 @@ func _input(event: InputEvent) -> void:
 
 				if direction != 0:
 					current_mew_progress -= movement.length()
+					whoosh_sfx.play()
+					if not chad_hand.particle.emitting:
+						chad_hand.particle.emitting = true
 					progressing_mew()
 
 		previous_mouse_position = current_position
@@ -66,6 +72,7 @@ func on_area_entered(_area: Area2D) -> void:
 
 
 func on_area_exited(_area: Area2D) -> void:
+	chad_hand.particle.emitting = false
 	is_inside_jawline = false
 	if not tutorial_showing:
 		tutorial_timer.start()

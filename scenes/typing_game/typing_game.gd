@@ -122,8 +122,7 @@ func on_focus_drop_timeout() -> void:
 
 
 func on_focus_drop_rate_increased() -> void:
-	focus_drop_rate += 0.25
-	print(focus_drop_rate)
+	focus_drop_rate += 0.125
 	if focus_drop_rate >= 4:
 		focus_drop_rate_increase_timer.stop()
 		return

@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://cad161twnmek" path="res://scenes/mini_games/chad_game/chad_face/face_chad.png" id="1_ceq1x"]
 [ext_resource type="Script" uid="uid://ckhlble4olq6t" path="res://scenes/mini_games/chad_game/chad_face/chad_face.gd" id="1_pb8ly"]
+[ext_resource type="AudioStream" uid="uid://ty3qf835n6rh" path="res://scenes/mini_games/chad_game/whoosh_sfx.mp3" id="2_od3un"]
 [ext_resource type="Texture2D" uid="uid://deipuf8rwyavk" path="res://scenes/mini_games/chad_game/chad_face/tut_chad.png" id="3_w16oh"]
 [ext_resource type="Texture2D" uid="uid://c32nj6qgf4hag" path="res://scenes/mini_games/chad_game/chad_hand/hand_chad.png" id="4_od3un"]
 
@@ -56,6 +57,10 @@ autoplay = &"tutorial"
 
 [node name="TutorialTimer" type="Timer" parent="." unique_id=708830573]
 wait_time = 5.0
+
+[node name="WhooshSfx" type="AudioStreamPlayer" parent="." unique_id=10466356]
+stream = ExtResource("2_od3un")
+volume_db = -5.0
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=510677115]
 texture_filter = 1

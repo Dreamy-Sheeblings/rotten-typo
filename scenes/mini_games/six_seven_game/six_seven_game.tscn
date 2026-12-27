@@ -286,10 +286,9 @@ script = ExtResource("2_a8fen")
 
 [node name="SfxPlayer" parent="." index="0" unique_id=696986719]
 stream = ExtResource("3_hpbn0")
-volume_db = 5.0
 pitch_scale = 1.1
 
-[node name="Panel" parent="." index="2" unique_id=48724561]
+[node name="Panel" parent="." index="3" unique_id=48724561]
 offset_right = 189.0
 offset_bottom = 213.0
 

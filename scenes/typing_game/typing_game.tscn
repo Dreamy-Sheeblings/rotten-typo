@@ -1024,7 +1024,7 @@ bus = &"sfx"
 [node name="FocusDropTimer" type="Timer" parent="." unique_id=1060269004]
 
 [node name="FocusDropRateIncreaseTimer" type="Timer" parent="." unique_id=1664187988]
-wait_time = 17.5
+wait_time = 15.0
 
 [node name="Panel" type="Panel" parent="." unique_id=1537526755]
 layout_mode = 1

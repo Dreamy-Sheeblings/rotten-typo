@@ -44,9 +44,10 @@ material = SubResource("ShaderMaterial_1i5wg")
 layout_mode = 2
 color = Color(0.6118782, 0.22666287, 0.0077121826, 1)
 
-[node name="ChadFace" parent="Panel/VBoxContainer/MarginContainer/VBoxContainer/ContentContainer" parent_id_path=PackedInt32Array(31227534) index="1" unique_id=1305786609 instance=ExtResource("2_y1k2c")]
+[node name="ChadFace" parent="Panel/VBoxContainer/MarginContainer/VBoxContainer/ContentContainer" parent_id_path=PackedInt32Array(31227534) index="1" unique_id=1305786609 node_paths=PackedStringArray("chad_hand") instance=ExtResource("2_y1k2c")]
 unique_name_in_owner = true
 position = Vector2(59, 61)
+chad_hand = NodePath("../../../../../../ChadHand")
 
 [node name="ChadHand" parent="." index="4" unique_id=1611976994 instance=ExtResource("3_4xuec")]
 position = Vector2(21, 58)
