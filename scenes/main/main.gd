@@ -19,7 +19,7 @@ func open_panel() -> void:
 	var menu_panel_instance = menu_panel_scene.instantiate() as MenuPanel
 	menu.add_child(menu_panel_instance)
 	menu_panel_instance.global_position = mouse_position
-	print(mouse_position)
+	# print(mouse_position)
 	current_menu_panel = menu_panel_instance
 	if mouse_position.x >= 355:
 		menu_panel_instance.horizontal_pos = "R"
@@ -42,11 +42,18 @@ func _input(event: InputEvent) -> void:
 		mouse.hide()
 	if event is InputEventMouseButton and event.pressed:
 		if event.button_index == MOUSE_BUTTON_LEFT:
-			if current_menu_panel and not current_menu_panel.get_global_rect().has_point(
-					event.position
-				):
+			if current_menu_panel and not _is_inside_menu_panel(event.position):
 				current_menu_panel.anim_player.play("shrink")
 				await current_menu_panel.anim_player.animation_finished
 				current_menu_panel = null
 		if event.button_index == MOUSE_BUTTON_RIGHT:
 			open_panel()
+
+
+func _is_inside_menu_panel(point: Vector2) -> bool:
+	if current_menu_panel.get_global_rect().has_point(point):
+		return true
+	var audio_panel := current_menu_panel.audio_container
+	return audio_panel.is_visible_in_tree() \
+			and audio_panel.scale != Vector2.ZERO \
+			and audio_panel.get_global_rect().has_point(point)

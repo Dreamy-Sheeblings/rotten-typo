@@ -75,6 +75,8 @@ func on_audio_container_exited() -> void:
 
 
 func on_play() -> void:
+	var menu_theme_song_player = get_tree().get_first_node_in_group("menu_theme") as AudioStreamPlayer
+	menu_theme_song_player.stop()
 	var typing_game_instance = typing_game_scene.instantiate()
 	var game_layer = get_tree().get_first_node_in_group("game_layer")
 	game_layer.add_child(typing_game_instance)

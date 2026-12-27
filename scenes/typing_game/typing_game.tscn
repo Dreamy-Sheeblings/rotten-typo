@@ -1024,7 +1024,7 @@ bus = &"sfx"
 
 [node name="ThemeSong" type="AudioStreamPlayer" parent="." unique_id=1780844384]
 stream = ExtResource("35_coa8p")
-volume_db = -15.0
+volume_db = -10.0
 autoplay = true
 bus = &"music"
 
@@ -1070,7 +1070,7 @@ layout_mode = 2
 theme_override_colors/font_outline_color = Color(0, 0.3529412, 0.6117647, 1)
 theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 30
-text = "Rotted Typo"
+text = "Rotten Typo"
 
 [node name="Control" type="Control" parent="Panel/VBoxContainer/TitleBar/MarginContainer/HBoxContainer" unique_id=1804222586]
 layout_mode = 2

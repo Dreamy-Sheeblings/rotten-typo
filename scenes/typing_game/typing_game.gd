@@ -110,6 +110,8 @@ func on_replay_pressed() -> void:
 
 
 func on_close_pressed() -> void:
+	var menu_theme_song_player = get_tree().get_first_node_in_group("menu_theme") as AudioStreamPlayer
+	menu_theme_song_player.play()
 	typing_cursor.hide()
 	combo_counter.text_disappear()
 	score_counter.text_disappear()
@@ -250,7 +252,7 @@ func _update_score_for_completed_words(text: String) -> void:
 				_play_word_complete_sfx()
 			var focus_combo_multiplier := float(combo_count) * 0.5
 			focus_bar_progress(
-				_count_correct_letters(expected_word, typed_word) * focus_combo_multiplier
+				_count_correct_letters(expected_word, typed_word) + focus_combo_multiplier
 			)
 			var word_errors := current_word_space_errors \
 					+ int(typed_word.length() != expected_word.length())

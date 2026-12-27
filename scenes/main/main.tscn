@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dq08n6x7bxor8"]
 
 [ext_resource type="Script" uid="uid://cxj7b3fb8nym3" path="res://scenes/main/main.gd" id="1_iuonh"]
+[ext_resource type="AudioStream" uid="uid://b7bmp31nkrlo8" path="res://assets/audio/sfx/menu_theme_song.mp3" id="2_6q06x"]
 [ext_resource type="FontFile" uid="uid://d0qx4wtgdt7a" path="res://assets/font/KarenFat.ttf" id="3_6q06x"]
 [ext_resource type="Shader" uid="uid://b7w8ee1w7uni4" path="res://scenes/main/crt.gdshader" id="6_ow5a4"]
 [ext_resource type="Texture2D" uid="uid://bq8kquvxtipib" path="res://assets/art/ui/mouse_cursor.png" id="7_hujxm"]
@@ -16,6 +17,12 @@ shader_parameter/texture_lod = 0.2
 
 [node name="Main" type="Node" unique_id=475000052]
 script = ExtResource("1_iuonh")
+
+[node name="MenuThemeSong" type="AudioStreamPlayer" parent="." unique_id=1340289369 groups=["menu_theme"]]
+stream = ExtResource("2_6q06x")
+volume_db = -5.0
+autoplay = true
+bus = &"music"
 
 [node name="Menu" type="Node" parent="." unique_id=567351866]
 
