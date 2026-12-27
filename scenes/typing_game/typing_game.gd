@@ -250,10 +250,7 @@ func _update_score_for_completed_words(text: String) -> void:
 		if word_index == scored_word_count:
 			if word_is_correct_and_complete:
 				_play_word_complete_sfx()
-			var focus_combo_multiplier := float(combo_count) * 0.1
-			focus_bar_progress(
-				_count_correct_letters(expected_word, typed_word) + focus_combo_multiplier
-			)
+			focus_bar_progress(_count_correct_letters(expected_word, typed_word))
 			var word_errors := current_word_space_errors \
 					+ int(typed_word.length() != expected_word.length())
 			var word_score := add_word_score(expected_word, typed_word, word_errors)
