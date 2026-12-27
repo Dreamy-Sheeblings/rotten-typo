@@ -17,10 +17,14 @@
 [ext_resource type="AudioStream" uid="uid://bwhm0jtamd60e" path="res://assets/audio/sfx/keyboard_typing_error.mp3" id="7_3qquk"]
 [ext_resource type="AudioStream" uid="uid://bp38ueyrgmk2w" path="res://assets/audio/sfx/keyboard_typing_6.mp3" id="7_agvg4"]
 [ext_resource type="PackedScene" uid="uid://n55l6xtary5t" path="res://scenes/player_interface/score_counter/score_counter.tscn" id="7_o172u"]
+[ext_resource type="Resource" uid="uid://t4a81hswij3s" path="res://data/paragraph/entries/para_06.tres" id="8_bk1sn"]
 [ext_resource type="AudioStream" uid="uid://2ntetammownp" path="res://assets/audio/sfx/keyboard_typing_7.mp3" id="8_jsa8r"]
+[ext_resource type="Resource" uid="uid://c8827emu4wfih" path="res://data/paragraph/entries/para_07.tres" id="9_uwq51"]
+[ext_resource type="Resource" uid="uid://b41vl4x36c773" path="res://data/paragraph/entries/para_08.tres" id="10_88pfj"]
 [ext_resource type="Script" uid="uid://cm80s4cnt25mk" path="res://data/paragraph/paragraph.gd" id="10_jvihn"]
 [ext_resource type="Resource" uid="uid://db8m1dn1vnoyp" path="res://data/paragraph/entries/para_01.tres" id="11_kr2qx"]
-[ext_resource type="Resource" uid="uid://dvmedab4tfjlb" path="res://data/paragraph/entries/para_00.tres" id="11_o3osu"]
+[ext_resource type="Resource" uid="uid://c22wy1v55h1yu" path="res://data/paragraph/entries/para_09.tres" id="11_ti3sq"]
+[ext_resource type="Resource" uid="uid://mrdrin5u2kpk" path="res://data/paragraph/entries/para_10.tres" id="12_1cy0r"]
 [ext_resource type="Resource" uid="uid://da1tiuxxnefq8" path="res://data/paragraph/entries/para_02.tres" id="12_to75f"]
 [ext_resource type="Resource" uid="uid://bsx0walbgow1l" path="res://data/paragraph/entries/para_03.tres" id="13_qegwx"]
 [ext_resource type="Resource" uid="uid://52bhl1iy6xei" path="res://data/keyword_rule/entries/skeleton.tres" id="14_5vqnx"]
@@ -982,7 +986,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_b76rl")
-paragraph_list = Array[ExtResource("10_jvihn")]([ExtResource("11_o3osu"), ExtResource("11_kr2qx"), ExtResource("12_to75f"), ExtResource("13_qegwx"), ExtResource("14_to75f"), ExtResource("15_qegwx")])
+paragraph_list = Array[ExtResource("10_jvihn")]([ExtResource("11_kr2qx"), ExtResource("12_to75f"), ExtResource("13_qegwx"), ExtResource("14_to75f"), ExtResource("15_qegwx"), ExtResource("8_bk1sn"), ExtResource("9_uwq51"), ExtResource("10_88pfj"), ExtResource("11_ti3sq"), ExtResource("12_1cy0r")])
 type_key_sfx_list = Array[AudioStream]([ExtResource("2_2af8k"), ExtResource("3_upxe1"), ExtResource("4_dl1ud"), ExtResource("5_fr0l4"), ExtResource("6_5vqnx"), ExtResource("7_agvg4"), ExtResource("8_jsa8r"), ExtResource("5_3qquk")])
 
 [node name="AnimPlayer" type="AnimationPlayer" parent="." unique_id=1068390430]

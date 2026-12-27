@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Paragraph" format=3 uid="uid://t4a81hswij3s"]
+
+[ext_resource type="Script" uid="uid://cm80s4cnt25mk" path="res://data/paragraph/paragraph.gd" id="1_q76iy"]
+
+[resource]
+script = ExtResource("1_q76iy")
+id = "para_06"
+content = "At the lakeside boatyard, carpenter Owen tried to sit still while sanding 67 cedar planks beside a photo of his grandfather’s schooner. Inside the timber room, a gigantic hull frame rested on blocks while a handsome apprentice measured each bone-shaped rib with quiet masculinity. Outside the dock, a stray hen fluttered into a willow tree, startling a cat that gave a loud scream. Owen held back an awkward laugh when his partner dropped a printed plane ticket, causing brief embarrassment before they packed up for a chill coastal holiday with their dog."
+metadata/_custom_type_script = "uid://cm80s4cnt25mk"

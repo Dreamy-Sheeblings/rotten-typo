@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Paragraph" format=3 uid="uid://c8827emu4wfih"]
+
+[ext_resource type="Script" uid="uid://cm80s4cnt25mk" path="res://data/paragraph/paragraph.gd" id="1_8qlog"]
+
+[resource]
+script = ExtResource("1_8qlog")
+id = "para_07"
+content = "Inside the subterranean greenhouse, botanist Clara checked six or seven trays of glowing plankton algae beneath a pin board displaying alien plant sketches. A firefighter inspected the fire sprinklers near the toilet alcove, while a darling intern whispered hold my hand beside the shield-shaped barometer. Outside the glass dome, a rooster strutted past a jet engine test stand, making the metal rafters moan in the wind. Clara adjusted her alpha soil sensor, tucked a discount seed voucher into her pocket, and smiled knowing the fine harvest was safe."
+metadata/_custom_type_script = "uid://cm80s4cnt25mk"

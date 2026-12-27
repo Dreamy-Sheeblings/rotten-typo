@@ -67,6 +67,7 @@ _data = {
 }
 
 [node name="LaughCatAnnoy" unique_id=1413924148 instance=ExtResource("1_htaow")]
+total_time = 15.0
 
 [node name="SfxPlayer" parent="." index="0" unique_id=696986719]
 stream = ExtResource("2_uqa5v")

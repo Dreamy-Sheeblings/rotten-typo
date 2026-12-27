@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Paragraph" format=3 uid="uid://c22wy1v55h1yu"]
+
+[ext_resource type="Script" uid="uid://cm80s4cnt25mk" path="res://data/paragraph/paragraph.gd" id="1_jsw0c"]
+
+[resource]
+script = ExtResource("1_jsw0c")
+id = "para_10"
+content = "During the midnight shift at an Arctic weather dome, engineer Tessa monitored six or seven thermal gauges while the ice shelf gave a low moan. Beside her desk sat a skeleton model, a photo of her darling sister, and a pin marking an alien meteorite crater. She brewed fine coffee, checked the fire alarm near the toilet stall, and recalled telling her partner to hold my hand during a fly-in supply drop. Outside, a cat curled by the alpha antenna while a discount plane voucher fluttered against the shield glass."
+metadata/_custom_type_script = "uid://cm80s4cnt25mk"

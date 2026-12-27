@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Paragraph" format=3 uid="uid://b41vl4x36c773"]
+
+[ext_resource type="Script" uid="uid://cm80s4cnt25mk" path="res://data/paragraph/paragraph.gd" id="1_eniut"]
+
+[resource]
+script = ExtResource("1_eniut")
+id = "para_08"
+content = "At the vintage train depot, stationmaster Victor polished a brass skull lantern while 67 commuters waited on the chill platform. Near the ticket room, a gigantic clock ticked above a printed schedule, while a handsome conductor straightened his coat with classic masculinity. A stray chicken darted beneath a maple tree, causing a dog to bark and a toddler to let out a loud scream. Victor suppressed an awkward laugh when a passenger slipped on bird poop, hiding his embarrassment before waving a jet pilot toward a holiday express train."
+metadata/_custom_type_script = "uid://cm80s4cnt25mk"

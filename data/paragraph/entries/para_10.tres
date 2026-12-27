@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Paragraph" format=3 uid="uid://mrdrin5u2kpk"]
+
+[ext_resource type="Script" uid="uid://cm80s4cnt25mk" path="res://data/paragraph/paragraph.gd" id="1_ppwmu"]
+
+[resource]
+script = ExtResource("1_ppwmu")
+id = "para_10"
+content = "At the hillside vineyard, winemaker Julian tried to sit still while labeling 67 oak barrels beside a printed harvest chart. Across the cellar room, a firefighter tested the fire hose near a gigantic press, while a handsome sommelier inspected the bone-dry vintage with calm masculinity. Outside the stone arch, a rooster crowed from an olive tree, startling a cat into a loud scream. Julian shared an awkward laugh over spilling plankton fertilizer, shaking off his embarrassment before booking a discount jet for a chill holiday with his dog."
+metadata/_custom_type_script = "uid://cm80s4cnt25mk"

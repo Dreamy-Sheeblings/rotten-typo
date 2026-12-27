@@ -8,6 +8,7 @@ class_name ChadGame
 
 func _ready() -> void:
 	super._ready()
+	add_to_group("custom_cursor_windows")
 	chad_face.mew_done.connect(on_mew_done)
 
 
@@ -26,5 +27,4 @@ func _process(_delta: float) -> void:
 		chad_hand.visible = true
 		chad_hand.global_position = get_global_mouse_position()
 	else:
-		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 		chad_hand.visible = false

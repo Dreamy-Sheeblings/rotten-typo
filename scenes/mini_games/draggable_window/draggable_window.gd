@@ -131,7 +131,7 @@ func acquire_target() -> void:
 		return
 	target_acquired_sfx.play()
 	target_acquired = true
-	_update_typing_game_focus(30.0)
+	_update_typing_game_focus(15.0)
 	if not timebar_hid:
 		timebar_hid = true
 		hide_timebar()

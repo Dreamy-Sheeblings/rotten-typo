@@ -142,7 +142,7 @@ _data = {
 [node name="FotoAnnoy" unique_id=1413924148 instance=ExtResource("1_h16jn")]
 offset_right = 144.0
 offset_bottom = 134.0
-total_time = 8.0
+total_time = 15.0
 
 [node name="SfxPlayer" parent="." index="0" unique_id=696986719]
 stream = ExtResource("2_bt2go")

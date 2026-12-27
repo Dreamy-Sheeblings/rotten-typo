@@ -6,6 +6,7 @@ extends Node
 
 var inside_audio_panel: bool = false
 var current_menu_panel: MenuPanel = null
+var mouse_cursor_enabled := true
 
 
 func _ready() -> void:
@@ -32,14 +33,15 @@ func open_panel() -> void:
 func _process(_delta: float) -> void:
 	var mouse_position := get_viewport().get_mouse_position()
 	mouse.global_position = mouse_position
+	mouse.visible = mouse_cursor_enabled and not _is_custom_window_cursor_active(mouse_position)
 
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
-		mouse.show()
+		mouse_cursor_enabled = true
 	elif event is InputEventKey and event.pressed \
 			and get_tree().get_first_node_in_group("typing_game") != null:
-		mouse.hide()
+		mouse_cursor_enabled = false
 	if event is InputEventMouseButton and event.pressed:
 		if event.button_index == MOUSE_BUTTON_LEFT:
 			if current_menu_panel and not _is_inside_menu_panel(event.position):
@@ -57,3 +59,10 @@ func _is_inside_menu_panel(point: Vector2) -> bool:
 	return audio_panel.is_visible_in_tree() \
 			and audio_panel.scale != Vector2.ZERO \
 			and audio_panel.get_global_rect().has_point(point)
+
+
+func _is_custom_window_cursor_active(point: Vector2) -> bool:
+	for window in get_tree().get_nodes_in_group("custom_cursor_windows"):
+		if window.active and window.content_container.get_global_rect().has_point(point):
+			return true
+	return false

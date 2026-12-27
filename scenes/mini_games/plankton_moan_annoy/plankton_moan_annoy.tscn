@@ -45,6 +45,7 @@ _data = {
 [node name="PlanktonMoanAnnoy" unique_id=1413924148 instance=ExtResource("1_nv7kd")]
 offset_right = 117.0
 offset_bottom = 139.0
+total_time = 15.0
 
 [node name="SfxPlayer" parent="." index="0" unique_id=696986719]
 stream = ExtResource("2_oy7yf")
