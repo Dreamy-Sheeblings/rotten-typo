@@ -14,8 +14,6 @@ func reset_focus() -> void:
 
 
 func show_focus() -> void:
-	print("show focus")
-
 	var appear_tween := create_tween()
 	appear_tween.set_trans(Tween.TRANS_CIRC)
 	appear_tween.set_ease(Tween.EASE_IN_OUT)

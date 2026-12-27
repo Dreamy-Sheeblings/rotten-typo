@@ -1,19 +1,20 @@
 extends Control
 class_name TypingGame
 
-@export var type_key_sfx_list: Array[AudioStream]
 @export var ignored_keycodes: Array[int] = [KEY_ENTER, KEY_KP_ENTER, KEY_TAB]
 @export var paragraph_list: Array[Paragraph]
-
+@onready var keyword_manager: KeywordManager = $KeywordManager
+@onready var anim_player: AnimationPlayer = $AnimPlayer
+# Labels
 @onready var typing_text: RichTextLabel = %TypingText
 @onready var input_field: LineEdit = %InputField
-@onready var typing_cursor: ColorRect = %TypingCursor
-@onready var keyword_manager: KeywordManager = $KeywordManager
+@onready var end_result_label: RichTextLabel = $EndResultLabel
+# Audio
+@export var type_key_sfx_list: Array[AudioStream]
 @onready var type_key_audio_player: AudioStreamPlayer = $TypeKeyAudioPlayer
 @onready var space_key_sfx: AudioStreamPlayer = $SpaceKeySfx
 @onready var error_type_sfx: AudioStreamPlayer = $ErrorTypeSfx
 @onready var limit_error_type_sfx: AudioStreamPlayer = $LimitErrorTypeSfx
-@onready var anim_player: AnimationPlayer = $AnimPlayer
 # UI Button
 @onready var replay_button: TextureButton = %ReplayButton
 @onready var close_button: TextureButton = %CloseButton
@@ -21,8 +22,9 @@ class_name TypingGame
 @onready var score_counter: ScoreCounter = $ScoreCounter
 @onready var combo_counter: ComboCounter = $ComboCounter
 @onready var focus_bar: FocusBar = $FocusBar
-
+@onready var typing_cursor: ColorRect = %TypingCursor
 @onready var focus_drop_timer: Timer = $FocusDropTimer
+# Constants
 const CORRECT_COLOR := "#4ADD82"
 const INCORRECT_COLOR := "#FF6082"
 const OVERFLOW_COLOR := "#FF5B42"
@@ -42,6 +44,7 @@ var setting_normalized_input := false
 var cursor_update_pending := false
 
 var combo_count: int = 0
+var total_combo: int = 0
 var score: int = 0
 var focus_progress: float = 50
 var scored_word_count := 0
@@ -52,6 +55,7 @@ var word_scored_at_usec: Array[int] = []
 var word_initial_text: Array[String] = []
 var word_correction_bonus_awarded: Array[bool] = []
 var word_started_at_usec: int = 0
+var session_completed: bool = false
 
 
 func _ready() -> void:
@@ -62,6 +66,7 @@ func _ready() -> void:
 	input_field.text_changed.connect(_on_text_changed)
 	typing_text.scroll_active = false
 	typing_text.scroll_following = false
+	end_result_label.modulate = Color.TRANSPARENT
 	input_field.modulate.a = 0.0
 	input_field.focus_mode = Control.FOCUS_ALL
 	_focus_typing_input_at_end()
@@ -88,6 +93,10 @@ func _configure_typing_text_viewport() -> void:
 
 
 func on_replay_pressed() -> void:
+	if session_completed:
+		anim_player.play("new_session")
+		session_completed = false
+		return
 	anim_player.play("replay")
 
 
@@ -106,6 +115,8 @@ func on_focus_drop_timeout() -> void:
 func focus_bar_progress(value: float) -> void:
 	focus_progress = min(100, focus_progress + value)
 	focus_bar.set_focus(focus_progress)
+	if focus_progress <= 0 and not session_completed:
+		lose_game()
 
 
 func close_all_mini_windows():
@@ -144,6 +155,27 @@ func _on_text_changed(new_text: String) -> void:
 	keyword_manager.check_keywords(paragraph, new_text)
 
 	update_display()
+	if current_index >= paragraph.length():
+		complete_game()
+
+
+func complete_game() -> void:
+	session_completed = true
+	end_result_label.text = "Congratulations!\n\nYou have completed the paragraph with [wave amp=15 freq=10][color=#39ac00]%d[/color] points[/wave] and a total combo of [shake rate=25.0 level=2][color=#fe8504]%d" % [
+		score,
+		total_combo,
+	]
+	anim_player.play("completed")
+
+
+func lose_game() -> void:
+	session_completed = true
+	input_field.editable = false
+	end_result_label.text = "Out of focus!\n\nYou have earned [wave amp=15 freq=10][color=#39ac00]%d[/color] points[/wave] and a total combo of [shake rate=25.0 level=2][color=#fe8504]%d" % [
+		score,
+		total_combo,
+	]
+	anim_player.play("lose")
 
 
 func _restore_input_text(text: String) -> void:
@@ -260,6 +292,7 @@ func update_combo(new_text: String) -> void:
 		else:
 			play_random_key_sfx()
 			combo_count += 1
+			total_combo += 1
 			combo_counter.update_combo(combo_count)
 
 
@@ -453,9 +486,11 @@ func _add_display_character(character: String, color: String) -> void:
 
 
 func reset_typing() -> void:
+	input_field.editable = true
 	current_index = 0
 	previous_text = ""
 	combo_count = 0
+	total_combo = 0
 	score = 0
 	scored_word_count = 0
 	current_word_space_errors = 0
@@ -499,12 +534,13 @@ func _input(event: InputEvent) -> void:
 		# immediately returns keyboard focus to the typing game, regardless of
 		# which part of the typing game was clicked.
 		if WindowManager.get_window_at_position(event.position) == -1:
-			WindowManager.focus_window(0)
 			var clicked_header_button := replay_button.get_global_rect().has_point(event.position) \
 					or close_button.get_global_rect().has_point(event.position)
-			if not clicked_header_button:
-				# Let the clicked control finish processing before restoring the caret.
-				call_deferred("_focus_typing_input_at_end")
+			if clicked_header_button:
+				return
+			WindowManager.focus_window(0)
+			# Let the clicked control finish processing before restoring the caret.
+			call_deferred("_focus_typing_input_at_end")
 	if event is InputEventKey:
 		if event.pressed and not event.echo and event.keycode == KEY_SPACE \
 				and input_field.has_focus() \
@@ -521,9 +557,6 @@ func _input(event: InputEvent) -> void:
 			current_word_focus_penalties += 1
 			_play_limit_error_sfx()
 			get_viewport().set_input_as_handled()
-	if event.is_action_pressed("ui_accept"):
-		if current_index >= paragraph.length():
-			print("Finished!")
 
 
 func _focus_typing_input_at_end() -> void:
