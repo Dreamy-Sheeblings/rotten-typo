@@ -1,16 +1,16 @@
 [gd_scene format=3 uid="uid://dq08n6x7bxor8"]
 
 [ext_resource type="Script" uid="uid://cxj7b3fb8nym3" path="res://scenes/main/main.gd" id="1_iuonh"]
-[ext_resource type="Texture2D" uid="uid://csrnot28alsm8" path="res://icon.svg" id="2_l3cfh"]
+[ext_resource type="FontFile" uid="uid://d0qx4wtgdt7a" path="res://assets/font/KarenFat.ttf" id="3_6q06x"]
 [ext_resource type="Shader" uid="uid://b7w8ee1w7uni4" path="res://scenes/main/crt.gdshader" id="6_ow5a4"]
 [ext_resource type="Texture2D" uid="uid://bq8kquvxtipib" path="res://assets/art/ui/mouse_cursor.png" id="7_hujxm"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_hujxm"]
 shader = ExtResource("6_ow5a4")
-shader_parameter/curvature = 10.0000001341108
+shader_parameter/curvature = 20.0
 shader_parameter/scanline_intensity = 0.1
 shader_parameter/scanline_frequency = 180.0
-shader_parameter/vignette_multiplier = 0.2500000037253
+shader_parameter/vignette_multiplier = 0.5000000074506
 shader_parameter/vignette_strength = 5.0
 shader_parameter/texture_lod = 0.2
 
@@ -27,14 +27,30 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.030651154, 0, 0.46894258, 1)
 
-[node name="Logo" type="TextureButton" parent="Menu" unique_id=882114772]
-unique_name_in_owner = true
-offset_left = 147.0
-offset_top = 94.0
-offset_right = 275.0
-offset_bottom = 222.0
-button_mask = 2
-texture_normal = ExtResource("2_l3cfh")
+[node name="Title" type="RichTextLabel" parent="Menu" unique_id=696550561]
+offset_left = 143.0
+offset_top = 39.0
+offset_right = 475.0
+offset_bottom = 274.0
+theme_override_constants/line_separation = -15
+theme_override_fonts/normal_font = ExtResource("3_6q06x")
+theme_override_font_sizes/normal_font_size = 64
+text = "ROTTEN
+TYPO
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Guidance" type="RichTextLabel" parent="Menu" unique_id=1164701179]
+offset_left = 140.0
+offset_top = 282.0
+offset_right = 472.0
+offset_bottom = 331.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+bbcode_enabled = true
+text = "[wave]- right click anywhere -[/wave]"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="GameLayer" type="Node" parent="." unique_id=986319835 groups=["game_layer"]]
 

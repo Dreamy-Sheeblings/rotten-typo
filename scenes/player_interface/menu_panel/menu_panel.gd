@@ -13,9 +13,12 @@ class_name MenuPanel
 @onready var audio_container: PanelContainer = %AudioContainer
 @onready var audio_timer: Timer = $AudioTimer
 var inside_audio_panel: bool = false
+var horizontal_pos: String = "L"
+var vertical_pos: String = "U"
 
 
 func _ready() -> void:
+	audio_container.pivot_offset_ratio = Vector2(0, 0)
 	audio_container.scale = Vector2.ZERO
 	play_button.pressed.connect(on_play)
 	screen_button.pressed.connect(on_screen_pressed)
@@ -32,6 +35,22 @@ func _ready() -> void:
 func on_audio_hover() -> void:
 	audio_timer.stop()
 	audio_anim_player.play("appear")
+
+
+func change_audio_panel_variant() -> void:
+	if horizontal_pos == "L":
+		audio_container.pivot_offset_ratio.x = 0
+		audio_container.position.x = 157
+	else:
+		audio_container.pivot_offset_ratio.x = 1
+		audio_container.position.x = -143
+
+	if vertical_pos == "U":
+		audio_container.pivot_offset_ratio.y = 0
+		audio_container.position.y = 35
+	else:
+		audio_container.pivot_offset_ratio.y = 1
+		audio_container.position.y = -32
 
 
 func on_audio_leave() -> void:
