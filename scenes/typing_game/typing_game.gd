@@ -15,6 +15,7 @@ class_name TypingGame
 @onready var space_key_sfx: AudioStreamPlayer = $SpaceKeySfx
 @onready var error_type_sfx: AudioStreamPlayer = $ErrorTypeSfx
 @onready var limit_error_type_sfx: AudioStreamPlayer = $LimitErrorTypeSfx
+@onready var word_complete_sfx: AudioStreamPlayer = $WordCompleteSfx
 # UI Button
 @onready var replay_button: TextureButton = %ReplayButton
 @onready var close_button: TextureButton = %CloseButton
@@ -23,7 +24,9 @@ class_name TypingGame
 @onready var combo_counter: ComboCounter = $ComboCounter
 @onready var focus_bar: FocusBar = $FocusBar
 @onready var typing_cursor: ColorRect = %TypingCursor
+# Timers
 @onready var focus_drop_timer: Timer = $FocusDropTimer
+@onready var focus_drop_rate_increase_timer: Timer = $FocusDropRateIncreaseTimer
 # Constants
 const CORRECT_COLOR := "#4ADD82"
 const INCORRECT_COLOR := "#FF6082"
@@ -56,6 +59,7 @@ var word_initial_text: Array[String] = []
 var word_correction_bonus_awarded: Array[bool] = []
 var word_started_at_usec: int = 0
 var session_completed: bool = false
+var focus_drop_rate: float
 
 
 func _ready() -> void:
@@ -68,11 +72,13 @@ func _ready() -> void:
 	typing_text.scroll_following = false
 	end_result_label.modulate = Color.TRANSPARENT
 	input_field.modulate.a = 0.0
+	focus_drop_rate = 1.5
 	input_field.focus_mode = Control.FOCUS_ALL
 	_focus_typing_input_at_end()
 	close_button.pressed.connect(on_close_pressed)
 	replay_button.pressed.connect(on_replay_pressed)
 	focus_drop_timer.timeout.connect(on_focus_drop_timeout)
+	focus_drop_rate_increase_timer.timeout.connect(on_focus_drop_rate_increased)
 	_configure_typing_text_viewport()
 	word_started_at_usec = Time.get_ticks_usec()
 	_reset_word_score_tracking()
@@ -109,7 +115,15 @@ func on_close_pressed() -> void:
 
 
 func on_focus_drop_timeout() -> void:
-	focus_bar_progress(-1.5)
+	focus_bar_progress(-focus_drop_rate)
+
+
+func on_focus_drop_rate_increased() -> void:
+	focus_drop_rate += 0.25
+	print(focus_drop_rate)
+	if focus_drop_rate >= 4:
+		focus_drop_rate_increase_timer.stop()
+		return
 
 
 func focus_bar_progress(value: float) -> void:
@@ -137,6 +151,7 @@ func _on_text_changed(new_text: String) -> void:
 		typing_cursor.show()
 		focus_bar.show_focus()
 		focus_drop_timer.start()
+		focus_drop_rate_increase_timer.start()
 	if previous_text.is_empty() and not new_text.is_empty():
 		word_started_at_usec = Time.get_ticks_usec()
 	new_text = _remove_spaces_at_word_start(new_text)
@@ -155,12 +170,13 @@ func _on_text_changed(new_text: String) -> void:
 	keyword_manager.check_keywords(paragraph, new_text)
 
 	update_display()
-	if current_index >= paragraph.length():
+	if cursor_display_index >= display_text.length() and not session_completed:
 		complete_game()
 
 
 func complete_game() -> void:
 	session_completed = true
+	input_field.editable = false
 	end_result_label.text = "Congratulations!\n\nYou have completed the paragraph with [wave amp=15 freq=10][color=#39ac00]%d[/color] points[/wave] and a total combo of [shake rate=25.0 level=2][color=#fe8504]%d" % [
 		score,
 		total_combo,
@@ -206,7 +222,9 @@ func _update_score_for_completed_words(text: String) -> void:
 			continue
 
 		if word_index == scored_word_count:
-			focus_bar_progress(maxi(typed_word.length() - current_word_focus_penalties, 0))
+			if word_is_correct_and_complete:
+				_play_word_complete_sfx()
+			focus_bar_progress(_count_correct_letters(expected_word, typed_word))
 			var word_errors := current_word_space_errors \
 					+ int(typed_word.length() != expected_word.length())
 			var word_score := add_word_score(expected_word, typed_word, word_errors)
@@ -222,6 +240,7 @@ func _update_score_for_completed_words(text: String) -> void:
 					and word_initial_text[word_index] != expected_word
 			and typed_word == expected_word
 		):
+			_play_word_complete_sfx()
 			var elapsed_seconds := float(Time.get_ticks_usec() - word_scored_at_usec[word_index]) / 1_000_000.0
 			var remaining_fraction := clampf(
 				1.0 - elapsed_seconds / CORRECTION_BONUS_DECAY_SECONDS,
@@ -232,6 +251,11 @@ func _update_score_for_completed_words(text: String) -> void:
 			score += correction_bonus
 			score_counter.set_score(score)
 			word_correction_bonus_awarded[word_index] = true
+
+
+func _play_word_complete_sfx() -> void:
+	word_complete_sfx.pitch_scale = randf_range(0.7, 1.3)
+	word_complete_sfx.play()
 
 
 func add_word_score(expected_word: String, typed_word: String, space_errors: int = 0) -> int:
@@ -286,6 +310,7 @@ func update_combo(new_text: String) -> void:
 			continue
 		if expected_character.is_empty() or typed_character != expected_character:
 			current_word_focus_penalties += 1
+			focus_bar_progress(-1)
 			error_type_sfx.play()
 			combo_count = 0
 			combo_counter.update_combo(combo_count)
@@ -335,6 +360,14 @@ func _get_next_expected_character(text: String) -> String:
 	if target_index < paragraph.length():
 		return paragraph[target_index]
 	return ""
+
+
+func _count_correct_letters(expected_word: String, typed_word: String) -> int:
+	var correct_count := 0
+	for index in range(mini(expected_word.length(), typed_word.length())):
+		if expected_word[index] == typed_word[index]:
+			correct_count += 1
+	return correct_count
 
 
 func play_random_key_sfx() -> void:

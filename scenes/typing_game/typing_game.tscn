@@ -41,6 +41,7 @@
 [ext_resource type="AudioStream" uid="uid://nnaquro50sh" path="res://assets/audio/sfx/replay_button_sfx.mp3" id="25_v6h4e"]
 [ext_resource type="AudioStream" uid="uid://doqrfcwgj6nvl" path="res://assets/audio/sfx/win_sfx.mp3" id="32_ej0qf"]
 [ext_resource type="AudioStream" uid="uid://fh2m4038xav0" path="res://assets/audio/sfx/lose_sfx.mp3" id="33_5tsjo"]
+[ext_resource type="AudioStream" uid="uid://bvynwf22kub51" path="res://assets/audio/sfx/word_done_sfx.mp3" id="34_ewfx4"]
 [ext_resource type="PackedScene" uid="uid://dygejnkv03qxj" path="res://scenes/player_interface/focus_bar/focus_bar.tscn" id="39_qegwx"]
 
 [sub_resource type="Animation" id="Animation_bsgoa"]
@@ -1015,7 +1016,15 @@ bus = &"sfx"
 stream = ExtResource("33_5tsjo")
 bus = &"sfx"
 
+[node name="WordCompleteSfx" type="AudioStreamPlayer" parent="." unique_id=2060209698]
+stream = ExtResource("34_ewfx4")
+volume_db = -5.0
+bus = &"sfx"
+
 [node name="FocusDropTimer" type="Timer" parent="." unique_id=1060269004]
+
+[node name="FocusDropRateIncreaseTimer" type="Timer" parent="." unique_id=1664187988]
+wait_time = 17.5
 
 [node name="Panel" type="Panel" parent="." unique_id=1537526755]
 layout_mode = 1
@@ -1120,11 +1129,12 @@ offset_bottom = 35.0
 [node name="EndResultLabel" type="RichTextLabel" parent="." unique_id=1469845327]
 layout_mode = 0
 offset_left = 60.0
-offset_top = 120.0
+offset_top = 103.0
 offset_right = 580.0
-offset_bottom = 225.0
+offset_bottom = 276.0
 pivot_offset_ratio = Vector2(0.5, 0.5)
 theme_override_colors/default_color = Color(0.8352941, 0.9098039, 0.9019608, 1)
+theme_override_font_sizes/normal_font_size = 30
 bbcode_enabled = true
 text = "Congratulations!
 
