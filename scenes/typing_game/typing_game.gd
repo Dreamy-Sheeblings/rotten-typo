@@ -123,7 +123,7 @@ func on_focus_drop_timeout() -> void:
 
 func on_focus_drop_rate_increased() -> void:
 	focus_drop_rate += 0.125
-	if focus_drop_rate >= 4:
+	if focus_drop_rate >= 5:
 		focus_drop_rate_increase_timer.stop()
 		return
 
@@ -248,7 +248,10 @@ func _update_score_for_completed_words(text: String) -> void:
 		if word_index == scored_word_count:
 			if word_is_correct_and_complete:
 				_play_word_complete_sfx()
-			focus_bar_progress(_count_correct_letters(expected_word, typed_word))
+			var focus_combo_multiplier := float(combo_count) * 0.5
+			focus_bar_progress(
+				_count_correct_letters(expected_word, typed_word) * focus_combo_multiplier
+			)
 			var word_errors := current_word_space_errors \
 					+ int(typed_word.length() != expected_word.length())
 			var word_score := add_word_score(expected_word, typed_word, word_errors)
