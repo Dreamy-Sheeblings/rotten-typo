@@ -1034,7 +1034,7 @@ autoplay = true
 bus = &"music"
 
 [node name="FocusDropTimer" type="Timer" parent="." unique_id=1060269004]
-wait_time = 1.75
+wait_time = 1.25
 
 [node name="FocusDropRateIncreaseTimer" type="Timer" parent="." unique_id=1664187988]
 wait_time = 15.0

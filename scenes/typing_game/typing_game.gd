@@ -69,7 +69,6 @@ func _ready() -> void:
 	add_to_group("typing_game")
 	WindowManager.window_queue_modified.connect(_on_window_queue_modified)
 	pick_random_paragraph()
-	# WindowManager.window_queue_modified.connect(on_window_queue_modified)
 	input_field.text_changed.connect(_on_text_changed)
 	typing_text.scroll_active = false
 	typing_text.scroll_following = false
@@ -185,7 +184,7 @@ func complete_game() -> void:
 	input_field.editable = false
 	end_result_label.text = _build_end_result_text(
 		"Congratulations!",
-		"You have completed the paragraph",
+		"You have completed the paragraph with",
 	)
 	anim_player.play("completed")
 
@@ -210,7 +209,7 @@ func _build_end_result_text(title: String, result_description: String) -> String
 	var wpm := 0.0
 	if elapsed_minutes > 0.0:
 		wpm = float(correct_character_count) / 5.0 / elapsed_minutes
-	return "%s\n\n%s [wave amp=15 freq=10][color=#39ac00]%d[/color] points[/wave], combo [shake rate=25.0 level=2][color=#fe8504]%d[/color][/shake]\n\nAccuracy: [wave amp=15 freq=10][color=#ff55a2]%.1f%%[/color][/wave]\nSpeed: [shake rate=25.0 level=2][color=#fed41a]%.1f[/color] WPM" % [
+	return "%s\n\n%s [wave amp=15 freq=10][color=#39ac00]%d[/color] points[/wave] and a total combo of [shake rate=25.0 level=2][color=#fe8504]%d[/color][/shake]\n\nAccuracy: [wave amp=15 freq=10][color=#ff55a2]%.1f%%[/color][/wave]\nSpeed: [shake rate=25.0 level=2][color=#fed41a]%.1f[/color] WPM" % [
 		title,
 		result_description,
 		score,

@@ -41,6 +41,10 @@ offset_top = -27.0
 grow_horizontal = 2
 grow_vertical = 0
 script = ExtResource("1_kmi65")
+quotes_list = Array[String](["TIP: Better type with loud sound effects", "TIP: Playing mini games actually gains focus points, and it's fun you know", "QUESTION: Do you even play the minigames, just being curious?", "OPINION: 'Games' is the 8th form of art", "TIP: Don't try to type [BACKSPACE], [ENTER], we don't do that here", "OPINION: You shouldn't vibecode a whole game, they are just slops", "TIP: In 'Six Seven', press 6 and 7 to complete that minigame", "TIP: In 'Jet Too', you have to collect the stuff, not avoid it, they're discount vouchers i believe", "'Sigma, Sigma, Sigma Boi, Sigma Boi, Sigma Boi' such a banger, man", "QUESTION: What's the meaning of life, you think?", "TIP: Closing the windows also gains focus points, not so much, but it does", "FACT: This is my 5th game for my 4th jam, it was made for 'alive internet jam'", "QUESTION: Would you like the dev to add more memes?", "FACT: 'Six Seven' was the 1st minigame being added", "QUESTION: How many references do you know in this game?", "OPINION: I love Godot /guh dow/, how do you pronounce it anyway?", "QUESTION: Do you even read these quotes?", "FACT: 'Blue Gigabart' is the last meme of 2026", "FACT: This game was originally named 'Rotted Typo', now it's 'Rotten Typo' for some reasons", "FACT: The minigame windows will be auto-focused", "FACT: The face of Plankton Moaning Meme was originally Michael Jackson's face. Yeah, it's true", "TIP: In 'Skibidi', use mouse as a hammer bonk the men's head to complete, about 5 of them.", "TIP: In 'Chad', use mouse as a hand mew to complete 6 stages of the face.", "OPINION: I think the main menu's UI is very juicy, and i'm proud of it", "FACT: The main menu's UI idea is based on the right mouse click panel on Microsoft's Windows", "QUESTION: Is there any hard-core typing gamer here? Is this easy or difficult?", "FACT: This is a 'Focus Bar' but i'm here to distract you", "I wish i could speak and play music like the radio in GTA game. Have you played GTA 6 yet?", "OPINION: U should try out my other games on Itch.io", "QUESTION: Do you know about the site called Floor796? Super cool site"])
+
+[node name="Timer" type="Timer" parent="." unique_id=993721607]
+wait_time = 5.0
 
 [node name="ProgressBar" type="ProgressBar" parent="." unique_id=35748451]
 texture_filter = 1
@@ -59,3 +63,34 @@ theme_override_styles/background = SubResource("StyleBoxFlat_qegwx")
 theme_override_styles/fill = SubResource("StyleBoxFlat_2oao3")
 value = 50.0
 show_percentage = false
+
+[node name="UnfilledQuote" type="RichTextLabel" parent="ProgressBar" unique_id=1077641025]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/default_color = Color(0.58431375, 0.39215687, 0.8666667, 1)
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "[wave amp=12 freq=8]Tip: Better with loud[/wave]"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FilledLabelClip" type="Control" parent="ProgressBar" unique_id=171456928]
+clip_contents = true
+anchors_preset = 0
+
+[node name="FilledQuote" type="RichTextLabel" parent="ProgressBar/FilledLabelClip" unique_id=1043037188]
+unique_name_in_owner = true
+layout_mode = 0
+theme_override_colors/default_color = Color(0.89411765, 0.85490197, 0.44705883, 1)
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "[wave amp=12 freq=8]Tip: Better with loud[/wave]"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
