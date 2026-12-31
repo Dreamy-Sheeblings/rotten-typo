@@ -87,7 +87,8 @@ func _on_progress_value_changed(_value: float) -> void:
 
 
 func _update_quote_fill() -> void:
-	var fill_ratio := progress_bar.value / progress_bar.max_value if progress_bar.max_value > 0.0 else 0.0
+	var fill_ratio := progress_bar.value / progress_bar.max_value \
+			if progress_bar.max_value > 0.0 else 0.0
 	filled_label_clip.size = Vector2(progress_bar.size.x * fill_ratio, progress_bar.size.y)
 	filled_quote.position = Vector2.ZERO
 	filled_quote.size = progress_bar.size

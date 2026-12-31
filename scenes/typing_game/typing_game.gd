@@ -109,7 +109,8 @@ func on_replay_pressed() -> void:
 
 
 func on_close_pressed() -> void:
-	var menu_theme_song_player = get_tree().get_first_node_in_group("menu_theme") as AudioStreamPlayer
+	var menu_theme_song_player = get_tree().get_first_node_in_group("menu_theme") \
+			as AudioStreamPlayer
 	menu_theme_song_player.play()
 	typing_cursor.hide()
 	combo_counter.text_disappear()
@@ -209,7 +210,10 @@ func _build_end_result_text(title: String, result_description: String) -> String
 	var wpm := 0.0
 	if elapsed_minutes > 0.0:
 		wpm = float(correct_character_count) / 5.0 / elapsed_minutes
-	return "%s\n\n%s [wave amp=15 freq=10][color=#39ac00]%d[/color] points[/wave] and a total combo of [shake rate=25.0 level=2][color=#fe8504]%d[/color][/shake]\n\nAccuracy: [wave amp=15 freq=10][color=#ff55a2]%.1f%%[/color][/wave]\nSpeed: [shake rate=25.0 level=2][color=#fed41a]%.1f[/color] WPM" % [
+	return """%s\n\n%s [wave amp=15 freq=10][color=#39ac00]%d[/color] points[/wave] and
+			a total combo of [shake rate=25.0 level=2][color=#fe8504]%d[/color][/shake]\n\n
+			Accuracy: [wave amp=15 freq=10][color=#ff55a2]%.1f%%[/color][/wave]\n
+			Speed: [shake rate=25.0 level=2][color=#fed41a]%.1f[/color] WPM""" % [
 		title,
 		result_description,
 		score,
@@ -266,9 +270,12 @@ func _update_score_for_completed_words(text: String) -> void:
 			and typed_word == expected_word
 		):
 			_play_word_complete_sfx()
-			var elapsed_seconds := float(Time.get_ticks_usec() - word_scored_at_usec[word_index]) / 1_000_000.0
+			var elapsed_secs := float(
+				Time.get_ticks_usec() \
+						- word_scored_at_usec[word_index]
+			) / 1_000_000.0
 			var remaining_fraction := clampf(
-				1.0 - elapsed_seconds / CORRECTION_BONUS_DECAY_SECONDS,
+				1.0 - elapsed_secs / CORRECTION_BONUS_DECAY_SECONDS,
 				0.0,
 				1.0,
 			)
@@ -477,7 +484,8 @@ func update_display() -> void:
 		else:
 			var color := DEFAULT_COLOR
 			if input_index < current_index:
-				color = CORRECT_COLOR if input_field.text[input_index] == character else INCORRECT_COLOR
+				color = CORRECT_COLOR \
+						if input_field.text[input_index] == character else INCORRECT_COLOR
 				input_index += 1
 				cursor_display_index = display_text.length() + 1
 			_add_display_character(character, color)
@@ -537,7 +545,8 @@ func update_cursor_position() -> void:
 	var cursor_parent_canvas_transform = typing_cursor \
 			.get_parent() \
 			.get_global_transform_with_canvas()
-	typing_cursor.position = cursor_parent_canvas_transform.affine_inverse() * cursor_canvas_position
+	typing_cursor.position = cursor_parent_canvas_transform.affine_inverse() \
+			* cursor_canvas_position
 
 	typing_cursor.size.y = typing_text.get_line_height(line)
 

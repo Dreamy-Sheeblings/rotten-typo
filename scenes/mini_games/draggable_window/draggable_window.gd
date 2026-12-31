@@ -11,7 +11,7 @@ signal deactivated
 @onready var time_bar: ProgressBar = %TimeBar
 # Use a node path here because this script is also inherited by mini-game
 # scenes, where inherited unique-name lookups may not resolve reliably.
-@onready var content_container: PanelContainer = $Panel/VBoxContainer/MarginContainer/VBoxContainer/ContentContainer
+@onready var content_container: PanelContainer = %ContentContainer
 @export var total_time: float = 10
 var auto_focus_on_open: bool = true
 

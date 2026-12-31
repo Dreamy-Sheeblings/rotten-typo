@@ -281,7 +281,8 @@ shader = ExtResource("7_hlxdl")
 shader_parameter/amount = 0.0
 
 [node name="SixSevenGame" unique_id=1413924148 instance=ExtResource("1_y85ew")]
-offset_bottom = 158.0
+offset_right = 189.0
+offset_bottom = 214.0
 script = ExtResource("2_a8fen")
 
 [node name="SfxPlayer" parent="." index="0" unique_id=696986719]
