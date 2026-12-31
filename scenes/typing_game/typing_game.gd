@@ -153,10 +153,10 @@ func _on_text_changed(new_text: String) -> void:
 		return
 	if typing_cursor.visible == false:
 		typing_cursor.show()
+	if previous_text.is_empty() and not new_text.is_empty():
 		focus_bar.show_focus()
 		focus_drop_timer.start()
 		focus_drop_rate_increase_timer.start()
-	if previous_text.is_empty() and not new_text.is_empty():
 		word_started_at_usec = Time.get_ticks_usec()
 		if typing_started_at_usec == 0:
 			typing_started_at_usec = word_started_at_usec
@@ -210,10 +210,7 @@ func _build_end_result_text(title: String, result_description: String) -> String
 	var wpm := 0.0
 	if elapsed_minutes > 0.0:
 		wpm = float(correct_character_count) / 5.0 / elapsed_minutes
-	return """%s\n\n%s [wave amp=15 freq=10][color=#39ac00]%d[/color] points[/wave] and
-			a total combo of [shake rate=25.0 level=2][color=#fe8504]%d[/color][/shake]\n\n
-			Accuracy: [wave amp=15 freq=10][color=#ff55a2]%.1f%%[/color][/wave]\n
-			Speed: [shake rate=25.0 level=2][color=#fed41a]%.1f[/color] WPM""" % [
+	return "%s\n\n%s [wave amp=15 freq=10][color=#39ac00]%d[/color] points[/wave] and a total combo of [shake rate=25.0 level=2][color=#fe8504]%d[/color][/shake]\n\nAccuracy: [wave amp=15 freq=10][color=#ff55a2]%.1f%%[/color][/wave]\nSpeed: [shake rate=25.0 level=2][color=#fed41a]%.1f[/color] WPM" % [
 		title,
 		result_description,
 		score,
